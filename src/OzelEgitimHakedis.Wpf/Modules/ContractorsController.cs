@@ -666,7 +666,7 @@ internal sealed class ContractorsController
         SetLiveHistoryCorrectionContext(item.Id, HistoryCorrectionSection.Contractor);
     }
 
-    
+
     internal ContractorsEditorInput ReadCorrectionInput()=>new(
         new EditorFieldValue(ContractorNameTextBox.Text),
         new EditorFieldValue(ContractorTaxTextBox.Text),

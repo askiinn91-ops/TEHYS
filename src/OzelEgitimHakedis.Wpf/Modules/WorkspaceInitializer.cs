@@ -143,7 +143,7 @@ internal sealed class WorkspaceInitializer
         RefreshViews(ScreenRegion.RouteSummary, ScreenRegion.Contractors, ScreenRegion.ContractSummary, ScreenRegion.HomeSummary);
         UpdateProgressRouteDefaults();
         RefreshViews(ScreenRegion.History, ScreenRegion.Summary, ScreenRegion.Reports, ScreenRegion.Acceptance, ScreenRegion.Archives);
-        
+
         // Açılışta kayıtlı veriler yalnızca listelerde/özetlerde görünür; giriş formları boş başlar.
         ClearContractFormOnly();
         ClearProgressEntryFields();

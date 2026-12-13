@@ -1094,7 +1094,7 @@ internal void ResetContractPresentation()
 }
 
 internal ContractWorkNameConverter _contractWorkNameConverter = new();
-    
+
     internal ContractsEditorInput ReadCorrectionInput()=>new(
         new EditorFieldValue(TenderNumberTextBox.Text),
         new EditorFieldValue(ContractNumberTextBox.Text),

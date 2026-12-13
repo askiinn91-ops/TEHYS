@@ -618,7 +618,7 @@ internal sealed class PaymentController
     {
         var targetId = _historyCorrectionTargetId;
         _notifications.Publish(WorkspaceChange.PaymentCommitted);
-        
+
         if (targetId is Guid id && _progressHistory.FirstOrDefault(x => IsOperationPayment(x, id)) is ProgressPaymentHistoryData item)
         {
             _lastCalculatedHistoryId = id;
@@ -1819,7 +1819,7 @@ internal sealed class PaymentController
 
         ResetNewProgressDraftAfterCalculation(batch[^1]);
         _notifications.Publish(WorkspaceChange.PaymentBatchCommitted);
-        
+
         var routeLabels = string.Join(", ", routes.Select(x => x.RouteNumber));
         var aggregateMessage = $"{batchDisplayName} hesaplandı. {routes.Count} hat ({routeLabels}) için her satır ayrı hesaplandı ve kaydedildi. Birleşik net tutar: {FormatMoney(Sum(x => x.NetPayable))}.";
         ProgressValidationBanner.Visibility = Visibility.Collapsed;
@@ -2771,7 +2771,7 @@ internal void ResetPaymentPresentation()
         ProgressRouteComboBox.IsEnabled = true;
 
 }
-    
+
     internal PaymentEditorInput ReadCorrectionInput()=>new(
         new EditorFieldValue(WorkDaysTextBox.Text),
         new EditorFieldValue(DailyPriceTextBox.Text),

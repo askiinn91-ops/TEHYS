@@ -103,7 +103,7 @@ internal static class ControlInputRules
     }
 
 
-    
+
 
 
     internal static void MarkInvalid(Control control)
