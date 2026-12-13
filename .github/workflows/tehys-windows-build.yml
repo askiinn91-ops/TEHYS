@@ -49,7 +49,8 @@ jobs:
         shell: pwsh
         run: |
           $xaml = Get-Content ".\src\OzelEgitimHakedis.Wpf\MainWindow.xaml" -Raw
-          $code = (Get-ChildItem ".\src\OzelEgitimHakedis.Wpf" -Filter "MainWindow*.cs" | Sort-Object Name | ForEach-Object { Get-Content -LiteralPath $_.FullName -Raw }) -join "`n"
+          $code = (Get-ChildItem ".\src\OzelEgitimHakedis.Wpf" -Filter "*.cs" -Recurse | Where-Object { $_.FullName -notmatch '[\\/](obj|bin)[\\/]' } | Sort-Object Name | ForEach-Object { Get-Content -LiteralPath $_.FullName -Raw }) -join "`n"
+          $publisher = Get-Content ".\src\OzelEgitimHakedis.Wpf\OfficialPdfPublicationService.cs" -Raw
           [xml]$document = $xaml
           $namespaces = [System.Xml.XmlNamespaceManager]::new($document.NameTable)
           $namespaces.AddNamespace('x', 'http://schemas.microsoft.com/winfx/2006/xaml')
@@ -59,7 +60,7 @@ jobs:
           $statusLabels = $headerCard.SelectNodes(".//*[local-name()='TextBlock' and @Text='KAYIT DURUMU']")
           if ($statusLabels.Count -ne 1) { throw "The dynamic save-status card must have exactly one status label." }
           if ($xaml -notmatch 'Dört belge tek PDF dosyasında sırasıyla kaydedilir') { throw "Output page description must describe the combined four-page PDF." }
-          if ($code -notmatch 'OehsOfficialDocumentFactory.BuildCombined\(context\)' -or $code -notmatch 'outputs\[0\].Pages.Count != 4') { throw "PDF export must generate exactly four official pages in one document." }
+          if ($publisher -notmatch 'OehsOfficialDocumentFactory.BuildCombined\(context\)' -or $publisher -notmatch 'document.Pages.Count != 4') { throw "PDF export must generate exactly four official pages in one document." }
           if ($xaml -notmatch 'x:Name="HeaderSaveStatusTextBlock"' -or $xaml -notmatch 'x:Name="HeaderSaveStatusDot"') { throw "Dynamic save-status controls are missing." }
           if ($code -notmatch 'SetHeaderSaveStatus\("Kaydedildi"' -or $code -notmatch 'SetHeaderSaveStatus\("Veri yükleme hatası"') { throw "Load/save status update paths are missing." }
 

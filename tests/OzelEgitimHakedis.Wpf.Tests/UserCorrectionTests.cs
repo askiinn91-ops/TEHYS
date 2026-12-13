@@ -111,7 +111,7 @@ public sealed partial class OfficialDocumentOutputTests
                         File.Copy(path, Path.Combine(evidence, program + "_" + output.FileSuffix + ".pdf"), true);
                     }
                 }
-                var savedFolder = (string)typeof(MainWindow).GetMethod("SaveRouteDocumentsArchiveMetadata",
+                var savedFolder = (string)typeof(OutputDocumentOperations).GetMethod("SaveRouteDocumentsArchiveMetadata",
                     System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static)!
                     .Invoke(null, new object[] { exportPayment, paths })!;
                 Assert.Equal(Path.GetDirectoryName(paths[0]), savedFolder);

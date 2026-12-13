@@ -20,11 +20,11 @@ public sealed partial class HakedisCreateHybridUiContractTests
         RunOnSta(() =>
         {
             var saved = new List<ProgressPaymentHistoryData>();
-            var parse = typeof(MainWindow).GetMethod("TryParseRequiredMoney", System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic)!;
+            var parse = typeof(WorkspaceMoney).GetMethod("TryParseRequiredMoney", System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic)!;
             foreach (var sample in fixture.RootElement.GetProperty("Samples").EnumerateArray())
             {
                 var input = sample.GetProperty("Input").Deserialize<ProgressPaymentInput>()!;
-                var row = new MainWindow.MultiRoutePaymentDraftRow();
+                var row = new WorkspaceModels.MultiRoutePaymentDraftRow();
                 row.Configure(input.ProgramType, input.ContractAmount, input.IsVatExempt, ProgressPaymentCalculationConstants.Defaults);
                 row.LoadInput(input, true);
                 Assert.Equal(input, row.CreateInput());

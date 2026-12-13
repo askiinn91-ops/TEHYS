@@ -192,7 +192,7 @@ public sealed partial class HakedisCreateHybridUiContractTests
             {
                 var window = PrepareRoutePanelSave(temp.FullName); var route = Collection(window, "_routes")[0]!;
                 var key = Assert.IsType<string>(Invoke(window, "HybridRouteKey", route));
-                var cache = Field<RouteDraftCache<MainWindow.MultiRoutePaymentDraftRow>>(window, "_multiRouteDraftCache");
+                var cache = Field<RouteDraftCache<WorkspaceModels.MultiRoutePaymentDraftRow>>(window, "_multiRouteDraftCache");
                 Assert.True(cache.ContainsKey(key)); SetField(window, "_editingRoute", route); SetField(window, "_dataLoadFailed", failPersistence);
                 Invoke(window, "RemoveRouteAfterConfirmation", route);
                 Assert.Equal(failPersistence ? 1 : 0, Collection(window, "_routes").Count);

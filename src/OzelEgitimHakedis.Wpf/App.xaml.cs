@@ -35,7 +35,7 @@ public partial class App : Application
             { Shutdown(4); }
             return;
         }
-        try { OehsRuntimePaths.PrepareDesktopStorage(); }
+        try { OehsRuntimePaths.PrepareDesktopStorage(AppContext.BaseDirectory); }
         catch (Exception error) when (error is IOException or UnauthorizedAccessException)
         {
             NightMessageBox.Show("Masaüstü veri klasörü hazırlanamadı. Eski dosyalarınızı koruyun; program açılmadı.\n\n" + error.Message,

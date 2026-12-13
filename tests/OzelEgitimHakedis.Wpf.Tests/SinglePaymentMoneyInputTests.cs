@@ -17,7 +17,7 @@ public sealed class SinglePaymentMoneyInputTests
         try
         {
             CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo(cultureName);
-            var method = typeof(MainWindow).GetMethod("TryParseDecimalOrZero", BindingFlags.NonPublic | BindingFlags.Static)!;
+            var method = typeof(WorkspaceMoney).GetMethod("TryParseDecimalOrZero", BindingFlags.NonPublic | BindingFlags.Static)!;
             object?[] args = [input, 0m];
             Assert.True((bool)method.Invoke(null, args)!);
             Assert.Equal((decimal)expected, (decimal)args[1]!);
@@ -34,8 +34,8 @@ public sealed class SinglePaymentMoneyInputTests
         try
         {
             CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo(cultureName);
-            var format = typeof(MainWindow).GetMethod("FormatCalculationInput", BindingFlags.NonPublic | BindingFlags.Static)!;
-            var parse = typeof(MainWindow).GetMethod("TryParseDecimalOrZero", BindingFlags.NonPublic | BindingFlags.Static)!;
+            var format = typeof(WorkspaceMoney).GetMethod("FormatCalculationInput", BindingFlags.NonPublic | BindingFlags.Static)!;
+            var parse = typeof(WorkspaceMoney).GetMethod("TryParseDecimalOrZero", BindingFlags.NonPublic | BindingFlags.Static)!;
             var text = (string)format.Invoke(null, [19539.1608m])!;
             object?[] args = [text, 0m];
             Assert.True((bool)parse.Invoke(null, args)!);
@@ -50,7 +50,7 @@ public sealed class SinglePaymentMoneyInputTests
     [InlineData("12.536,48001")]
     public void FormMoneyInput_RejectsMoreThanFourFractionalDigits(string input)
     {
-        var method = typeof(MainWindow).GetMethod("TryParseDecimalOrZero", BindingFlags.NonPublic | BindingFlags.Static)!;
+        var method = typeof(WorkspaceMoney).GetMethod("TryParseDecimalOrZero", BindingFlags.NonPublic | BindingFlags.Static)!;
         object?[] args = [input, 0m];
         Assert.False((bool)method.Invoke(null, args)!);
     }

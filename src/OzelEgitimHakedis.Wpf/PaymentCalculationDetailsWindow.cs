@@ -1,4 +1,4 @@
-﻿using System.Globalization;
+using System.Globalization;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -16,7 +16,7 @@ public sealed class PaymentCalculationDetailsWindow : Window
         Width = 1080; Height = 720; MinWidth = 620; MinHeight = 400;
         MaxWidth = SystemParameters.WorkArea.Width; MaxHeight = SystemParameters.WorkArea.Height;
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
-        Background = new SolidColorBrush(Color.FromRgb(8, 32, 57));
+        Background = NightTheme.Surface;
         var root = new Grid { Margin = new Thickness(18) };
         root.RowDefinitions.Add(new() { Height = GridLength.Auto });
         root.RowDefinitions.Add(new() { Height = GridLength.Auto });
@@ -28,12 +28,20 @@ public sealed class PaymentCalculationDetailsWindow : Window
             Foreground = Brushes.White, FontSize = 17, FontWeight = FontWeights.SemiBold,
             TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 10)
         };
-        root.Children.Add(heading);
+        heading.Margin = new Thickness(0);
+        var information = new InformationCard { Header = "HAKEDİŞ BİLGİLERİ", Content = heading, Margin = new Thickness(0, 0, 0, 12) };
+        information.Icon = new System.Windows.Shapes.Path
+        {
+            Data = Geometry.Parse("M6,2 H22 V30 H6 Z M10,9 H18 M10,15 H18 M10,21 H16"),
+            Stroke = (Brush)new BrushConverter().ConvertFromString("#E8C778")!, StrokeThickness = 1.7,
+            Width = 32, Height = 32, Stretch = Stretch.Uniform
+        };
+        root.Children.Add(information);
         var note = new TextBlock
         {
             Text = $"KDV istisnası: {(payment.Input.IsVatExempt ? "Evet" : "Hayır")}. Tutarlar kaydedilmiş hesap üzerinden tam hassasiyetle gösterilir; çıktılar iki ondalık basamaktır. Resmî rapor toplamları mevcut kayıt geçmişine göre açıklanır.\n" +
                    (payment.Calculation.AppliedConstants is null ? "Bu eski kayıtta kullanılan oranlar saklanmamış; güncel oranlar yerine geçirilmedi. Raporun eski kayıt uyumluluk hesabı varsayılan damga oranını kullanabilir." : "Oranlar bu hakedişle birlikte kaydedilen oranlardır."),
-            Foreground = new SolidColorBrush(Color.FromRgb(244, 194, 71)), TextWrapping = TextWrapping.Wrap,
+            Foreground = new SolidColorBrush(Color.FromRgb(232, 199, 120)), TextWrapping = TextWrapping.Wrap,
             Margin = new Thickness(0, 0, 0, 12)
         };
         Grid.SetRow(note, 1); root.Children.Add(note);

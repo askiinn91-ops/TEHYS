@@ -373,7 +373,7 @@ public sealed partial class OfficialDocumentOutputTests
             Assert.Equal(332516.074511856m, recalculated.Calculation.NetPayable);
             var output = OehsOfficialDocumentFactory.BuildSeparate(context)
                 .Single(document => document.Kind == OehsOfficialDocumentKind.HakedisRaporu);
-            Assert.Equal("332.516,08 TL", GetCellTextAt((FixedPage)output.Document.Pages[0].Child, 476d, 785d));
+            Assert.Equal("332.516,08 TL", GetCellTextAt((FixedPage)output.Document.Pages[0].Child, 495d, 777d));
         });
     }
 
@@ -561,9 +561,9 @@ public sealed partial class OfficialDocumentOutputTests
                 .Single(document => document.Kind == OehsOfficialDocumentKind.HakedisRaporu);
             var page = (FixedPage)output.Document.Pages[0].Child;
 
-            Assert.Equal("B", GetCellTextAt(page, 67d, 211d));
-            Assert.Equal("Fiyat Farkı Tutarı", GetCellTextAt(page, 120d, 211d));
-            Assert.Equal(expected, GetCellTextAt(page, 476d, 211d));
+            Assert.Equal("B", GetCellTextAt(page, 84d, 203d));
+            Assert.Equal("Fiyat Farkı Tutarı", GetCellTextAt(page, 137d, 203d));
+            Assert.Equal(expected, GetCellTextAt(page, 495d, 203d));
 
             var directory = Directory.CreateTempSubdirectory("oehs-report-b-");
             try
@@ -572,7 +572,7 @@ public sealed partial class OfficialDocumentOutputTests
                 PdfVectorWriter.Save(output.Document, path);
                 using var pdf = UglyToad.PdfPig.PdfDocument.Open(path);
                 Assert.Equal(WithoutWhitespace(expected),
-                    WithoutWhitespace(PdfTextInRectangle(pdf.GetPage(1), new Rect(476d, 211d, 250d, 28d))));
+                    WithoutWhitespace(PdfTextInRectangle(pdf.GetPage(1), new Rect(495d, 203d, 248d, 28d))));
             }
             finally
             {
@@ -668,6 +668,7 @@ public sealed partial class OfficialDocumentOutputTests
         // Exercise real editor handlers without constructor-driven persistence or window setup.
         CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo("tr-TR");
         var window = (MainWindow)RuntimeHelpers.GetUninitializedObject(typeof(MainWindow));
+        TestWorkspaceHarness.Attach(window);
         foreach (var field in typeof(MainWindow).GetFields(BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public))
         {
             if (typeof(FrameworkElement).IsAssignableFrom(field.FieldType)
@@ -683,21 +684,19 @@ public sealed partial class OfficialDocumentOutputTests
     }
 
     private static object CreateRoute(ProgressPaymentInput input) =>
-        Activator.CreateInstance(typeof(MainWindow).GetNestedType("RouteDraft", BindingFlags.NonPublic)!,
+        Activator.CreateInstance(typeof(WorkspaceModels).GetNestedType("RouteDraft", BindingFlags.NonPublic)!,
             "01", "Hat 01", input.DailyPrice, input.GuideDailyPrice,
             input.WorkDays, "IHALE-01", "12345678901", "Firma", "SOZ-01", input.ProgramType, input.ContractAmount, null)!;
 
-    private static T EditorField<T>(MainWindow window, string name) =>
-        (T)typeof(MainWindow).GetField(name, BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public)!.GetValue(window)!;
+    private static T EditorField<T>(MainWindow window, string name) => (T)TestWorkspaceHarness.Get(window,name)!;
 
-    private static void SetEditorField(MainWindow window, string name, object value) =>
-        typeof(MainWindow).GetField(name, BindingFlags.Instance | BindingFlags.NonPublic)!.SetValue(window, value);
+    private static void SetEditorField(MainWindow window, string name, object value) => TestWorkspaceHarness.Set(window,name,value);
 
     private static object? InvokeEditor(MainWindow window, string name, params object?[] arguments)
     {
         try
         {
-            return typeof(MainWindow).GetMethod(name, BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(window, arguments);
+            return TestWorkspaceHarness.Invoke(window,name,arguments);
         }
         catch (TargetInvocationException error) when (error.InnerException is not null)
         {
@@ -964,23 +963,23 @@ public sealed partial class OfficialDocumentOutputTests
             // Excel D6 = prior + current monthly K+T, less current I+R.
             // D7 contains only the current month's raw I+R.
             // With two 100 TL base periods, 20 TL previous F and 10 TL current F:
-            // A=220, B=10, C=230, D=120, E=110, F=0.
+            // PDF A=200, B=30, C=230, D=120, E=110, F=0.
             // The workbook's D11 already includes the current raw price difference, so G/D13=110.
-            Assert.Equal("220,00 TL", GetCellTextAt(paymentPage, 476d, 183d)); // A
-            Assert.Equal("10,00 TL", GetCellTextAt(paymentPage, 476d, 211d));  // B
-            Assert.Equal("230,00 TL", GetCellTextAt(paymentPage, 476d, 239d)); // C = A + B
-            Assert.Equal("120,000 TL", GetCellTextAt(paymentPage, 476d, 301d)); // Special Education D keeps the source three-decimal precision
-            Assert.Equal("110,00 TL", GetCellTextAt(paymentPage, 476d, 329d)); // E = C - D
-            Assert.Equal("0,00 TL", GetCellTextAt(paymentPage, 476d, 357d));   // F
-            Assert.Equal("110,00 TL", GetCellTextAt(paymentPage, 476d, 385d)); // G = D11 + D12
-            Assert.Equal("5,00 TL", GetCellTextAt(paymentPage, 476d, 757d));   // H
-            Assert.Equal("105,00 TL", GetCellTextAt(paymentPage, 476d, 785d)); // I = G - H
-            Assert.Equal("Bu Hakedişin Tutarı ( C - D )", GetCellTextAt(paymentPage, 120d, 329d));
+            Assert.Equal("200,00 TL", GetCellTextAt(paymentPage, 495d, 175d)); // A
+            Assert.Equal("30,00 TL", GetCellTextAt(paymentPage, 495d, 203d));  // B
+            Assert.Equal("230,00 TL", GetCellTextAt(paymentPage, 495d, 231d)); // C = A + B
+            Assert.Equal("120,00 TL", GetCellTextAt(paymentPage, 495d, 293d)); // The official form displays money with two decimal places
+            Assert.Equal("110,00 TL", GetCellTextAt(paymentPage, 495d, 321d)); // E = C - D
+            Assert.Equal("0,00 TL", GetCellTextAt(paymentPage, 495d, 349d));   // F
+            Assert.Equal("110,00 TL", GetCellTextAt(paymentPage, 495d, 377d)); // G = D11 + D12
+            Assert.Equal("5,00 TL", GetCellTextAt(paymentPage, 495d, 749d));   // H
+            Assert.Equal("105,00 TL", GetCellTextAt(paymentPage, 495d, 777d)); // I = G - H
+            Assert.Equal("Bu Hakedişin Tutarı ( C - D )", GetCellTextAt(paymentPage, 137d, 321d));
             Assert.Contains("Hakediş No : 2", paymentText, StringComparison.Ordinal);
             Assert.Contains("KESİNTİLER VE MAHSUPLAR", paymentText, StringComparison.Ordinal);
-            Assert.Contains("KDV (taşıma %10 + rehber %20)", paymentText, StringComparison.Ordinal);
-            Assert.Contains("KDV Tevkifatı (taşıma 5/10; rehber 9/10)", paymentText, StringComparison.Ordinal);
-            Assert.Contains("Damga Vergisi (oran %0,948)", paymentText, StringComparison.Ordinal);
+            Assert.Contains("KDV %10 + %20", paymentText, StringComparison.Ordinal);
+            Assert.Contains("KDV Tevkifatı ( 5/10 + 9/10 kesilen)", paymentText, StringComparison.Ordinal);
+            Assert.Contains("Damga Vergisi ( E - g x ‰ 9,48 )", paymentText, StringComparison.Ordinal);
 
             // The report must expose the exact payment period and contractor identity,
             // not only the computed monetary cells.
@@ -1110,9 +1109,9 @@ public sealed partial class OfficialDocumentOutputTests
                 basicOutputs.Where(output => output.Kind == OehsOfficialDocumentKind.HakedisRaporu));
             var basicPaymentText = GetPageText(
                 Assert.IsType<FixedPage>(basicPayment.Document.Pages[0].Child));
-            Assert.Contains("KDV (taşıma %10)", basicPaymentText, StringComparison.Ordinal);
+            Assert.Contains("KDV %10", basicPaymentText, StringComparison.Ordinal);
             Assert.DoesNotContain("rehber %0", basicPaymentText, StringComparison.Ordinal);
-            Assert.Contains("KDV Tevkifatı (taşıma 5/10)", basicPaymentText, StringComparison.Ordinal);
+            Assert.Contains("KDV Tevkifatı ( 5/10 kesilen)", basicPaymentText, StringComparison.Ordinal);
             Assert.DoesNotContain("rehber 0/10", basicPaymentText, StringComparison.Ordinal);
 
             var acceptanceOutputForMapping = Assert.Single(
@@ -1156,7 +1155,7 @@ public sealed partial class OfficialDocumentOutputTests
             // PDF templates therefore use the configured signatories.
             var contractorReportPage = Assert.IsType<FixedPage>(paymentOutput.Document.Pages[0].Child);
             Assert.Contains("Örnek Yüklenici", GetPageText(contractorReportPage), StringComparison.Ordinal);
-            Assert.DoesNotContain("M.Y.H.B.Y. Örnek No :4/10", GetPageText(contractorReportPage), StringComparison.Ordinal);
+            Assert.Contains("M.Y.H.B.Y. Örnek No :4/10", GetPageText(contractorReportPage), StringComparison.Ordinal);
 
             foreach (var output in outputs)
             {
@@ -1194,8 +1193,8 @@ public sealed partial class OfficialDocumentOutputTests
             var reportOuterFrame = Assert.Single(contractorReportPage.Children
                 .OfType<Border>()
                 .Where(border =>
-                    Math.Abs(FixedPage.GetLeft(border) - 67d) < 0.01 &&
-                    Math.Abs(FixedPage.GetTop(border) - 71d) < 0.01 &&
+                    Math.Abs(FixedPage.GetLeft(border) - 84d) < 0.01 &&
+                    Math.Abs(FixedPage.GetTop(border) - 58d) < 0.01 &&
                     Math.Abs(border.Width - 659d) < 0.01 &&
                     Math.Abs(border.Height - 1002d) < 0.01));
             Assert.Equal(1.6d, reportOuterFrame.BorderThickness.Bottom);
@@ -1208,7 +1207,7 @@ public sealed partial class OfficialDocumentOutputTests
             
             var eRowCells = contractorReportPage.Children
                 .OfType<Border>()
-                .Where(border => Math.Abs(FixedPage.GetTop(border) - 329d) < 0.01)
+                .Where(border => Math.Abs(FixedPage.GetTop(border) - 321d) < 0.01)
                 .ToArray();
             Assert.Equal(3, eRowCells.Length);
             Assert.All(eRowCells, border =>

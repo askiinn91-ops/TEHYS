@@ -45,7 +45,7 @@ public sealed partial class HakedisCreateHybridUiContractTests
             var list = Field<ListBox>(window, "ProgressRouteComboBox");
             list.Items.Add(route); list.SelectedItems.Add(route);
             Invoke(window, "UpdateHybridRouteDraftRows");
-            var rows = Field<System.Collections.ObjectModel.ObservableCollection<MainWindow.MultiRoutePaymentDraftRow>>(window, "_multiRoutePaymentRows");
+            var rows = Field<System.Collections.ObjectModel.ObservableCollection<WorkspaceModels.MultiRoutePaymentDraftRow>>(window, "_multiRoutePaymentRows");
             var row = Assert.Single(rows);
             Assert.Equal(0m, row.WorkDays);
             row.WorkDays = 17.5m; row.AcceptChanges();
@@ -90,7 +90,7 @@ public sealed partial class OfficialDocumentOutputTests
                     Assert.Contains(titles[i], WithoutWhitespace(pdf.GetPage(i + 1).Text), StringComparison.Ordinal);
                 OutputEvidenceStore.Save(folder.FullName, payment.Id, "combined-v1", new[] { path }, program);
                 Assert.True(OutputEvidenceStore.IsCurrent(folder.FullName, payment.Id, "combined-v1", program));
-                var saved = (string)typeof(MainWindow).GetMethod("SaveRouteDocumentsArchiveMetadata",
+                var saved = (string)typeof(OutputDocumentOperations).GetMethod("SaveRouteDocumentsArchiveMetadata",
                     System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic)!.Invoke(null, new object[] { payment, new[] { path } })!;
                 Assert.Equal(Path.GetDirectoryName(path), saved);
                 var evidenceFolder = Environment.GetEnvironmentVariable("OEHS_COMBINED_QA_OUTPUT");

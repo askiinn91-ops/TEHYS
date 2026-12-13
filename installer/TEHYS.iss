@@ -1,8 +1,8 @@
-﻿#define DataFolderName "TEHYS"
+#define DataFolderName "TEHYS"
 #define ExistingCleanTask
 #define CustomDataPreparation
 #ifndef AppVersion
-  #define AppVersion "0.1.7"
+  #define AppVersion "1.0.1"
 #endif
 #ifndef PackageDir
   #define PackageDir "..\dist\TEHYS-" + AppVersion + "-win-x64"
@@ -60,8 +60,8 @@ Name: "desktopicon"; Description: "Masaüstü kısayolu oluştur"; GroupDescript
 Name: "cleandata"; Description: "Temiz kurulum — eski kayıtları, yedekleri ve çıktıları sil"; GroupDescription: "Veriler (yalnız bu Windows kullanıcısı):"; Flags: unchecked
 [Files]
 Source: "{#PackageDir}\TEHYS.exe"; DestDir: "{app}"; Flags: ignoreversion
-Source: "{#PackageDir}\KULLANIM.txt"; DestDir: "{app}"; Flags: ignoreversion
-Source: "{#PackageDir}\Lisanslar\*"; DestDir: "{app}\Lisanslar"; Flags: ignoreversion recursesubdirs
+Source: "{#PackageDir}\KULLANIM.txt"; DestDir: "{userdesktop}\TEHYS\Kaynaklar"; Flags: onlyifdoesntexist uninsneveruninstall
+Source: "{#PackageDir}\Lisanslar\*"; DestDir: "{userdesktop}\TEHYS\Kaynaklar\Lisanslar"; Flags: onlyifdoesntexist uninsneveruninstall recursesubdirs
 [Icons]
 Name: "{group}\TEHYS"; Filename: "{app}\TEHYS.exe"
 Name: "{group}\TEHYS Kaldır"; Filename: "{uninstallexe}"

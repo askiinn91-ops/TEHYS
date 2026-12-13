@@ -170,7 +170,9 @@ internal static partial class OehsOfficialDocumentFactory
         double directorOffset = 142,
         double titleOffset = 164,
         double footerY = PageHeight - 26,
-        double footerX = 22)
+        double footerX = 22,
+        double footerFontSize = 8,
+        double approverX = 270)
     {
         AddText(page, "Düzenleyen", leftX, y, leftWidth, 24, 13.3, false, TextAlignment.Center);
         AddText(page, "Kontrol Eden", rightX, y, rightWidth, 24, 13.3, false, TextAlignment.Center);
@@ -179,11 +181,11 @@ internal static partial class OehsOfficialDocumentFactory
         AddText(page, context.PreparerRole, leftX, y + roleOffset, leftWidth, 23, 13.3, false, TextAlignment.Center);
         AddText(page, context.ControllerRole, rightX - 20, y + roleOffset, rightWidth + 40, 23, 13.3, false, TextAlignment.Center);
 
-        AddText(page, context.GeneratedDate.ToString("dd.MM.yyyy", Turkish), 270, y + dateOffset, 250, 24, 13.3, true, TextAlignment.Center);
-        AddText(page, context.ApproverName, 270, y + directorOffset, 250, 23, 13.3, false, TextAlignment.Center);
-        AddText(page, context.ApproverRole, 270, y + titleOffset, 250, 22, 13.3, false, TextAlignment.Center);
+        AddText(page, context.GeneratedDate.ToString("dd.MM.yyyy", Turkish), approverX, y + dateOffset, 250, 24, 13.3, true, TextAlignment.Center);
+        AddText(page, context.ApproverName, approverX, y + directorOffset, 250, 23, 13.3, false, TextAlignment.Center);
+        AddText(page, context.ApproverRole, approverX, y + titleOffset, 250, 22, 13.3, false, TextAlignment.Center);
         if (!string.IsNullOrWhiteSpace(footer))
-            AddText(page, footer, footerX, footerY, 330, 17, 8, false, TextAlignment.Left);
+            AddText(page, footer, footerX, footerY, 330, 17, footerFontSize, false, TextAlignment.Left);
     }
 
     private static ProgressPaymentCalculationConstants AppliedConstants(ProgressPaymentCalculation calculation) =>
@@ -195,7 +197,7 @@ internal static partial class OehsOfficialDocumentFactory
     private static string BuildStampTaxLabel(ProgressPaymentCalculation calculation)
     {
         var rate = AppliedConstants(calculation).StampTaxRate;
-        return $"Damga Vergisi (oran %{FormatPercent(rate)})";
+        return $"Damga Vergisi ( E - g x ‰ {(rate * 1000m).ToString("0.##", Turkish)} )";
     }
 
     private static string BuildVatRateLabel(
@@ -203,10 +205,10 @@ internal static partial class OehsOfficialDocumentFactory
         TransportationProgramType programType)
     {
         var rates = AppliedConstants(calculation);
-        var transport = $"taşıma %{FormatPercent(rates.TransportVatRate)}";
+        var transport = $"%{FormatPercent(rates.TransportVatRate)}";
         return programType == TransportationProgramType.BasicOrSecondary
-            ? $"KDV ({transport})"
-            : $"KDV ({transport} + rehber %{FormatPercent(rates.GuideVatRate)})";
+            ? $"KDV {transport}"
+            : $"KDV {transport} + %{FormatPercent(rates.GuideVatRate)}";
     }
 
     private static string BuildWithholdingLabel(
@@ -221,10 +223,10 @@ internal static partial class OehsOfficialDocumentFactory
             _ => $"%{FormatPercent(value)}"
         };
 
-        var transport = $"taşıma {Share(rates.TransportWithholdingShare)}";
+        var transport = Share(rates.TransportWithholdingShare);
         return programType == TransportationProgramType.BasicOrSecondary
-            ? $"KDV Tevkifatı ({transport})"
-            : $"KDV Tevkifatı ({transport}; rehber {Share(rates.GuideWithholdingShare)})";
+            ? $"KDV Tevkifatı ( {transport} kesilen)"
+            : $"KDV Tevkifatı ( {transport} + {Share(rates.GuideWithholdingShare)} kesilen)";
     }
 
     private static string BuildWorkTitle(

@@ -14,7 +14,7 @@ public sealed partial class HakedisCreateHybridUiContractTests
         {
             var root = LoadLayoutFragment(NamedElement(LoadMainWindowXaml(), "ProgressPanel"));
             var grid = new DataGrid { Style = (Style)root.FindResource("ModernDataGrid") };
-            Assert.Equal("#FF09283F", ((SolidColorBrush)grid.Background).Color.ToString());
+            Assert.Equal("#FF111F36", ((SolidColorBrush)grid.Background).Color.ToString());
             var row = new DataGridRow { Style = grid.RowStyle };
             Assert.Equal("#FFF0F6FC", ((SolidColorBrush)row.Foreground).Color.ToString());
             row.IsSelected = true;

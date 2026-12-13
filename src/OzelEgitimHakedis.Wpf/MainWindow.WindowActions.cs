@@ -23,6 +23,8 @@ public partial class MainWindow
         UpdateMaximizeRestoreButton();
     }
 
+    private void Minimize_Click(object sender, RoutedEventArgs e) => WindowState = WindowState.Minimized;
+
     private void Close_Click(object sender, RoutedEventArgs e) => Close();
 
     private void Header_MouseLeftButtonDown(object sender, System.Windows.Input.MouseButtonEventArgs e)

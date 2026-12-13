@@ -23,7 +23,16 @@ internal static class PayrollNativeAcceptance
     private static readonly BindingFlags Private = BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public;
     private static string output = "";
     private static T Control<T>(MainWindow window, string name) => (T)window.FindName(name);
-    private static object Call(MainWindow window, string name, params object[] args) => typeof(MainWindow).GetMethod(name, Private)!.Invoke(window, args)!;
+    private static object Call(MainWindow window,string name,params object[] args)
+    {
+        foreach(var owner in window.Workspace.Modules)
+        {
+            var method=owner.GetType().GetMethods(Private).FirstOrDefault(m=>m.Name==name&&m.IsAssembly);
+            if(method is not null)return method.Invoke(owner,args)!;
+        }
+        return typeof(MainWindow).GetMethod(name,Private)!.Invoke(window,args)!;
+    }
+
     private static T Property<T>(object owner, string name) => (T)owner.GetType().GetProperty(name, Private)!.GetValue(owner)!;
     private static void Check(bool condition, string message) { if (!condition) throw new InvalidOperationException(message); }
     private static void Pump()
@@ -36,6 +45,7 @@ internal static class PayrollNativeAcceptance
     [STAThread]
     private static int Main(string[] args)
     {
+        if(args.Length==2&&args[0]=="--shell-smoke")return ShellSmoke(args[1]);
         if (args.Length != 2) { Console.Error.WriteLine("Usage: NativeAcceptance <fixture.json> <evidence-directory>"); return 2; }
         CultureInfo.CurrentCulture = Turkish;
         CultureInfo.CurrentUICulture = Turkish;
@@ -75,6 +85,43 @@ internal static class PayrollNativeAcceptance
         app.Run(); return exitCode;
     }
 
+    private static int ShellSmoke(string evidenceDirectory)
+    {
+        output=Path.GetFullPath(evidenceDirectory);
+        Directory.CreateDirectory(output);
+        File.WriteAllText(Path.Combine(AppContext.BaseDirectory,OehsRuntimePaths.TestPackageMarkerFileName),"Isolated shell smoke only");
+        Check(OehsRuntimePaths.IsIsolatedTestPackage,"Missing isolation marker");
+        Check(Path.GetFullPath(OehsRuntimePaths.DataRoot).StartsWith(Path.GetFullPath(AppContext.BaseDirectory),StringComparison.OrdinalIgnoreCase),"Unsafe data root");
+        CultureInfo.CurrentCulture=Turkish;
+        CultureInfo.CurrentUICulture=Turkish;
+        // Initialize resources only. Do not run App.OnStartup: it contains real-profile migration.
+        var app=new App();app.InitializeComponent();
+        try
+        {
+            var window=new MainWindow();
+            window.WindowState=WindowState.Normal;window.Width=1366;window.Height=768;
+            var pages=new[]{"Home","Contract","Contractors","Lines","Progress","History","Archives","Reports","Settings","Signatories","Constants","Trace"};
+            foreach(var page in pages)
+            {
+                var button=new Button{Tag=page};
+                typeof(MainWindow).GetMethod("NavigationButton_Click",Private)!.Invoke(window,new object[]{button,new RoutedEventArgs()});
+                var content=(FrameworkElement)window.Content;
+                content.Measure(new Size(1366,768));content.Arrange(new Rect(0,0,1366,768));content.UpdateLayout();
+                Capture(window,"shell-"+page+".png");
+            }
+            Check(window.Workspace.View==window,"Presenter attached to wrong shell");
+            File.WriteAllText(Path.Combine(output,"shell-smoke.json"),JsonSerializer.Serialize(new {Pages=pages.Length,DataRoot=OehsRuntimePaths.DataRoot,View="MainWindow",Presenter="WorkspacePresenter",Result="Passed"},new JsonSerializerOptions{WriteIndented=true}));
+            window.Close();
+            return 0;
+        }
+        catch(Exception error)
+        {
+            File.WriteAllText(Path.Combine(output,"shell-smoke-error.txt"),error.ToString());
+            Console.Error.WriteLine(error);return 1;
+        }
+        finally {app.Shutdown();}
+    }
+
     private static void Run(MainWindow window, JsonElement[] samples, List<ContractDraftData> contracts, OehsProgramScopedApplicationDataStore store)
     {
         var evidence = new List<object>(); var pdfCount = 0; var roundingDifferences = 0;
@@ -90,7 +137,7 @@ internal static class PayrollNativeAcceptance
             routeBox.SelectedItems.Clear(); routeBox.SelectedItems.Add(routeBox.Items[0]); Pump();
             Control<ComboBox>(window, "ProgressPeriodMonthComboBox").SelectedIndex = 0; Pump();
             var grid = Control<DataGrid>(window, "MultiRoutePaymentGrid");
-            var row = grid.Items.OfType<MainWindow.MultiRoutePaymentDraftRow>().Single();
+            var row = grid.Items.OfType<WorkspaceModels.MultiRoutePaymentDraftRow>().Single();
             var properties = new[] { "WorkDays", "DailyPrice", "DiscountAmount", "PriceDifference", "GuideWorkDays", "GuideDailyPrice", "GuideDiscountAmount", "GuidePriceDifference", "TaxDebt", "SocialSecurityDebt", "MinimumWageSupport", "InspectionPenalty" };
             foreach (var property in properties)
             {

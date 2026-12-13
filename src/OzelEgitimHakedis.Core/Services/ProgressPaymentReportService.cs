@@ -10,6 +10,10 @@ public sealed record ProgressPaymentReportTotals(
     decimal CurrentTotal)
 {
     public decimal CurrentPriceDifference { get; init; }
+
+    // Presentation-only cumulative split for the current official PDF.
+    // Existing monthly/source-workbook totals and payment calculations are unchanged.
+    public decimal? CumulativePriceDifferenceForDisplay { get; init; }
 }
 
 public static class ProgressPaymentReportService
@@ -143,7 +147,8 @@ public static class ProgressPaymentReportService
             previousTotal,
             currentTotal)
         {
-            CurrentPriceDifference = currentPriceDifference
+            CurrentPriceDifference = currentPriceDifference,
+            CumulativePriceDifferenceForDisplay = previous.Sum(CalculateWorkbookPriceDifference) + currentPriceDifference
         };
     }
 

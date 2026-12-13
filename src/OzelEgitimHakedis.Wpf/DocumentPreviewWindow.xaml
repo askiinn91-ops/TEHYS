@@ -4,7 +4,7 @@
         Title="TEHYS — Belge Önizleme"
         Width="1080" Height="820" MinWidth="820" MinHeight="620"
         WindowStartupLocation="CenterOwner"
-        Background="#061E32" Foreground="#F0F6FC"
+        Background="#0B162B" Foreground="#F0F6FC"
         UseLayoutRounding="True"
         SnapsToDevicePixels="True">
     <Grid>
@@ -27,7 +27,7 @@
                            HorizontalAlignment="Right"/>
             </Grid>
         </Border>
-        <Border Grid.Row="1" Background="#12354D" BorderBrush="#466780" BorderThickness="0,0,0,1" Padding="12,5">
+        <Border Grid.Row="1" Background="#23374E" BorderBrush="#384C64" BorderThickness="0,0,0,1" Padding="12,5">
             <DockPanel LastChildFill="False">
                 <Button Content="Yazdır" DockPanel.Dock="Right" Click="Print_Click" Style="{StaticResource ModernButton}" MinWidth="100" Margin="8,0,0,0"/>
                 <Button Content="Sayfada bul" DockPanel.Dock="Right" Command="ApplicationCommands.Find" CommandTarget="{Binding ElementName=Viewer}" Margin="8,0,0,0"/>
@@ -47,7 +47,7 @@
         <DocumentViewer x:Name="Viewer"
                         Grid.Row="2"
                         Margin="12"
-                        Background="#09283F">
+                        Background="#111F36">
             <DocumentViewer.Template>
                 <ControlTemplate TargetType="DocumentViewer">
                     <DockPanel Background="{TemplateBinding Background}">

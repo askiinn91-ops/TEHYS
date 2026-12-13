@@ -34,7 +34,8 @@ internal static class OehsCombinedDocumentContext
             ReportNetPayable=contexts.Sum(c=>c.ReportNetPayable),PreviousDeduction=contexts.Sum(c=>c.PreviousDeduction),
             ReportTotals=new(contexts.Sum(c=>c.ReportTotals.CumulativeServiceAmount),contexts.Sum(c=>c.ReportTotals.CumulativePriceDifference),
                 contexts.Sum(c=>c.ReportTotals.CumulativeTotal),contexts.Sum(c=>c.ReportTotals.PreviousTotal),contexts.Sum(c=>c.ReportTotals.CurrentTotal))
-                {CurrentPriceDifference=contexts.Sum(c=>c.ReportTotals.CurrentPriceDifference)},
+                {CurrentPriceDifference=contexts.Sum(c=>c.ReportTotals.CurrentPriceDifference),
+                 CumulativePriceDifferenceForDisplay=contexts.Sum(c=>c.ReportTotals.CumulativePriceDifferenceForDisplay ?? c.ReportTotals.CumulativePriceDifference)},
             RawTransportPriceDifference=contexts.Sum(RawDifference)
         };
     }

@@ -36,7 +36,7 @@ public sealed partial class HakedisCreateHybridUiContractTests
             Invoke(window, "BeginContractorHistoryEdit", sample.ProgressPayment);
             Assert.Equal(exempt, Field<CheckBox>(window, "ContractorVatExemptCheckBox").IsChecked);
             if (!archived)
-                Assert.Equal(Invoke(window, "BuildContractorKey", firm), typeof(MainWindow).GetField("_editingContractorKey", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!.GetValue(window));
+                Assert.Equal(Invoke(window, "BuildContractorKey", firm), TestWorkspaceHarness.Get(window,"_editingContractorKey"));
         });
     }
 
@@ -254,6 +254,6 @@ public sealed partial class HakedisCreateHybridUiContractTests
     }
 
     private static object CreatePanelFirm(string name, string identity, TransportationProgramType program, string bank, bool exempt) =>
-        Activator.CreateInstance(typeof(MainWindow).GetNestedType("ContractorDraft", System.Reflection.BindingFlags.NonPublic)!,
+        Activator.CreateInstance(typeof(WorkspaceModels).GetNestedType("ContractorDraft", System.Reflection.BindingFlags.NonPublic)!,
             name, identity, "", "", "", bank, "", program, exempt)!;
 }

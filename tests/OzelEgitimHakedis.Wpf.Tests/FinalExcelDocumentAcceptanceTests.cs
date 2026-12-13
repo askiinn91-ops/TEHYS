@@ -105,8 +105,22 @@ public sealed partial class HakedisCreateHybridUiContractTests
                         if (financialSheet is not null)
                             foreach (var field in expected.GetProperty(financialSheet).EnumerateObject())
                             {
-                                var digits = output.Kind == OehsOfficialDocumentKind.HakedisRaporu && program == TransportationProgramType.SpecialEducation && field.Name == "D10" ? 3 : 2;
+                                var digits = 2;
                                 var value = field.Value.GetDecimal();
+                                if (financialSheet == "Hakediş Raporu")
+                                {
+                                    // Keep the source fixture and its calculation assertions above intact.
+                                    // Only the current official PDF presents cumulative price differences in B.
+                                    var displayedDifference = sample.GetProperty("Months").EnumerateArray()
+                                        .Sum(m => m.GetProperty("Difference").GetDecimal() +
+                                            (program == TransportationProgramType.SpecialEducation ? m.GetProperty("GuideDifference").GetDecimal() : 0m));
+                                    value = field.Name switch
+                                    {
+                                        "D6" => expected.GetProperty("Hakediş Raporu").GetProperty("D8").GetDecimal() - displayedDifference,
+                                        "D7" => displayedDifference,
+                                        _ => value
+                                    };
+                                }
                                 if (financialSheet == "Hakediş İcmali" && program == TransportationProgramType.BasicOrSecondary)
                                 {
                                     // Preserve source fixture verbatim, but explicitly remove its erroneous

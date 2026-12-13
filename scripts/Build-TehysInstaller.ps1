@@ -1,5 +1,5 @@
-﻿param(
-    [string]$Version = '0.1.7',
+param(
+    [string]$Version = '1.0.1',
     [Parameter(Mandatory)][string]$CompilerPath
 )
 $ErrorActionPreference = 'Stop'

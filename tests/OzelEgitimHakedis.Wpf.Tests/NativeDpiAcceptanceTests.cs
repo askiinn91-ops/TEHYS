@@ -39,7 +39,7 @@ public sealed partial class HakedisCreateHybridUiContractTests
                 var grid = (DataGrid)layout.FindName("MultiRoutePaymentGrid");
                 var rows = Enumerable.Range(1, 6).Select(i =>
                 {
-                    var row = new MainWindow.MultiRoutePaymentDraftRow { RouteNumber = i.ToString(System.Globalization.CultureInfo.InvariantCulture),
+                    var row = new WorkspaceModels.MultiRoutePaymentDraftRow { RouteNumber = i.ToString(System.Globalization.CultureInfo.InvariantCulture),
                         RouteName = "QA Hat " + i, WorkDays = 16 + i, DailyPrice = 2320m, PriceDifference = i * 125.25m };
                     row.Configure(TransportationProgramType.SpecialEducation, 100000m, false, ProgressPaymentCalculationConstants.Defaults);
                     return row;

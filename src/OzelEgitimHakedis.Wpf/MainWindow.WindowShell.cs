@@ -1,4 +1,4 @@
-﻿using System.Collections.ObjectModel;
+using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Globalization;
@@ -32,7 +32,7 @@ public partial class MainWindow
         UpdateMaximizeRestoreButton();
     }
 
-    private void ApplyWindowLayoutPreference(WindowLayoutPreference preference)
+    internal void ApplyWindowLayoutPreference(WindowLayoutPreference preference)
     {
         _windowLayoutPreference = preference;
 

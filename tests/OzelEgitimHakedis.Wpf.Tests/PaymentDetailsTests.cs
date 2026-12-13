@@ -34,7 +34,7 @@ public sealed class PaymentDetailsTests
     [InlineData("1.321,2946", 1321.2946)]
     public void WorkbookPrecision_IsAcceptedWithoutRounding(string text, double expected)
     {
-        var parse = typeof(MainWindow).GetMethod("TryParseRequiredMoney", BindingFlags.Static | BindingFlags.NonPublic)!;
+        var parse = typeof(WorkspaceMoney).GetMethod("TryParseRequiredMoney", BindingFlags.Static | BindingFlags.NonPublic)!;
         object?[] args = [text, 0m];
         Assert.True((bool)parse.Invoke(null, args)!);
         Assert.Equal((decimal)expected, args[1]);

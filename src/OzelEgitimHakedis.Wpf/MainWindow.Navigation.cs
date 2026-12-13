@@ -1,4 +1,4 @@
-﻿using System.Collections.ObjectModel;
+using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Globalization;
@@ -17,52 +17,14 @@ namespace OzelEgitimHakedis.Wpf;
 
 public partial class MainWindow
 {
-    private void NavigationButton_Click(object sender, RoutedEventArgs e)
+    internal void NavigationButton_Click(object sender, RoutedEventArgs e)
     {
         if (sender is not System.Windows.Controls.Button button)
             return;
 
         var page = button.Tag?.ToString() ?? "Home";
 
-        if (IsArchiveCorrection)
-        {
-            var correctionPage = _archiveCorrectionSection switch
-            {
-                ArchiveCorrectionSection.Contract => "Contract",
-                ArchiveCorrectionSection.Contractor => "Contractors",
-                ArchiveCorrectionSection.Route => "Lines",
-                ArchiveCorrectionSection.ProgressPayment => "Progress",
-                _ => string.Empty
-            };
-
-            if (!string.Equals(page, correctionPage, StringComparison.Ordinal) &&
-                !(correctionPage == "Progress" && page == "Trace"))
-            {
-                NightMessageBox.Show(
-                    "Arşiv düzeltmesi devam ediyor. Önce DÜZENLEME İPTAL veya düzenleme kaydetme işlemini tamamlayın.",
-                    "OEHS — Düzenleme Devam Ediyor",
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Information);
-                return;
-            }
-        }
-
-        if (page == "Signatories" && _operationsReady)
-        {
-            try
-            {
-                LoadSignatoriesIntoFields();
-            }
-            catch (Exception ex)
-            {
-                NightMessageBox.Show(
-                    ex.Message,
-                    "OEHS — İmzacı Ayarları Okunamadı",
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Error);
-                return;
-            }
-        }
+        if(!Workspace.TryNavigate(page))return;
 
         HomePanel.Visibility = page == "Home" ? Visibility.Visible : Visibility.Collapsed;
         CalculationTracePanel.Visibility = page == "Trace" ? Visibility.Visible : Visibility.Collapsed;
@@ -71,8 +33,7 @@ public partial class MainWindow
         LinesPanel.Visibility = page == "Lines" ? Visibility.Visible : Visibility.Collapsed;
         ContractorsPanel.Visibility = page == "Contractors" ? Visibility.Visible : Visibility.Collapsed;
         RecordsPanel.Visibility = page is "History" or "Archives" ? Visibility.Visible : Visibility.Collapsed;
-        SelectRecordsSection(page);
-        if (page == "Trace" && _operationsReady) RefreshCalculationTraceLive();
+        Workspace.AfterNavigation(page);
         HistoryPanel.Visibility = page == "History" ? Visibility.Visible : Visibility.Collapsed;
         ArchivePanel.Visibility = page == "Archives" ? Visibility.Visible : Visibility.Collapsed;
         SummaryPanel.Visibility = page == "Summary" ? Visibility.Visible : Visibility.Collapsed;
@@ -112,12 +73,12 @@ public partial class MainWindow
         UpdateActiveNavigation(page);
     }
 
-    private void UpdateShellText(string module)
+    internal void UpdateShellText(string module)
     {
         HeaderModuleText.Text = module;
     }
 
-    private void UpdateActiveNavigation(string page)
+    internal void UpdateActiveNavigation(string page)
     {
         foreach (var button in new[]
         {

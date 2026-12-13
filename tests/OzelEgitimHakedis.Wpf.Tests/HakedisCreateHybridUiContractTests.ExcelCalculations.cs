@@ -29,14 +29,14 @@ public sealed partial class HakedisCreateHybridUiContractTests
             try
             {
                 var window=CreateHybridUpdateHarness(Path.Combine(temp.FullName,"data"));
-                var rows=Field<ObservableCollection<MainWindow.MultiRoutePaymentDraftRow>>(window,"_multiRoutePaymentRows");
+                var rows=Field<ObservableCollection<WorkspaceModels.MultiRoutePaymentDraftRow>>(window,"_multiRoutePaymentRows");
                 var row=Assert.Single(rows);
                 row.Configure(program,500000m,exempt,ProgressPaymentCalculationConstants.Defaults with
                 {TransportVatRate=.13m,GuideVatRate=.22m,TransportWithholdingShare=.7m,GuideWithholdingShare=.8m,StampTaxRate=.012m,AdditionalGuaranteeRate=.09m});
                 row.WorkDays=10;row.DailyPrice=1000;row.PriceDifference=500;row.DiscountAmount=100;
                 row.GuideWorkDays=6;row.GuideDailyPrice=100;row.GuidePriceDifference=50;row.GuideDiscountAmount=10;
                 row.TaxDebt=10;row.SocialSecurityDebt=20;row.MinimumWageSupport=30;row.InspectionPenalty=40;
-                var second=new MainWindow.MultiRoutePaymentDraftRow{RouteName="İkinci hat",WorkDays=5,DailyPrice=500};
+                var second=new WorkspaceModels.MultiRoutePaymentDraftRow{RouteName="İkinci hat",WorkDays=5,DailyPrice=500};
                 second.Configure(program,500000m,exempt,ProgressPaymentCalculationConstants.Defaults);
                 rows.Add(second);
                 var grid=Field<DataGrid>(window,"MultiRoutePaymentGrid");grid.AutoGenerateColumns=false;grid.ItemsSource=rows;
@@ -105,7 +105,7 @@ public sealed partial class HakedisCreateHybridUiContractTests
             try
             {
                 var window=CreateHybridUpdateHarness(Path.Combine(temp.FullName,"data"));
-                Field<ObservableCollection<MainWindow.MultiRoutePaymentDraftRow>>(window,"_multiRoutePaymentRows").Single().WorkDays=-1;
+                Field<ObservableCollection<WorkspaceModels.MultiRoutePaymentDraftRow>>(window,"_multiRoutePaymentRows").Single().WorkDays=-1;
                 var path=Path.Combine(temp.FullName,"existing.xlsx");File.WriteAllText(path,"existing workbook");
                 Assert.False((bool)Invoke(window,"SaveHybridTableExcel",path)!);
                 Assert.Equal("existing workbook",File.ReadAllText(path));

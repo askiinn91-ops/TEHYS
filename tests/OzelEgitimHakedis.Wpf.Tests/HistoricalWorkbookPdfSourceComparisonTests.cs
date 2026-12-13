@@ -25,6 +25,10 @@ public sealed class HistoricalWorkbookPdfSourceComparisonTests
         RunOnSta(() =>
         {
             var special = BuildSpecialEducationSourceContext();
+            // Retain the historical workbook values even though the current PDF uses a cumulative A/B split.
+            Assert.Equal(146640.603m, special.ReportTotals.CumulativeServiceAmount);
+            Assert.Equal(1403.573m, special.ReportTotals.CurrentPriceDifference);
+            Assert.Equal(54725.903m, special.ReportTotals.PreviousTotal);
             var specialOutputs = OehsOfficialDocumentFactory.BuildSeparate(special);
             Assert.Equal(4, specialOutputs.Count);
             AssertSpecialEducationSourceFields(specialOutputs);
@@ -364,10 +368,10 @@ public sealed class HistoricalWorkbookPdfSourceComparisonTests
         IReadOnlyList<OehsOfficialDocumentOutput> outputs)
     {
         var report = PageText(outputs, OehsOfficialDocumentKind.HakedisRaporu);
-        Assert.Contains("146.640,60 TL", report, StringComparison.Ordinal);
-        Assert.Contains("1.403,57 TL", report, StringComparison.Ordinal);
+        Assert.Contains("145.237,03 TL", report, StringComparison.Ordinal);
+        Assert.Contains("2.807,15 TL", report, StringComparison.Ordinal);
         Assert.Contains("148.044,18 TL", report, StringComparison.Ordinal);
-        Assert.Contains("54.725,903 TL", report, StringComparison.Ordinal);
+        Assert.Contains("54.725,90 TL", report, StringComparison.Ordinal);
         Assert.Contains("93.318,27 TL", report, StringComparison.Ordinal);
         Assert.Contains("968,87 TL", report, StringComparison.Ordinal);
         Assert.Contains("92.349,40 TL", report, StringComparison.Ordinal);

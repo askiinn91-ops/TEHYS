@@ -17,7 +17,7 @@ public static class OehsRuntimePaths
         AppContext.BaseDirectory,
         GetLocalApplicationDataDirectory(),
         GetDesktopDirectory(),
-        File.Exists(Path.Combine(AppContext.BaseDirectory, TestPackageMarkerFileName)));
+        false);
 
     public static string DataRoot => Current.DataRoot;
     public static string ApplicationDataFilePath => Current.ApplicationDataFilePath;
@@ -30,7 +30,6 @@ public static class OehsRuntimePaths
 
     public static void PrepareDesktopStorage(string? installationDirectory = null)
     {
-        if (IsIsolatedTestPackage) return;
         OehsDesktopStorageMigration.Ensure(Current,
             Path.Combine(GetLocalApplicationDataDirectory(), "OEHS"),
             Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "OEHS"),

@@ -81,7 +81,7 @@ public sealed partial class HakedisCreateHybridUiContractTests
             var footer=(Border)((FrameworkElement)names.Parent).Parent;
             var bounds=names.TransformToAncestor(footer).TransformBounds(new Rect(names.RenderSize));
             Assert.True(bounds.Bottom<=footer.ActualHeight-footer.Padding.Bottom-1, $"Names extend to {bounds.Bottom} in footer height {footer.ActualHeight}");
-            var decoration=((StackPanel)names.Parent).Children.OfType<Border>().Single();
+            var decoration=((StackPanel)names.Parent).Children.OfType<Border>().Single(b=>b.Height==1);
             var decorationBounds=decoration.TransformToAncestor(footer).TransformBounds(new Rect(decoration.RenderSize));
             Assert.True(decorationBounds.Bottom<=footer.ActualHeight-footer.Padding.Bottom+0.5);
             SavePaymentDetailsPreview(layout,$"credits-full-navigation-{width:0}.png");
@@ -98,7 +98,7 @@ public sealed partial class HakedisCreateHybridUiContractTests
         Assert.Contains(grid.Descendants(),e=>(string?)e.Attribute("Header")=="Hakediş Gün Sayısı");
         var support=Assert.Single(grid.Descendants().Where(e=>(string?)e.Attribute("Header")=="Asgari Ücret Desteği"));
         Assert.DoesNotContain(support.Descendants(),e=>(string?)e.Attribute("Property")=="IsEnabled");
-        var row=new MainWindow.MultiRoutePaymentDraftRow {MinimumWageSupportEnabled=false};
+        var row=new WorkspaceModels.MultiRoutePaymentDraftRow {MinimumWageSupportEnabled=false};
         row.MinimumWageSupport=150;
         Assert.Equal(150m,row.CreateInput().MinimumWageSupport);
         RunOnSta(() =>
@@ -108,9 +108,9 @@ public sealed partial class HakedisCreateHybridUiContractTests
             Assert.True(Field<TextBox>(editor,"MinimumWageSupportTextBox").IsEnabled);
             Assert.Equal(Visibility.Collapsed,Field<CheckBox>(editor,"MinimumWageSupportEnabledCheckBox").Visibility);
             var credits=NamedElement(LoadMainWindowXaml(),"CreatorCreditsTextBlock");
-            Assert.Equal("Aşkın KESKİNBALTA & Murat ÇALIMLIER",((string?)credits.Attribute("Text"))?.Replace("\n"," ",StringComparison.Ordinal));
+            Assert.Equal("Created by Aşkın KESKİNBALTA & Murat ÇALIMLIER",((string?)credits.Attribute("Text"))?.Replace("\n"," ",StringComparison.Ordinal));
             var footer=LoadLayoutFragment(credits.Parent!.Parent!);
-            ArrangeLayout(footer,215,100);
+            ArrangeLayout(footer,215,240);
             SavePaymentDetailsPreview(footer,"nov3-credits.png");
         });
     }

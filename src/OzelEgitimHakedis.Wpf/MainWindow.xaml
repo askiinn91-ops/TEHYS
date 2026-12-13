@@ -1,4 +1,4 @@
-﻿<Window x:Class="OzelEgitimHakedis.Wpf.MainWindow"
+<Window x:Class="OzelEgitimHakedis.Wpf.MainWindow"
         xml:lang="tr-TR"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -57,9 +57,9 @@
                             Width="170"
                             HorizontalAlignment="Left"
                             VerticalAlignment="Center"
-                            Background="#092746"
+                            Background="#132541"
                             CornerRadius="9"
-                            BorderBrush="#24496B"
+                            BorderBrush="#384C64"
                             BorderThickness="1"
                             Padding="8.5,6.5"
                             Margin="11.5,0,0,0">
@@ -81,7 +81,7 @@
                             <ColumnDefinition Width="44"/>
                             <ColumnDefinition Width="44"/>
                         </Grid.ColumnDefinitions>
-                        <Border Grid.Column="0" Background="#082744" BorderBrush="#24496B" BorderThickness="1" CornerRadius="9" Padding="8,6">
+                        <Border Grid.Column="0" Background="#23374E" BorderBrush="#384C64" BorderThickness="1" CornerRadius="9" Padding="8,6">
                             <StackPanel>
                                 <TextBlock Text="AKTİF MODÜL" Foreground="#8FA8C0" FontSize="10" FontWeight="SemiBold"/>
                                 <TextBlock x:Name="HeaderModuleText" Text="Ana Ekran" Foreground="White" FontSize="11.5" FontWeight="SemiBold" Margin="0,2,0,0"/>
@@ -134,67 +134,74 @@
                     <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" CanContentScroll="False">
                     <StackPanel Margin="0,6,0,0">
                         <Button x:Name="NavHome" Tag="Home" Uid="Active" Style="{StaticResource NavButton}" Click="NavigationButton_Click">
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE80F;" FontSize="15" Width="42"/>
+                            <StackPanel Orientation="Horizontal"><Viewbox Width="20" Height="20" Margin="5,0,17,0" VerticalAlignment="Center"><Path Width="24" Height="24" Data="M3,11 L12,3 21,11 M5,10 V21 H10 V15 H14 V21 H19 V10" Stroke="{StaticResource MetricGold}" StrokeThickness="1.7" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/></Viewbox>
                                 <TextBlock Text="ANA EKRAN" FontSize="11.5" FontWeight="SemiBold"/>
                             </StackPanel>
                         </Button>
-                        <Border Height="3" Background="#557A9D" Margin="10,8" CornerRadius="1.5"/>
+                        <Border Height="3" Background="#384C64" Margin="10,8" CornerRadius="1.5"/>
                         <Button x:Name="NavContract" Style="{StaticResource NavButton}" Tag="Contract" Click="NavigationButton_Click">
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE8D2;" FontSize="15" Width="42"/>
+                            <StackPanel Orientation="Horizontal"><Viewbox Width="20" Height="20" Margin="5,0,17,0" VerticalAlignment="Center"><Path Width="24" Height="24" Data="M5,2 H14 L20,8 V22 H5 Z M14,2 V8 H20 M9,12 H16 M9,16 H16" Stroke="{StaticResource MetricGold}" StrokeThickness="1.7" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/></Viewbox>
                                 <TextBlock Text="İHALE BİLGİLERİ" FontSize="11.5" FontWeight="SemiBold"/>
                             </StackPanel>
                         </Button>
-<Button x:Name="NavSignatories" Style="{StaticResource NavButton}" Tag="Signatories" Click="NavigationButton_Click"><StackPanel Orientation="Horizontal"><TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE70F;" FontSize="15" Width="42"/><TextBlock Text="RESMÎ BELGE İMZACILARI" Width="120" TextWrapping="Wrap" FontSize="10.5" FontWeight="SemiBold"/></StackPanel></Button>
+<Button x:Name="NavSignatories" Style="{StaticResource NavButton}" Tag="Signatories" Click="NavigationButton_Click"><StackPanel Orientation="Horizontal"><Viewbox Width="20" Height="20" Margin="5,0,17,0" VerticalAlignment="Center"><Path Width="24" Height="24" Data="M4,16 L4,21 L9,21 L21,9 L16,4 Z M14,6 L19,11" Stroke="{StaticResource MetricGold}" StrokeThickness="1.7" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/></Viewbox><TextBlock Text="RESMÎ BELGE İMZACILARI" Width="120" TextWrapping="Wrap" FontSize="10.5" FontWeight="SemiBold"/></StackPanel></Button>
                         <Button x:Name="NavContractors" Style="{StaticResource NavButton}" Tag="Contractors" Click="NavigationButton_Click">
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE70B;" FontSize="15" Width="42"/>
+                            <StackPanel Orientation="Horizontal"><Viewbox Width="20" Height="20" Margin="5,0,17,0" VerticalAlignment="Center"><Path Width="24" Height="24" Data="M9,4 A3.5,3.5 0 1 1 8.99,4 M3,20 V18 Q3,13 9,13 Q15,13 15,18 V20 M17,5 A3,3 0 0 1 17,11 M18,14 Q22,15 22,20" Stroke="{StaticResource MetricGold}" StrokeThickness="1.7" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/></Viewbox>
                                 <TextBlock Text="YÜKLENİCİ FİRMALAR" FontSize="11.5" FontWeight="SemiBold"/>
                             </StackPanel>
                         </Button>
                         <Button x:Name="NavLines" Style="{StaticResource NavButton}" Tag="Lines" Click="NavigationButton_Click">
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE8A5;" FontSize="15" Width="42"/>
+                            <StackPanel Orientation="Horizontal"><Viewbox Width="20" Height="20" Margin="5,0,17,0" VerticalAlignment="Center"><Path Width="24" Height="24" Data="M6,3 H18 Q21,3 21,6 V18 H3 V6 Q3,3 6,3 Z M3,12 H21 M7,6 V10 M17,6 V10 M6,21 V18 M18,21 V18 M6,15 H7 M17,15 H18" Stroke="{StaticResource MetricGold}" StrokeThickness="1.7" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/></Viewbox>
                                 <TextBlock Text="HATLAR" FontSize="11.5" FontWeight="SemiBold"/>
                             </StackPanel>
                         </Button>
                         <Button x:Name="NavProgress" Style="{StaticResource NavButton}" Tag="Progress" Click="NavigationButton_Click">
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE9D2;" FontSize="15" Width="42"/>
+                            <StackPanel Orientation="Horizontal"><Viewbox Width="20" Height="20" Margin="5,0,17,0" VerticalAlignment="Center"><Path Width="24" Height="24" Data="M7,3 H17 Q19,3 19,5 V19 Q19,21 17,21 H7 Q5,21 5,19 V5 Q5,3 7,3 Z M8,7 H16 M8,12 H10 M14,12 H16 M8,16 H10 M14,16 H16" Stroke="{StaticResource MetricGold}" StrokeThickness="1.7" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/></Viewbox>
                                 <TextBlock Text="HAKEDİŞ OLUŞTUR" FontSize="11.5" FontWeight="SemiBold"/>
                             </StackPanel>
                         </Button>
 <Button x:Name="NavReports" Style="{StaticResource NavButton}" Tag="Reports" Click="NavigationButton_Click">
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE9D2;" FontSize="15" Width="42"/>
+                            <StackPanel Orientation="Horizontal"><Viewbox Width="20" Height="20" Margin="5,0,17,0" VerticalAlignment="Center"><Path Width="24" Height="24" Data="M3,8 H21 V21 H3 Z M7,8 V3 H17 V8 M7,14 H17 M7,17 H15" Stroke="{StaticResource MetricGold}" StrokeThickness="1.7" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/></Viewbox>
                                 <TextBlock Text="ÇIKTILAR" FontSize="11.5" FontWeight="SemiBold"/>
                             </StackPanel>
                         </Button>
-                        <Border Height="3" Background="#557A9D" Margin="10,8" CornerRadius="1.5"/>
+                        <Border Height="3" Background="#384C64" Margin="10,8" CornerRadius="1.5"/>
 
                         <Button x:Name="NavHistory" Style="{StaticResource NavButton}" Tag="History" Click="NavigationButton_Click">
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE81C;" FontSize="15" Width="42"/>
+                            <StackPanel Orientation="Horizontal"><Viewbox Width="20" Height="20" Margin="5,0,17,0" VerticalAlignment="Center"><Path Width="24" Height="24" Data="M3,6 H21 V10 H3 Z M5,10 V21 H19 V10 M9,14 H15" Stroke="{StaticResource MetricGold}" StrokeThickness="1.7" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/></Viewbox>
                                 <TextBlock Text="KAYITLAR VE ARŞİV" FontSize="11.5" FontWeight="SemiBold"/>
                             </StackPanel>
                         </Button>
 
 
                         <Button x:Name="NavSettings" Style="{StaticResource NavButton}" Tag="Settings" Click="NavigationButton_Click">
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE713;" FontSize="15" Width="42"/>
+                            <StackPanel Orientation="Horizontal"><Viewbox Width="20" Height="20" Margin="5,0,17,0" VerticalAlignment="Center"><Path Width="24" Height="24" Data="M4,6 H20 M4,12 H20 M4,18 H20 M8,4 V8 M16,10 V14 M10,16 V20" Stroke="{StaticResource MetricGold}" StrokeThickness="1.7" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/></Viewbox>
                                 <TextBlock Text="AYARLAR" FontSize="11.5" FontWeight="SemiBold"/>
                             </StackPanel>
                         </Button>
 
                     </StackPanel>
                     </ScrollViewer>
-                    <Border Grid.Row="1" Margin="11.5,6,11.5,8" Padding="8.5,7" CornerRadius="9" Background="#082845" BorderBrush="#73581E" BorderThickness="1">
+                    <Border x:Name="InstitutionSignatureCard" Grid.Row="1" Background="#132541" CornerRadius="10"
+                            BorderBrush="{StaticResource PremiumInputBorderBrush}" BorderThickness="1" Margin="12,6,12,12" Padding="10">
                         <StackPanel>
-                            <TextBlock Text="Created by" Foreground="#A8BCD0" FontSize="11" FontWeight="SemiBold"/>
-                            <TextBlock x:Name="CreatorCreditsTextBlock" Text="Aşkın KESKİNBALTA&#x0a;&amp; Murat ÇALIMLIER" Foreground="{StaticResource Gold500Brush}" FontSize="11" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,2,0,0"/>
-                            <Border Height="2" Width="74" Background="{StaticResource Gold500Brush}" HorizontalAlignment="Left" Margin="0,6,0,0" CornerRadius="1"/>
+                            <Border Background="{StaticResource Navy900Brush}" BorderBrush="{StaticResource Line200Brush}"
+                                    BorderThickness="1" CornerRadius="7" Padding="7,9">
+                                <StackPanel>
+                                    <Viewbox Width="22" Height="22" HorizontalAlignment="Center">
+                                        <Path Stroke="{StaticResource Gold600Brush}" StrokeThickness="1.3" StrokeLineJoin="Round"
+                                              Data="M2,10 L16,2 30,10 Z M4,28 L28,28 M7,12 L7,25 M13,12 L13,25 M19,12 L19,25 M25,12 L25,25 M3,31 L29,31"/>
+                                    </Viewbox>
+                                    <Viewbox Stretch="Uniform" StretchDirection="DownOnly" Margin="0,8,0,2">
+                                        <TextBlock x:Name="SignatureInstitution" Text="Sivaslı İlçe Milli Eğitim Müdürlüğü" TextWrapping="NoWrap"
+                                                   FontFamily="Segoe UI" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource MetricGold}"/>
+                                    </Viewbox>
+                                </StackPanel>
+                            </Border>
+                            <TextBlock Text="Taşımalı Eğitim&#x0a;Hakediş Sistemi" Foreground="White" FontSize="12" FontWeight="SemiBold" Margin="2,10,0,0"/>
+                            <Border Height="1" Background="#776444" Margin="0,9"/>
+                            <TextBlock x:Name="CreatorCreditsTextBlock" Text="Created by Aşkın KESKİNBALTA&#x0a;&amp; Murat ÇALIMLIER"
+                                       Foreground="{StaticResource MetricGold}" FontSize="11" FontWeight="SemiBold" TextWrapping="Wrap"/>
                         </StackPanel>
                     </Border>
                 </Grid>
@@ -202,7 +209,7 @@
                 <!-- İÇERİK -->
                 <Border Grid.Row="1" Grid.Column="1" Background="{StaticResource Navy900Brush}" CornerRadius="13,0,13,0" Padding="11.5">
                     <Grid>
-                        <Grid x:Name="HomePanel" Background="#061C32">
+                        <Grid x:Name="HomePanel" Background="#0B162B">
 
  <Grid.Resources>
   <!-- Project-owned vector symbols: stable on every Windows installation. -->
@@ -222,34 +229,34 @@
    </ControlTemplate></Setter.Value></Setter>
   </Style>
   <Style x:Key="HomeFinanceCard" TargetType="Border">
-   <Setter Property="Background" Value="#0D2B49"/><Setter Property="BorderBrush" Value="#234361"/>
-   <Setter Property="BorderThickness" Value="1"/><Setter Property="CornerRadius" Value="6"/>
+   <Setter Property="Background" Value="{StaticResource InformationCardSurface}"/><Setter Property="BorderBrush" Value="#384C64"/>
+   <Setter Property="BorderThickness" Value="0"/><Setter Property="CornerRadius" Value="13"/>
    <Setter Property="Margin" Value="0,0,10,10"/><Setter Property="MinHeight" Value="124"/>
   </Style>
   <Style x:Key="HomeGoldButton" TargetType="Button" BasedOn="{StaticResource SecondaryButton}">
    <Setter Property="Background" Value="{StaticResource NightPrimaryBrush}"/><Setter Property="Foreground" Value="#08223A"/>
-   <Setter Property="BorderBrush" Value="#FFDC7D"/><Setter Property="Padding" Value="20,10"/>
+   <Setter Property="BorderBrush" Value="#E8C778"/><Setter Property="Padding" Value="20,10"/>
    <Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Height" Value="Auto"/><Setter Property="MinHeight" Value="48"/>
    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
     <Border x:Name="GoldActionBorder" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="6" Padding="{TemplateBinding Padding}">
      <StackPanel Orientation="Horizontal" HorizontalAlignment="Center"><Viewbox Width="25" Height="25" Margin="0,0,10,0"><Path Width="32" Height="32" Stretch="Uniform" Data="M20,29 L4,29 4,2 20,2 26,8 26,17 M20,2 L20,8 26,8 M8,13 L19,13 M8,18 L16,18 M32,24 A8,8 0 1 1 16,24 A8,8 0 1 1 32,24 M20,24 L28,24 M24,20 L24,28" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.7" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/></Viewbox><ContentPresenter VerticalAlignment="Center"/></StackPanel>
     </Border>
-    <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="GoldActionBorder" Property="Background" Value="#BDE9FC"/></Trigger><Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="GoldActionBorder" Property="BorderBrush" Value="White"/></Trigger><Trigger Property="IsPressed" Value="True"><Setter TargetName="GoldActionBorder" Property="Opacity" Value="0.8"/></Trigger><Trigger Property="IsEnabled" Value="False"><Setter TargetName="GoldActionBorder" Property="Opacity" Value="0.45"/></Trigger></ControlTemplate.Triggers>
+    <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="GoldActionBorder" Property="Background" Value="#E8C778"/></Trigger><Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="GoldActionBorder" Property="BorderBrush" Value="White"/></Trigger><Trigger Property="IsPressed" Value="True"><Setter TargetName="GoldActionBorder" Property="Opacity" Value="0.8"/></Trigger><Trigger Property="IsEnabled" Value="False"><Setter TargetName="GoldActionBorder" Property="Opacity" Value="0.45"/></Trigger></ControlTemplate.Triggers>
    </ControlTemplate></Setter.Value></Setter>
   </Style>
   <Style x:Key="HomeComboItem" TargetType="ComboBoxItem" BasedOn="{StaticResource {x:Type ComboBoxItem}}">
-   <Setter Property="Background" Value="#0B2946"/><Setter Property="Foreground" Value="White"/>
-   <Style.Triggers><Trigger Property="IsHighlighted" Value="True"><Setter Property="Background" Value="#254D70"/></Trigger><Trigger Property="IsSelected" Value="True"><Setter Property="Background" Value="#315777"/></Trigger></Style.Triggers>
+   <Setter Property="Background" Value="#23374E"/><Setter Property="Foreground" Value="White"/>
+   <Style.Triggers><Trigger Property="IsHighlighted" Value="True"><Setter Property="Background" Value="#354C65"/></Trigger><Trigger Property="IsSelected" Value="True"><Setter Property="Background" Value="#354C65"/></Trigger></Style.Triggers>
   </Style>
   <Style x:Key="HomeFilterCombo" TargetType="ComboBox" BasedOn="{StaticResource FieldComboBox}">
-   <Setter Property="Height" Value="36"/><Setter Property="Background" Value="#0B2946"/><Setter Property="Foreground" Value="White"/><Setter Property="BorderBrush" Value="#315371"/>
+   <Setter Property="Height" Value="36"/><Setter Property="Background" Value="#23374E"/><Setter Property="Foreground" Value="White"/><Setter Property="BorderBrush" Value="#617C99"/>
    <Setter Property="ItemContainerStyle" Value="{StaticResource HomeComboItem}"/>
    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ComboBox"><Grid>
     <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="5"/>
     <ContentPresenter Margin="10,3,30,3" VerticalAlignment="Center" IsHitTestVisible="False" Content="{TemplateBinding SelectionBoxItem}" ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}" ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}" ContentStringFormat="{TemplateBinding SelectionBoxItemStringFormat}"/>
     <Path Data="M0,0 L5,5 10,0" Stroke="#C6D9F0" StrokeThickness="1.5" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,12,0"/>
     <ToggleButton Focusable="False" ClickMode="Press" IsChecked="{Binding IsDropDownOpen,RelativeSource={RelativeSource TemplatedParent},Mode=TwoWay}"><ToggleButton.Template><ControlTemplate TargetType="ToggleButton"><Border Background="Transparent"/></ControlTemplate></ToggleButton.Template></ToggleButton>
-    <Popup Placement="Bottom" IsOpen="{TemplateBinding IsDropDownOpen}" AllowsTransparency="True" Focusable="False"><Border Background="#0B2946" BorderBrush="#315371" BorderThickness="1" MinWidth="{Binding ActualWidth,RelativeSource={RelativeSource TemplatedParent}}" MaxHeight="280"><ScrollViewer CanContentScroll="True"><ItemsPresenter/></ScrollViewer></Border></Popup>
+    <Popup Placement="Bottom" IsOpen="{TemplateBinding IsDropDownOpen}" AllowsTransparency="True" Focusable="False"><Border Background="#23374E" BorderBrush="#617C99" BorderThickness="1" MinWidth="{Binding ActualWidth,RelativeSource={RelativeSource TemplatedParent}}" MaxHeight="280"><ScrollViewer CanContentScroll="True"><ItemsPresenter/></ScrollViewer></Border></Popup>
    </Grid><ControlTemplate.Triggers><Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.5"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
   </Style>
  </Grid.Resources>
@@ -266,67 +273,27 @@
    <TextBlock x:Name="HomeSelectedTenderSummaryTextBlock" Foreground="#AFC5DD" TextWrapping="Wrap" FontSize="11" Margin="0,7,0,14"/>
    <WrapPanel Margin="0,0,0,10"><TextBlock Text="Seçili dönemin özeti" Foreground="White" FontWeight="SemiBold" FontSize="17" Margin="0,0,14,0"/><TextBlock x:Name="HomeFinanceScopeText" Text="Program ve hakediş dönemini seçin." Foreground="#AFC5DD" FontSize="11" VerticalAlignment="Center" TextWrapping="Wrap"/></WrapPanel>
    <UniformGrid x:Name="HomeFinanceCards" Columns="4" Rows="2" Margin="0,0,-10,6">
-<Border x:Name="HomeNetCard" Background="#F1F5F9" BorderBrush="#D8EBF7" Style="{StaticResource HomeFinanceCard}" ToolTip="Kayıtlı hakedişlerin hesaplanan net ödeme toplamı."><Grid><StackPanel Margin="13,12,10,10">
-      <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="32"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><ContentControl x:Name="HomeNetIcon" Style="{StaticResource HomeFinanceIcon}" Content="{StaticResource HomeNetGeometry}" Foreground="#08223A"/>
-       <TextBlock Grid.Column="1" Text="Hesaplanan Net" Foreground="#08223A" FontSize="12" TextWrapping="Wrap" VerticalAlignment="Center" Margin="6,0,0,0"/>
-      </Grid>
-      <Viewbox Height="39" Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Left" Margin="0,8,0,0"><TextBlock x:Name="HomeNetValue" Text="0,00 ₺" Foreground="#08223A" FontFamily="Segoe UI" FontSize="30" FontWeight="Bold"/></Viewbox>
-     </StackPanel></Grid></Border>
-<Border Style="{StaticResource HomeFinanceCard}" ToolTip="KDV dahil brüt hakediş toplamı."><Grid><StackPanel Margin="13,12,10,10">
-      <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="32"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><ContentControl x:Name="HomeGrossIcon" Style="{StaticResource HomeFinanceIcon}" Content="{StaticResource HomeGrossGeometry}" Foreground="#F4F7FF"/>
-       <TextBlock Grid.Column="1" Text="Brüt Tutar" Foreground="#F4F7FF" FontSize="12" TextWrapping="Wrap" VerticalAlignment="Center" Margin="6,0,0,0"/>
-      </Grid>
-      <Viewbox Height="39" Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Left" Margin="0,8,0,0"><TextBlock x:Name="HomeGrossValue" Text="0,00 ₺" Foreground="#F4F7FF" FontFamily="Segoe UI" FontSize="30" FontWeight="Bold"/></Viewbox>
-     </StackPanel></Grid></Border>
-<Border Style="{StaticResource HomeFinanceCard}" ToolTip="Tevkifat ve diğer kesintilerin toplamı."><Grid><StackPanel Margin="13,12,10,10">
-      <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="32"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><ContentControl x:Name="HomeDeductionsIcon" Style="{StaticResource HomeFinanceIcon}" Content="{StaticResource HomeDeductionsGeometry}" Foreground="#F4F7FF"/>
-       <TextBlock Grid.Column="1" Text="Toplam Kesinti" Foreground="#F4F7FF" FontSize="12" TextWrapping="Wrap" VerticalAlignment="Center" Margin="6,0,0,0"/>
-      </Grid>
-      <Viewbox Height="39" Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Left" Margin="0,8,0,0"><TextBlock x:Name="HomeDeductionsValue" Text="0,00 ₺" Foreground="#F4F7FF" FontFamily="Segoe UI" FontSize="30" FontWeight="Bold"/></Viewbox>
-     </StackPanel></Grid></Border>
-<Border Style="{StaticResource HomeFinanceCard}" ToolTip="Taşıma ve rehber KDV toplamı."><Grid><StackPanel Margin="13,12,10,10">
-      <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="32"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><ContentControl x:Name="HomeVatIcon" Style="{StaticResource HomeFinanceIcon}" Content="{StaticResource HomeVatGeometry}" Foreground="#F4F7FF"/>
-       <TextBlock Grid.Column="1" Text="KDV Toplamı" Foreground="#F4F7FF" FontSize="12" TextWrapping="Wrap" VerticalAlignment="Center" Margin="6,0,0,0"/>
-      </Grid>
-      <Viewbox Height="39" Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Left" Margin="0,8,0,0"><TextBlock x:Name="HomeVatValue" Text="0,00 ₺" Foreground="#F4F7FF" FontFamily="Segoe UI" FontSize="30" FontWeight="Bold"/></Viewbox>
-     </StackPanel></Grid></Border>
-<Border Style="{StaticResource HomeFinanceCard}" ToolTip="Rehber hariç taşıma hizmet tutarı; gün × günlük fiyat toplamı."><Grid><Border Width="4" Background="#F4C247" CornerRadius="2" HorizontalAlignment="Left"/><StackPanel Margin="13,12,10,10">
-      <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="32"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><ContentControl x:Name="HomeTransportIcon" Style="{StaticResource HomeFinanceIcon}" Content="{StaticResource HomeTransportGeometry}" Foreground="#F4F7FF"/>
-       <TextBlock Grid.Column="1" Text="Taşıma Tutarı" Foreground="#F4F7FF" FontSize="12" TextWrapping="Wrap" VerticalAlignment="Center" Margin="6,0,0,0"/>
-      </Grid>
-      <Viewbox Height="39" Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Left" Margin="0,8,0,0"><TextBlock x:Name="HomeTransportValue" Text="0,00 ₺" Foreground="#F4F7FF" FontFamily="Segoe UI" FontSize="30" FontWeight="Bold"/></Viewbox>
-     </StackPanel></Grid></Border>
-<Border Style="{StaticResource HomeFinanceCard}" ToolTip="Girilen taşıma fiyat farkı toplamı; iskonto düşülmeden, KDV hariç. Rehber fiyat farkı bu karta dahil değildir."><Grid><Border Width="4" Background="#F4C247" CornerRadius="2" HorizontalAlignment="Left"/><StackPanel Margin="13,12,10,10">
-      <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="32"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><ContentControl x:Name="HomeDifferenceIcon" Style="{StaticResource HomeFinanceIcon}" Content="{StaticResource HomeDifferenceGeometry}" Foreground="#F4F7FF"/>
-       <TextBlock Grid.Column="1" Text="Fiyat Farkı" Foreground="#F4F7FF" FontSize="12" TextWrapping="Wrap" VerticalAlignment="Center" Margin="6,0,0,0"/>
-      </Grid>
-      <Viewbox Height="39" Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Left" Margin="0,8,0,0"><TextBlock x:Name="HomeDifferenceValue" Text="0,00 ₺" Foreground="#F4F7FF" FontFamily="Segoe UI" FontSize="30" FontWeight="Bold"/></Viewbox>
-     </StackPanel></Grid></Border>
-<Border Style="{StaticResource HomeFinanceCard}" ToolTip="Kaydı oluşturulan hat / seçili dönemde beklenen hat."><Grid><Border Width="4" Background="#F4C247" CornerRadius="2" HorizontalAlignment="Left"/><StackPanel Margin="13,12,10,10">
-      <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="32"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><ContentControl x:Name="HomeRoutesIcon" Style="{StaticResource HomeFinanceIcon}" Content="{StaticResource HomeRoutesGeometry}" Foreground="#F4F7FF"/>
-       <TextBlock Grid.Column="1" Text="Hakedişli Hat" Foreground="#F4F7FF" FontSize="12" TextWrapping="Wrap" VerticalAlignment="Center" Margin="6,0,0,0"/>
-      </Grid>
-      <Viewbox Height="39" Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Left" Margin="0,8,0,0"><TextBlock x:Name="HomeRoutesValue" Text="0 / 0" Foreground="#F4F7FF" FontFamily="Segoe UI" FontSize="30" FontWeight="Bold"/></Viewbox><TextBlock x:Name="HomeRoutesCaption" Text="Dönem kapsamında hat yok" Foreground="#BDD0E7" FontSize="11" TextWrapping="Wrap" Margin="0,3,0,0"/>
-     </StackPanel></Grid></Border>
-<Border Style="{StaticResource HomeFinanceCard}" ToolTip="Seçili dönemdeki hatlara bağlı benzersiz firma kimlikleri."><Grid><Border Width="4" Background="#F4C247" CornerRadius="2" HorizontalAlignment="Left"/><StackPanel Margin="13,12,10,10">
-      <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="32"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><ContentControl x:Name="HomeFirmsIcon" Style="{StaticResource HomeFinanceIcon}" Content="{StaticResource HomeFirmsGeometry}" Foreground="#F4F7FF"/>
-       <TextBlock Grid.Column="1" Text="Yüklenici Firma" Foreground="#F4F7FF" FontSize="12" TextWrapping="Wrap" VerticalAlignment="Center" Margin="6,0,0,0"/>
-      </Grid>
-      <Viewbox Height="39" Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Left" Margin="0,8,0,0"><TextBlock x:Name="HomeFirmsValue" Text="0 firma" Foreground="#F4F7FF" FontFamily="Segoe UI" FontSize="30" FontWeight="Bold"/></Viewbox>
-     </StackPanel></Grid></Border>
-   </UniformGrid>
-   <Border Background="#0A233C" BorderBrush="#2C4965" BorderThickness="1" CornerRadius="6" Padding="10">
+<Border x:Name="HomeNetCard" Style="{StaticResource HomeFinanceCard}" ToolTip="Kayıtlı hakedişlerin hesaplanan net ödeme toplamı."><local:InformationCard Header="Hesaplanan Net" MinHeight="124"><local:InformationCard.Icon><ContentControl x:Name="HomeNetIcon" Style="{StaticResource HomeFinanceIcon}" Content="{StaticResource HomeNetGeometry}" Foreground="{StaticResource MetricGold}"/></local:InformationCard.Icon><StackPanel><Viewbox Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Left" Height="36"><TextBlock x:Name="HomeNetValue" Text="0,00 ₺" FontFamily="Segoe UI" Foreground="#F4F7FC" FontSize="24" FontWeight="SemiBold"/></Viewbox></StackPanel></local:InformationCard></Border>
+<Border Style="{StaticResource HomeFinanceCard}" ToolTip="KDV dahil brüt hakediş toplamı."><local:InformationCard Header="Brüt Tutar" MinHeight="124"><local:InformationCard.Icon><ContentControl x:Name="HomeGrossIcon" Style="{StaticResource HomeFinanceIcon}" Content="{StaticResource HomeGrossGeometry}" Foreground="{StaticResource MetricGold}"/></local:InformationCard.Icon><StackPanel><Viewbox Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Left" Height="36"><TextBlock x:Name="HomeGrossValue" Text="0,00 ₺" FontFamily="Segoe UI" Foreground="#F4F7FC" FontSize="24" FontWeight="SemiBold"/></Viewbox></StackPanel></local:InformationCard></Border>
+<Border Style="{StaticResource HomeFinanceCard}" ToolTip="Tevkifat ve diğer kesintilerin toplamı."><local:InformationCard Header="Toplam Kesinti" MinHeight="124"><local:InformationCard.Icon><ContentControl x:Name="HomeDeductionsIcon" Style="{StaticResource HomeFinanceIcon}" Content="{StaticResource HomeDeductionsGeometry}" Foreground="{StaticResource MetricGold}"/></local:InformationCard.Icon><StackPanel><Viewbox Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Left" Height="36"><TextBlock x:Name="HomeDeductionsValue" Text="0,00 ₺" FontFamily="Segoe UI" Foreground="#F4F7FC" FontSize="24" FontWeight="SemiBold"/></Viewbox></StackPanel></local:InformationCard></Border>
+<Border Style="{StaticResource HomeFinanceCard}" ToolTip="Taşıma ve rehber KDV toplamı."><local:InformationCard Header="KDV Toplamı" MinHeight="124"><local:InformationCard.Icon><ContentControl x:Name="HomeVatIcon" Style="{StaticResource HomeFinanceIcon}" Content="{StaticResource HomeVatGeometry}" Foreground="{StaticResource MetricGold}"/></local:InformationCard.Icon><StackPanel><Viewbox Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Left" Height="36"><TextBlock x:Name="HomeVatValue" Text="0,00 ₺" FontFamily="Segoe UI" Foreground="#F4F7FC" FontSize="24" FontWeight="SemiBold"/></Viewbox></StackPanel></local:InformationCard></Border>
+<Border Style="{StaticResource HomeFinanceCard}" ToolTip="Rehber hariç taşıma hizmet tutarı; gün × günlük fiyat toplamı."><local:InformationCard Header="Taşıma Tutarı" MinHeight="124"><local:InformationCard.Icon><ContentControl x:Name="HomeTransportIcon" Style="{StaticResource HomeFinanceIcon}" Content="{StaticResource HomeTransportGeometry}" Foreground="{StaticResource MetricGold}"/></local:InformationCard.Icon><StackPanel><Viewbox Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Left" Height="36"><TextBlock x:Name="HomeTransportValue" Text="0,00 ₺" FontFamily="Segoe UI" Foreground="#F4F7FC" FontSize="24" FontWeight="SemiBold"/></Viewbox></StackPanel></local:InformationCard></Border>
+<Border Style="{StaticResource HomeFinanceCard}" ToolTip="Girilen taşıma fiyat farkı toplamı; iskonto düşülmeden, KDV hariç. Rehber fiyat farkı bu karta dahil değildir."><local:InformationCard Header="Fiyat Farkı" MinHeight="124"><local:InformationCard.Icon><ContentControl x:Name="HomeDifferenceIcon" Style="{StaticResource HomeFinanceIcon}" Content="{StaticResource HomeDifferenceGeometry}" Foreground="{StaticResource MetricGold}"/></local:InformationCard.Icon><StackPanel><Viewbox Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Left" Height="36"><TextBlock x:Name="HomeDifferenceValue" Text="0,00 ₺" FontFamily="Segoe UI" Foreground="#F4F7FC" FontSize="24" FontWeight="SemiBold"/></Viewbox></StackPanel></local:InformationCard></Border>
+<Border Style="{StaticResource HomeFinanceCard}" ToolTip="Kaydı oluşturulan hat / seçili dönemde beklenen hat."><local:InformationCard Header="Hakedişli Hat" MinHeight="124"><local:InformationCard.Icon><ContentControl x:Name="HomeRoutesIcon" Style="{StaticResource HomeFinanceIcon}" Content="{StaticResource HomeRoutesGeometry}" Foreground="{StaticResource MetricGold}"/></local:InformationCard.Icon><StackPanel><Viewbox Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Left" Height="36"><TextBlock x:Name="HomeRoutesValue" Text="0 / 0" FontFamily="Segoe UI" Foreground="#F4F7FC" FontSize="24" FontWeight="SemiBold"/></Viewbox><TextBlock x:Name="HomeRoutesCaption" Text="Dönem kapsamında hat yok" TextWrapping="Wrap" Foreground="#ACBCD1" FontSize="11" FontWeight="Normal"/></StackPanel></local:InformationCard></Border>
+<Border Style="{StaticResource HomeFinanceCard}" ToolTip="Seçili dönemdeki hatlara bağlı benzersiz firma kimlikleri."><local:InformationCard Header="Yüklenici Firma" MinHeight="124"><local:InformationCard.Icon><ContentControl x:Name="HomeFirmsIcon" Style="{StaticResource HomeFinanceIcon}" Content="{StaticResource HomeFirmsGeometry}" Foreground="{StaticResource MetricGold}"/></local:InformationCard.Icon><StackPanel><Viewbox Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Left" Height="36"><TextBlock x:Name="HomeFirmsValue" Text="0 firma" FontFamily="Segoe UI" Foreground="#F4F7FC" FontSize="24" FontWeight="SemiBold"/></Viewbox></StackPanel></local:InformationCard></Border>
+</UniformGrid>
+   <Border Background="#111F36" BorderBrush="#384C64" BorderThickness="1" CornerRadius="6" Padding="10">
     <StackPanel>
-     <DockPanel><TextBlock Text="DÖNEM HATLARI" Foreground="#F4C247" FontWeight="SemiBold" VerticalAlignment="Center"/><Button Content="Yenile" Click="HomeRefresh_Click" Style="{StaticResource SecondaryButton}" HorizontalAlignment="Right"/></DockPanel>
+     <DockPanel><TextBlock Text="DÖNEM HATLARI" Foreground="#D7AE61" FontWeight="SemiBold" VerticalAlignment="Center"/><Button Content="Yenile" Click="HomeRefresh_Click" Style="{StaticResource SecondaryButton}" HorizontalAlignment="Right"/></DockPanel>
      <Expander Header="Listede ara / duruma göre süz" Foreground="#C5D7E7" Margin="0,5,0,5"><WrapPanel Margin="0,5,0,0">
       <StackPanel Width="240" Margin="0,0,8,6"><TextBlock Text="Firma / hat / İKN ara" Foreground="#C5D7E7" Margin="0,0,0,4"/><TextBox x:Name="HomeSearchBox" Style="{StaticResource FieldTextBox}" TextChanged="HomeSearch_Changed"/></StackPanel>
       <ComboBox x:Name="HomeStatusComboBox" VerticalAlignment="Bottom" Width="180" Style="{StaticResource HomeFilterCombo}" SelectionChanged="HomeFilter_Changed" SelectedIndex="0" Margin="0,0,8,6"><ComboBoxItem Content="Tüm durumlar" Tag=""/><ComboBoxItem Content="Bekleyen" Tag="Bekleyen"/><ComboBoxItem Content="Kontrole hazır" Tag="Kontrole hazır"/><ComboBoxItem Content="Tamamlanan" Tag="Tamamlanan"/></ComboBox>
      </WrapPanel></Expander>
      <TextBlock x:Name="HomeListMessage" Foreground="#AFC5DD" TextWrapping="Wrap" Margin="0,0,0,6"/>
      <Button x:Name="HomeSetupButton" Content="Başlangıç bilgilerini tamamla" Click="HomeSetup_Click" Style="{StaticResource SecondaryButton}" HorizontalAlignment="Left" Margin="0,0,0,8" Visibility="Collapsed"/>
-     <DataGrid x:Name="HomeMonthlyGrid" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" Height="170" MinHeight="140" RowHeight="34" ColumnHeaderHeight="32" FontSize="12" GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#294762" AlternatingRowBackground="#0B2742" RowBackground="#082039" SelectionMode="Single" SelectionUnit="FullRow" SelectionChanged="HomeMonthlyGrid_SelectionChanged" HeadersVisibility="Column" Background="#082039" Foreground="#EEF4FF" BorderThickness="0" HorizontalScrollBarVisibility="Auto">
-      <DataGrid.ColumnHeaderStyle><Style TargetType="DataGridColumnHeader"><Setter Property="Background" Value="#102E4B"/><Setter Property="Foreground" Value="White"/><Setter Property="Padding" Value="8,5"/><Setter Property="BorderBrush" Value="#294762"/><Setter Property="BorderThickness" Value="0,0,1,1"/><Setter Property="FontWeight" Value="SemiBold"/></Style></DataGrid.ColumnHeaderStyle>
-      <DataGrid.CellStyle><Style TargetType="DataGridCell"><Setter Property="BorderThickness" Value="0"/><Setter Property="Padding" Value="8,4"/><Setter Property="Foreground" Value="#EEF4FF"/><Style.Triggers><Trigger Property="IsSelected" Value="True"><Setter Property="Background" Value="#285477"/></Trigger></Style.Triggers></Style></DataGrid.CellStyle>
+     <DataGrid x:Name="HomeMonthlyGrid" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" Height="170" MinHeight="140" RowHeight="34" ColumnHeaderHeight="32" FontSize="12" GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#384C64" AlternatingRowBackground="#182943" RowBackground="#111F36" SelectionMode="Single" SelectionUnit="FullRow" SelectionChanged="HomeMonthlyGrid_SelectionChanged" HeadersVisibility="Column" Background="#111F36" Foreground="#EEF4FF" BorderThickness="0" HorizontalScrollBarVisibility="Auto">
+      <DataGrid.ColumnHeaderStyle><Style TargetType="DataGridColumnHeader"><Setter Property="Background" Value="#23374E"/><Setter Property="Foreground" Value="White"/><Setter Property="Padding" Value="8,5"/><Setter Property="BorderBrush" Value="#384C64"/><Setter Property="BorderThickness" Value="0,0,1,1"/><Setter Property="FontWeight" Value="SemiBold"/></Style></DataGrid.ColumnHeaderStyle>
+      <DataGrid.CellStyle><Style TargetType="DataGridCell"><Setter Property="BorderThickness" Value="0"/><Setter Property="Padding" Value="8,4"/><Setter Property="Foreground" Value="#EEF4FF"/><Style.Triggers><Trigger Property="IsSelected" Value="True"><Setter Property="Background" Value="#354C65"/></Trigger></Style.Triggers></Style></DataGrid.CellStyle>
       <DataGrid.RowStyle><Style TargetType="DataGridRow"><Setter Property="Foreground" Value="#EEF4FF"/><Setter Property="ToolTip"><Setter.Value><StackPanel><TextBlock Text="{Binding Tender,StringFormat=İKN: {0}}"/><TextBlock Text="{Binding Status}"/></StackPanel></Setter.Value></Setter></Style></DataGrid.RowStyle>
       <DataGrid.Columns><DataGridTextColumn Header="Hat" Binding="{Binding RouteTitle}" Width="1.4*" MinWidth="135"/><DataGridTextColumn Header="Firma" Binding="{Binding Firm}" Width="1.1*" MinWidth="120"/><DataGridTextColumn Header="Taşıma günü" Binding="{Binding Payment.Input.WorkDays,StringFormat={}{0:0.##},TargetNullValue=—,FallbackValue=—}" Width="90"/><DataGridTextColumn Header="Net tutar" Binding="{Binding NetText}" Width="135"/></DataGrid.Columns>
      </DataGrid>
@@ -334,7 +301,7 @@
    </Border>
    <Button x:Name="HomeNextActionButton" Content="Hakediş Oluştur" Click="HomeNextAction_Click" Style="{StaticResource HomeGoldButton}" HorizontalAlignment="Center" Margin="0,14,0,4" IsEnabled="False" ToolTip="Listeden bir hat seçin; mevcut hakedişi açın veya yeni hakediş oluşturun."/>
    <Border x:Name="HomePreflightPanel" Margin="0,10,0,0"><Border.Style><Style TargetType="Border" BasedOn="{StaticResource PaymentWorkspaceCard}"><Setter Property="Visibility" Value="Visible"/><Style.Triggers><DataTrigger Binding="{Binding ElementName=HomeMonthlyGrid,Path=SelectedItem}" Value="{x:Null}"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger></Style.Triggers></Style></Border.Style><StackPanel>
-    <TextBlock Text="SEÇİLİ HAKEDİŞ · BELGE KONTROLÜ" Foreground="#F4C247" FontWeight="SemiBold"/>
+    <TextBlock Text="SEÇİLİ HAKEDİŞ · BELGE KONTROLÜ" Foreground="#D7AE61" FontWeight="SemiBold"/>
     <TextBlock x:Name="HomePaymentSummary" Text="Kontrol etmek için listeden bir hat seçin." Foreground="White" FontSize="13" TextWrapping="Wrap" Margin="0,8,0,6"/>
     <TextBlock x:Name="HomePaymentAmounts" Foreground="#C5D7E7" TextWrapping="Wrap"/>
     <ItemsControl x:Name="HomeIssuesList" Margin="0,6,0,0"><ItemsControl.ItemTemplate><DataTemplate><Button Content="{Binding Message}" Tag="{Binding}" Click="HomeIssue_Click" Style="{StaticResource SecondaryButton}" HorizontalAlignment="Left" Margin="0,2" ToolTip="İlgili kaydı aç"/></DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
@@ -352,18 +319,12 @@
             <TextBlock Text="İHALE BİLGİLERİ" Style="{StaticResource PageTitle}"/>
             <TextBlock Text="İKN, taşıma programı ve hizmet dönemini yönetin." Style="{StaticResource PageSubtitle}"/>
             <UniformGrid Columns="3" Margin="0,0,0,10">
-                <Border Style="{StaticResource MetricCard}" Margin="0,0,6,0"><StackPanel>
-                    <TextBlock Text="KAYIT DURUMU" Style="{StaticResource FieldLabel}"/>
-                    <TextBlock x:Name="ContractStatusSummaryTextBlock" Text="TASLAK" FontSize="16" FontWeight="Bold" Foreground="{StaticResource Gold600Brush}"/>
-                </StackPanel></Border>
-                <Border Style="{StaticResource MetricCard}" Margin="3,0"><StackPanel>
-                    <TextBlock Text="HİZMET BAŞLANGICI" Style="{StaticResource FieldLabel}"/>
-                    <TextBlock x:Name="ContractStartSummaryTextBlock" Text="—" FontSize="16" FontWeight="Bold" Foreground="White"/>
-                </StackPanel></Border>
-                <Border Style="{StaticResource MetricCard}" Margin="6,0,0,0"><StackPanel>
-                    <TextBlock Text="HİZMET BİTİŞİ" Style="{StaticResource FieldLabel}"/>
-                    <TextBlock x:Name="ContractEndSummaryTextBlock" Text="—" FontSize="16" FontWeight="Bold" Foreground="White"/>
-                </StackPanel></Border>
+                <Border Style="{StaticResource MetricCard}" Margin="0,0,6,0" Padding="0" BorderThickness="0" Background="Transparent"><local:InformationCard Header="KAYIT DURUMU"><local:InformationCard.Icon><Path Data="{StaticResource MetricLedgerGeometry}" Style="{StaticResource InformationCardGlyph}"/></local:InformationCard.Icon><StackPanel>
+                    <Viewbox Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Left" MaxHeight="36"><TextBlock x:Name="ContractStatusSummaryTextBlock" Text="TASLAK" FontSize="22" FontWeight="Bold" Foreground="#F4F7FC"/></Viewbox></StackPanel></local:InformationCard></Border>
+                <Border Style="{StaticResource MetricCard}" Margin="3,0" Padding="0" BorderThickness="0" Background="Transparent"><local:InformationCard Header="HİZMET BAŞLANGICI"><local:InformationCard.Icon><Path Data="{StaticResource MetricClockGeometry}" Style="{StaticResource InformationCardGlyph}"/></local:InformationCard.Icon><StackPanel>
+                    <Viewbox Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Left" MaxHeight="36"><TextBlock x:Name="ContractStartSummaryTextBlock" Text="—" FontSize="22" FontWeight="Bold" Foreground="#F4F7FC"/></Viewbox></StackPanel></local:InformationCard></Border>
+                <Border Style="{StaticResource MetricCard}" Margin="6,0,0,0" Padding="0" BorderThickness="0" Background="Transparent"><local:InformationCard Header="HİZMET BİTİŞİ"><local:InformationCard.Icon><Path Data="{StaticResource MetricClockGeometry}" Style="{StaticResource InformationCardGlyph}"/></local:InformationCard.Icon><StackPanel>
+                    <Viewbox Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Left" MaxHeight="36"><TextBlock x:Name="ContractEndSummaryTextBlock" Text="—" FontSize="22" FontWeight="Bold" Foreground="#F4F7FC"/></Viewbox></StackPanel></local:InformationCard></Border>
             </UniformGrid>
             <Border Style="{StaticResource Card}"><StackPanel>
                 <TextBlock x:Name="ContractEditorTitleTextBlock" Text="İhale bilgileri" Style="{StaticResource CardTitle}"/>
@@ -423,10 +384,10 @@
                     <TextBlock x:Name="TenderListCountTextBlock" Grid.Column="1" Foreground="{StaticResource Blue600Brush}" FontWeight="SemiBold" Margin="14,0,0,0" VerticalAlignment="Bottom"/>
                 </Grid>
                 <ItemsControl x:Name="ContractsListBox"><ItemsControl.ItemTemplate><DataTemplate>
-                    <Border Background="#0A2A49" BorderBrush="#335A79" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,4">
+                    <Border Background="#132541" BorderBrush="#384C64" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,4">
                         <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                             <StackPanel Margin="0,0,14,0">
-                                <TextBlock Text="{Binding TenderNumber, StringFormat='İKN: {0}'}" Foreground="#F4C247" FontSize="14" FontWeight="Bold" TextWrapping="Wrap"/>
+                                <TextBlock Text="{Binding TenderNumber, StringFormat='İKN: {0}'}" Foreground="#D7AE61" FontSize="14" FontWeight="Bold" TextWrapping="Wrap"/>
                                 <TextBlock Foreground="White" Margin="0,4,0,0" TextWrapping="Wrap"><TextBlock.Style><Style TargetType="TextBlock"><Setter Property="Text" Value="Özel Eğitim Taşıma"/><Style.Triggers><DataTrigger Binding="{Binding ProgramType}" Value="BasicOrSecondary"><Setter Property="Text" Value="Temel Eğitim/Ortaöğretim Taşıma"/></DataTrigger></Style.Triggers></Style></TextBlock.Style></TextBlock>
                                 <TextBlock Foreground="#C5D7E7" TextWrapping="Wrap" Margin="0,4,0,0"><TextBlock.Text><MultiBinding Converter="{StaticResource ContractWorkNameConverter}" Mode="OneWay"><Binding/><Binding Path="Titles" Source="{StaticResource ContractWorkNameConverter}"/></MultiBinding></TextBlock.Text></TextBlock>
                                 <WrapPanel Margin="0,5,0,0"><TextBlock Text="{Binding StartDate, StringFormat='Hizmet: {0:dd.MM.yyyy}'}" Foreground="#C5D7E7"/><TextBlock Text="{Binding EndDate, StringFormat=' — {0:dd.MM.yyyy}'}" Foreground="#C5D7E7"/></WrapPanel>
@@ -473,7 +434,7 @@
                                             <Style.Triggers>
                                                 <DataTrigger Binding="{Binding ElementName=ProgressTenderListBox, Path=IsEnabled}" Value="False">
                                                     <Setter Property="Background" Value="#5C4300"/>
-                                                    <Setter Property="BorderBrush" Value="#F4C247"/>
+                                                    <Setter Property="BorderBrush" Value="#D7AE61"/>
                                                     <Setter Property="BorderThickness" Value="1"/>
                                                     <Setter Property="Padding" Value="6"/>
                                                 </DataTrigger>
@@ -481,7 +442,7 @@
                                         </Style>
                                     </Border.Style>
                                     <StackPanel>
-                                    <TextBlock x:Name="ProgressArchiveCorrectionStateTextBlock" Text="ARŞİV DÜZELTME BAĞLAMI — SNAPSHOT KİLİTLİ" Foreground="#F4C247" FontSize="11.5" FontWeight="Bold" Margin="0,0,0,6" TextWrapping="Wrap">
+                                    <TextBlock x:Name="ProgressArchiveCorrectionStateTextBlock" Text="ARŞİV DÜZELTME BAĞLAMI — SNAPSHOT KİLİTLİ" Foreground="#D7AE61" FontSize="11.5" FontWeight="Bold" Margin="0,0,0,6" TextWrapping="Wrap">
                                         <TextBlock.Style>
                                             <Style TargetType="{x:Type TextBlock}">
                                                 <Setter Property="Visibility" Value="Collapsed"/>
@@ -500,15 +461,15 @@
                                     <StackPanel>
                                     <Grid x:Name="ProgressSelectionCardsGrid" Grid.IsSharedSizeScope="True" Margin="0,0,0,7">
                                         <Grid.ColumnDefinitions><ColumnDefinition Width="1.05*"/><ColumnDefinition Width="0.95*"/><ColumnDefinition Width="1.25*"/></Grid.ColumnDefinitions>
-                                        <Border Grid.Column="0" Background="#0A2A49" BorderBrush="#D9A62E" BorderThickness="1" CornerRadius="10" Padding="8" Margin="0,0,5,0">
+                                        <Border Grid.Column="0" Background="#132541" BorderBrush="#B79654" BorderThickness="1" CornerRadius="10" Padding="8" Margin="0,0,5,0">
                                             <Grid><Grid.RowDefinitions><RowDefinition Height="Auto" SharedSizeGroup="PaymentHeading"/><RowDefinition Height="Auto" SharedSizeGroup="PaymentLabel"/><RowDefinition Height="Auto" SharedSizeGroup="PaymentInput"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
                                                 <Grid>
                                                     <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="78"/></Grid.ColumnDefinitions>
                                                     <DockPanel LastChildFill="True">
-                                                        <Border Width="25" Height="25" Background="#F4C247" CornerRadius="5" Margin="0,0,6,0">
-                                                            <TextBlock Text="&#xE8D2;" FontFamily="Segoe MDL2 Assets" Foreground="{StaticResource NightTextBrush}" FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                        <Border Width="25" Height="25" Background="#D7AE61" CornerRadius="5" Margin="0,0,6,0">
+                                                            <Path Data="M5,2 H14 L20,8 V22 H5 Z M14,2 V8 H20 M9,12 H16 M9,16 H16" Width="16" Height="16" Stretch="Uniform" Stroke="#0B162B" StrokeThickness="1.7" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                                         </Border>
-                                                        <TextBlock Text="İKN VE SÖZLEŞME BİLGİLERİ" TextWrapping="Wrap" Foreground="#F4C247" FontSize="11.5" FontWeight="Bold" VerticalAlignment="Center"/>
+                                                        <TextBlock Text="İKN VE SÖZLEŞME BİLGİLERİ" TextWrapping="Wrap" Foreground="#D7AE61" FontSize="11.5" FontWeight="Bold" VerticalAlignment="Center"/>
                                                     </DockPanel>
                                                     <Button x:Name="ProgressNewTenderShortcutButton" Grid.Column="1" Tag="Contract" Content="YENİ İKN" Click="NavigationButton_Click" Style="{StaticResource ModernButton}" Height="27" FontSize="9.5" Padding="5,1" ToolTip="İhale Bilgileri ekranında yeni İKN ve sözleşme kaydı oluşturun."/>
                                                 </Grid>
@@ -519,15 +480,15 @@
                                                 <TextBlock Grid.Row="3" Text="Günlük fiyat, sözleşme bedeli ve tarihi hat kaydından alınır." Foreground="#C5D7E7" FontSize="10.5" TextWrapping="Wrap" Margin="0,6,0,0"/>
                                             </Grid>
                                         </Border>
-                                        <Border Grid.Column="1" Background="#0A2A49" BorderBrush="#D9A62E" BorderThickness="1" CornerRadius="10" Padding="8" Margin="2,0,3,0">
+                                        <Border Grid.Column="1" Background="#132541" BorderBrush="#B79654" BorderThickness="1" CornerRadius="10" Padding="8" Margin="2,0,3,0">
                                             <Grid><Grid.RowDefinitions><RowDefinition Height="Auto" SharedSizeGroup="PaymentHeading"/><RowDefinition Height="Auto" SharedSizeGroup="PaymentLabel"/><RowDefinition Height="Auto" SharedSizeGroup="PaymentInput"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
                                                 <Grid>
                                                     <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="58"/></Grid.ColumnDefinitions>
                                                     <DockPanel LastChildFill="True">
-                                                        <Border Width="25" Height="25" Background="#F4C247" CornerRadius="5" Margin="0,0,6,0">
-                                                            <TextBlock Text="&#xE70B;" FontFamily="Segoe MDL2 Assets" Foreground="{StaticResource NightTextBrush}" FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                        <Border Width="25" Height="25" Background="#D7AE61" CornerRadius="5" Margin="0,0,6,0">
+                                                            <Path Data="M9,4 A3.5,3.5 0 1 1 8.99,4 M3,20 V18 Q3,13 9,13 Q15,13 15,18 V20 M17,5 A3,3 0 0 1 17,11 M18,14 Q22,15 22,20" Width="16" Height="16" Stretch="Uniform" Stroke="#0B162B" StrokeThickness="1.7" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                                         </Border>
-                                                        <TextBlock Text="YÜKLENİCİ (FİRMA) BİLGİLERİ" TextWrapping="Wrap" Foreground="#F4C247" FontSize="11.5" FontWeight="Bold" VerticalAlignment="Center"/>
+                                                        <TextBlock Text="YÜKLENİCİ (FİRMA) BİLGİLERİ" TextWrapping="Wrap" Foreground="#D7AE61" FontSize="11.5" FontWeight="Bold" VerticalAlignment="Center"/>
                                                     </DockPanel>
                                                     <Button x:Name="ProgressContractorDetailShortcutButton" Grid.Column="1" Tag="Contractors" Content="DETAY" Click="NavigationButton_Click" Style="{StaticResource ModernButton}" Height="27" FontSize="9.5" Padding="5,1" ToolTip="Yüklenici Firmalar ekranında firma bilgilerini görüntüleyin veya düzenleyin."/>
                                                 </Grid>
@@ -538,18 +499,18 @@
                                                 <TextBlock Grid.Row="3" x:Name="ProgressContractorTextBlock" Text="Firma seçiniz" Foreground="#C5D7E7" FontSize="10.5" TextWrapping="Wrap" Margin="0,4,0,0"/>
                                             </Grid>
                                         </Border>
-                                        <Border Grid.Column="2" Background="#0A2A49" BorderBrush="#D9A62E" BorderThickness="1" CornerRadius="10" Padding="8" Margin="3,0,0,0">
+                                        <Border Grid.Column="2" Background="#132541" BorderBrush="#B79654" BorderThickness="1" CornerRadius="10" Padding="8" Margin="3,0,0,0">
                                             <Grid><Grid.RowDefinitions><RowDefinition Height="Auto" SharedSizeGroup="PaymentHeading"/><RowDefinition Height="Auto" SharedSizeGroup="PaymentLabel"/><RowDefinition Height="Auto" SharedSizeGroup="PaymentInput"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
                                                 <DockPanel LastChildFill="True">
-                                                    <Border Width="25" Height="25" Background="#F4C247" CornerRadius="5" Margin="0,0,6,0">
-                                                        <TextBlock Text="&#xE787;" FontFamily="Segoe MDL2 Assets" Foreground="{StaticResource NightTextBrush}" FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                    <Border Width="25" Height="25" Background="#D7AE61" CornerRadius="5" Margin="0,0,6,0">
+                                                        <Path Data="M22,12 A10,10 0 1 1 2,12 A10,10 0 1 1 22,12 M12,6 V12 L16,15" Width="16" Height="16" Stretch="Uniform" Stroke="#0B162B" StrokeThickness="1.7" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                                     </Border>
-                                                    <TextBlock Text="HAKEDİŞ DÖNEMİ" TextWrapping="Wrap" Foreground="#F4C247" FontSize="11.5" FontWeight="Bold" VerticalAlignment="Center"/>
+                                                    <TextBlock Text="HAKEDİŞ DÖNEMİ" TextWrapping="Wrap" Foreground="#D7AE61" FontSize="11.5" FontWeight="Bold" VerticalAlignment="Center"/>
                                                 </DockPanel>
                                                 <TextBlock Grid.Row="1" Text="Ay / yıl" Foreground="#D5E1EC" FontSize="10.5" Margin="0,6,0,0"/>
                                                 <ComboBox Grid.Row="2" x:Name="ProgressPeriodMonthComboBox" Height="34" Margin="0,3,0,0" Style="{StaticResource FieldComboBox}" DisplayMemberPath="DisplayText" SelectionChanged="ProgressPeriodMonthComboBox_SelectionChanged" ToolTip="Sözleşme tarihleri içindeki hakediş dönemini seçin."/>
                                                 <StackPanel Grid.Row="3" Margin="0,6,0,0"><TextBlock Text="Seçilen dönemin çalışma günü" Foreground="#D5E1EC" FontSize="10.5"/>
-                                                <TextBlock x:Name="ProgressWorkDaysCardTextBlock" Text="0 gün" Foreground="#F4C247" FontSize="12" FontWeight="Bold" Margin="0,2,0,5"/></StackPanel>
+                                                <TextBlock x:Name="ProgressWorkDaysCardTextBlock" Text="0 gün" Foreground="#D7AE61" FontSize="12" FontWeight="Bold" Margin="0,2,0,5"/></StackPanel>
 
                                             </Grid>
                                         </Border>
@@ -568,17 +529,17 @@
                                                         <ColumnDefinition Width="92"/>
                                                         <ColumnDefinition Width="84"/>
                                                     </Grid.ColumnDefinitions>
-                                                    <TextBlock Grid.Column="0" Text="Seç" Foreground="#F4C247" FontSize="10.5" FontWeight="Bold" Padding="5,4" Background="#123A5D"/>
-                                                    <TextBlock Grid.Column="1" Text="Hat" Foreground="#F4C247" FontSize="10.5" FontWeight="Bold" Padding="5,4" Background="#123A5D"/>
-                                                    <TextBlock x:Name="ProgressRouteNameLabel" Grid.Column="2" Text="Hattın Adı" Foreground="#F4C247" FontSize="10.5" FontWeight="Bold" Padding="5,4" Background="#123A5D"/>
-                                                    <TextBlock Grid.Column="3" Text="Günlük Fiyat" Foreground="#F4C247" FontSize="10.5" FontWeight="Bold" Padding="5,4" Background="#123A5D"/>
-                                                    <TextBlock Grid.Column="4" Text="Durum" Foreground="#F4C247" FontSize="10.5" FontWeight="Bold" Padding="5,4" Background="#123A5D"/>
+                                                    <TextBlock Grid.Column="0" Text="Seç" Foreground="#D7AE61" FontSize="10.5" FontWeight="Bold" Padding="5,4" Background="#23374E"/>
+                                                    <TextBlock Grid.Column="1" Text="Hat" Foreground="#D7AE61" FontSize="10.5" FontWeight="Bold" Padding="5,4" Background="#23374E"/>
+                                                    <TextBlock x:Name="ProgressRouteNameLabel" Grid.Column="2" Text="Hattın Adı" Foreground="#D7AE61" FontSize="10.5" FontWeight="Bold" Padding="5,4" Background="#23374E"/>
+                                                    <TextBlock Grid.Column="3" Text="Günlük Fiyat" Foreground="#D7AE61" FontSize="10.5" FontWeight="Bold" Padding="5,4" Background="#23374E"/>
+                                                    <TextBlock Grid.Column="4" Text="Durum" Foreground="#D7AE61" FontSize="10.5" FontWeight="Bold" Padding="5,4" Background="#23374E"/>
                                                 </Grid>
                                                 <ListBox x:Name="ProgressRouteComboBox" Height="112" Margin="0,0,0,0" SelectionMode="Extended" SelectionChanged="ProgressRouteComboBox_SelectionChanged" BorderBrush="#A7B8C8" Background="{StaticResource NightTableBrush}" Foreground="{StaticResource NightTextBrush}" ScrollViewer.VerticalScrollBarVisibility="Auto">
                                                     <ListBox.ItemContainerStyle>
                                                         <Style TargetType="{x:Type ListBoxItem}">
                                                             <Setter Property="Foreground" Value="#F0F6FC"/>
-                                                            <Setter Property="Background" Value="#09283F"/>
+                                                            <Setter Property="Background" Value="#111F36"/>
                                                             <Setter Property="BorderBrush" Value="#294D67"/>
                                                             <Setter Property="BorderThickness" Value="0,0,0,1"/>
                                                             <Setter Property="Padding" Value="0"/>
@@ -628,9 +589,9 @@
                                                 </ListBox>
 
                                             </StackPanel>
-                                            <Border Grid.Column="1" Background="#0A2A49" BorderBrush="#D9A62E" BorderThickness="1" CornerRadius="9" Padding="9">
+                                            <Border Grid.Column="1" Background="#132541" BorderBrush="#B79654" BorderThickness="1" CornerRadius="9" Padding="9">
                                                 <StackPanel>
-                                                    <TextBlock Text="SEÇİLİ HATLAR" Foreground="#F4C247" FontSize="11.5" FontWeight="Bold"/>
+                                                    <TextBlock Text="SEÇİLİ HATLAR" Foreground="#D7AE61" FontSize="11.5" FontWeight="Bold"/>
                                                     <TextBlock Text="Seçim durumu" Foreground="#D5E1EC" FontSize="10.5" Margin="0,5,0,0"/>
                                                     <TextBlock x:Name="ProgressRouteRelationTextBlock" Text="Bir veya daha fazla hat seçin." Foreground="#C5D7E7" FontSize="10.5" TextWrapping="Wrap" Margin="0,4,0,0"/>
                                                     <TextBlock Text="Çoklu seçimde her hat için ayrı satır oluşur; tek hat seçiminde tek-hat düzenleme alanları etkin kalır." Foreground="#C5D7E7" FontSize="10.5" TextWrapping="Wrap" Margin="0,6,0,0"/>
@@ -761,7 +722,7 @@
                                                                   Foreground="{StaticResource NightTextBrush}"
                                                                   RowBackground="{StaticResource NightTableBrush}"
                                                                   AlternatingRowBackground="{StaticResource NightTableBrush}"
-                                                                  BorderBrush="#315371"
+                                                                  BorderBrush="#617C99"
                                                                   BorderThickness="1"
                                                                   FontSize="10.5"
                                                                   >
@@ -774,9 +735,9 @@
                                                             </DataGrid.ColumnHeaderStyle>
                                                             <DataGrid.RowHeaderStyle>
                                                                 <Style TargetType="{x:Type DataGridRowHeader}">
-                                                                    <Setter Property="Background" Value="#0A2A49"/>
-                                                                    <Setter Property="Foreground" Value="#F4C247"/>
-                                                                    <Setter Property="BorderBrush" Value="#315371"/>
+                                                                    <Setter Property="Background" Value="#132541"/>
+                                                                    <Setter Property="Foreground" Value="#D7AE61"/>
+                                                                    <Setter Property="BorderBrush" Value="#617C99"/>
                                                                     <Setter Property="BorderThickness" Value="0,0,1,1"/>
                                                                     <Setter Property="HorizontalContentAlignment" Value="Center"/>
                                                                     <Setter Property="VerticalContentAlignment" Value="Center"/>
@@ -791,8 +752,8 @@
                                                                     <Style.Triggers>
                                                                         <Trigger Property="IsSelected" Value="True">
                                                                             <Setter Property="Background" Value="#D8EAF8"/>
-                                                                            <Setter Property="Foreground" Value="#082845"/>
-                                                                            <Setter Property="BorderBrush" Value="#D9A62E"/>
+                                                                            <Setter Property="Foreground" Value="#132541"/>
+                                                                            <Setter Property="BorderBrush" Value="#B79654"/>
                                                                         </Trigger>
                                                                     </Style.Triggers>
                                                                 </Style>
@@ -818,7 +779,7 @@
                                                             </DataGrid.Columns>
                                                         </DataGrid>
                                                         <Button x:Name="UpdateHybridRoutesButton" Content="TABLO DEĞİŞİKLİKLERİNİ KAYDET" Click="UpdateHybridRoutesButton_Click" IsEnabled="False" Style="{StaticResource ModernButton}" HorizontalAlignment="Left" Margin="0,8,0,0" Padding="16,6" ToolTip="Onayla: hat kaynak bilgilerini ve bu aya ait tablo girdilerini kaydet. Önceki resmî hakedişler değişmez."/>
-                                                        <TextBlock x:Name="HybridSelectionSummaryTextBlock" Text="Her satır ayrı hesaplanır." Foreground="#F4C247" TextWrapping="Wrap" FontWeight="SemiBold" Margin="0,8,0,0"/>
+                                                        <TextBlock x:Name="HybridSelectionSummaryTextBlock" Text="Her satır ayrı hesaplanır." Foreground="#D7AE61" TextWrapping="Wrap" FontWeight="SemiBold" Margin="0,8,0,0"/>
                                                     </StackPanel>
                                                 </Border>
                                                 <Border x:Name="ProgressValidationBanner" Visibility="Collapsed" Background="{StaticResource NightTableBrush}" BorderBrush="#E53935" BorderThickness="1.5" CornerRadius="9" Padding="8,7" Margin="4.5,6,0,0"><StackPanel><TextBlock Text="HESAPLAMA GİRDİLERİNİ KONTROL EDİN" Foreground="#C62828" FontSize="11.5" FontWeight="Bold"/><TextBlock x:Name="ProgressValidationMessageTextBlock" Foreground="{StaticResource NightTextBrush}" FontSize="11.5" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,3,0,0"/></StackPanel></Border>
@@ -826,47 +787,44 @@
                                         </Border>
 
                                         <UniformGrid Grid.Row="1" Columns="3">
-                                            <Border Background="#F1F5F9" BorderBrush="#D8EBF7" BorderThickness="1.5" CornerRadius="11" Padding="8.5">
+                                            <Border Background="Transparent" BorderThickness="0" Padding="0"><local:InformationCard Header="HESAP ÖZETİ"><local:InformationCard.Icon><Path Data="{StaticResource MetricMoneyGeometry}" Style="{StaticResource InformationCardGlyph}"/></local:InformationCard.Icon>
                                                 <StackPanel>
-                                                    <TextBlock Text="HESAP ÖZETİ" Foreground="#08223A" FontSize="11.5" FontWeight="Bold"/>
-                                                    <TextBlock x:Name="NetPayableLabel" Text="Ele Geçen" Foreground="#08223A" FontSize="11.5" Margin="0,6,0,0"/>
-                                                    <TextBlock x:Name="NetResultTextBlock" Text="0,00 ₺" Foreground="#08223A" FontSize="22" FontWeight="Bold" Margin="0,1,0,0"/>
+                                                    <TextBlock x:Name="NetPayableLabel" Text="Ele Geçen" Foreground="#F4F7FC" FontSize="11.5" Margin="0,6,0,0"/>
+                                                    <TextBlock x:Name="NetResultTextBlock" Text="0,00 ₺" Foreground="#F4F7FC" FontSize="22" FontWeight="Bold" Margin="0,1,0,0"/>
                                                     <Border Height="1" Background="#B9CDDF" Margin="0,8,0,6.5"/>
                                                     <Grid>
                                                         <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                                                         <Grid.RowDefinitions><RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/></Grid.RowDefinitions>
-                                                        <TextBlock Grid.Row="0" Text="Taşıma Hizmet Tutarı" Foreground="#08223A" TextWrapping="Wrap"/>
-                                                        <TextBlock x:Name="ServiceAmountResultTextBlock" Grid.Row="0" Text="0,00 ₺" Foreground="#08223A" HorizontalAlignment="Right" Grid.Column="1" Margin="8,4,0,0"/>
-                                                        <TextBlock Grid.Row="1" Text="Rehber Hizmet Tutarı" Foreground="#08223A" Margin="0,4,0,0" TextWrapping="Wrap"/>
-                                                        <TextBlock x:Name="GuideServiceAmountResultTextBlock" Grid.Row="1" Text="0,00 ₺" Foreground="#08223A" HorizontalAlignment="Right"  Grid.Column="1" Margin="8,4,0,0"/>
-                                                        <TextBlock x:Name="TransportPriceDifferenceResultLabel" Grid.Row="2" Text="Taşıma Fiyat Farkı KDV Hariç" Foreground="#08223A" Margin="0,4,0,0" TextWrapping="Wrap"/>
-                                                        <TextBlock x:Name="TransportPriceDifferenceResultTextBlock" Grid.Row="2" Text="0,00 ₺" Foreground="#08223A" HorizontalAlignment="Right"  Grid.Column="1" Margin="8,4,0,0"/>
-                                                        <TextBlock x:Name="GuidePriceDifferenceResultLabel" Grid.Row="3" Text="Rehber Personel Fiyat Farkı KDV Hariç" Foreground="#08223A" Margin="0,4,0,0" TextWrapping="Wrap"/>
-                                                        <TextBlock x:Name="GuidePriceDifferenceResultTextBlock" Grid.Row="3" Text="0,00 ₺" Foreground="#08223A" HorizontalAlignment="Right"  Grid.Column="1" Margin="8,4,0,0"/>
-                                                        <TextBlock Grid.Row="4" Text="Fiyat Farkı KDV Hariç Toplam" Foreground="#08223A" Margin="0,4,0,0" TextWrapping="Wrap"/>
-                                                        <TextBlock x:Name="CombinedPriceDifferenceResultTextBlock" Grid.Row="4" Text="0,00 ₺" Foreground="#08223A" HorizontalAlignment="Right"  Grid.Column="1" Margin="8,4,0,0"/>
-                                                        <TextBlock Grid.Row="5" Text="Toplam Tutar" Foreground="#08223A" Margin="0,4,0,0" TextWrapping="Wrap"/>
-                                                        <TextBlock x:Name="TotalAmountResultTextBlock" Grid.Row="5" Text="0,00 ₺" Foreground="#08223A" HorizontalAlignment="Right"  Grid.Column="1" Margin="8,4,0,0"/>
-                                                        <TextBlock Grid.Row="6" Text="KDV (Taşıma + Rehber)" Foreground="#08223A" Margin="0,4,0,0" TextWrapping="Wrap"/>
-                                                        <TextBlock x:Name="VatResultTextBlock" Grid.Row="6" Text="0,00 ₺" Foreground="#08223A" HorizontalAlignment="Right"  Grid.Column="1" Margin="8,4,0,0"/>
-                                                        <TextBlock Grid.Row="7" Text="Toplam Kesinti" Foreground="#08223A" Margin="0,4,0,0" TextWrapping="Wrap"/>
-                                                        <TextBlock x:Name="DeductionsResultTextBlock" Grid.Row="7" Text="0,00 ₺" Foreground="#08223A" HorizontalAlignment="Right"  Grid.Column="1" Margin="8,4,0,0"/>
+                                                        <TextBlock Grid.Row="0" Text="Taşıma Hizmet Tutarı" Foreground="#F4F7FC" TextWrapping="Wrap"/>
+                                                        <TextBlock x:Name="ServiceAmountResultTextBlock" Grid.Row="0" Text="0,00 ₺" Foreground="#F4F7FC" HorizontalAlignment="Right" Grid.Column="1" Margin="8,4,0,0"/>
+                                                        <TextBlock Grid.Row="1" Text="Rehber Hizmet Tutarı" Foreground="#F4F7FC" Margin="0,4,0,0" TextWrapping="Wrap"/>
+                                                        <TextBlock x:Name="GuideServiceAmountResultTextBlock" Grid.Row="1" Text="0,00 ₺" Foreground="#F4F7FC" HorizontalAlignment="Right"  Grid.Column="1" Margin="8,4,0,0"/>
+                                                        <TextBlock x:Name="TransportPriceDifferenceResultLabel" Grid.Row="2" Text="Taşıma Fiyat Farkı KDV Hariç" Foreground="#F4F7FC" Margin="0,4,0,0" TextWrapping="Wrap"/>
+                                                        <TextBlock x:Name="TransportPriceDifferenceResultTextBlock" Grid.Row="2" Text="0,00 ₺" Foreground="#F4F7FC" HorizontalAlignment="Right"  Grid.Column="1" Margin="8,4,0,0"/>
+                                                        <TextBlock x:Name="GuidePriceDifferenceResultLabel" Grid.Row="3" Text="Rehber Personel Fiyat Farkı KDV Hariç" Foreground="#F4F7FC" Margin="0,4,0,0" TextWrapping="Wrap"/>
+                                                        <TextBlock x:Name="GuidePriceDifferenceResultTextBlock" Grid.Row="3" Text="0,00 ₺" Foreground="#F4F7FC" HorizontalAlignment="Right"  Grid.Column="1" Margin="8,4,0,0"/>
+                                                        <TextBlock Grid.Row="4" Text="Fiyat Farkı KDV Hariç Toplam" Foreground="#F4F7FC" Margin="0,4,0,0" TextWrapping="Wrap"/>
+                                                        <TextBlock x:Name="CombinedPriceDifferenceResultTextBlock" Grid.Row="4" Text="0,00 ₺" Foreground="#F4F7FC" HorizontalAlignment="Right"  Grid.Column="1" Margin="8,4,0,0"/>
+                                                        <TextBlock Grid.Row="5" Text="Toplam Tutar" Foreground="#F4F7FC" Margin="0,4,0,0" TextWrapping="Wrap"/>
+                                                        <TextBlock x:Name="TotalAmountResultTextBlock" Grid.Row="5" Text="0,00 ₺" Foreground="#F4F7FC" HorizontalAlignment="Right"  Grid.Column="1" Margin="8,4,0,0"/>
+                                                        <TextBlock Grid.Row="6" Text="KDV (Taşıma + Rehber)" Foreground="#F4F7FC" Margin="0,4,0,0" TextWrapping="Wrap"/>
+                                                        <TextBlock x:Name="VatResultTextBlock" Grid.Row="6" Text="0,00 ₺" Foreground="#F4F7FC" HorizontalAlignment="Right"  Grid.Column="1" Margin="8,4,0,0"/>
+                                                        <TextBlock Grid.Row="7" Text="Toplam Kesinti" Foreground="#F4F7FC" Margin="0,4,0,0" TextWrapping="Wrap"/>
+                                                        <TextBlock x:Name="DeductionsResultTextBlock" Grid.Row="7" Text="0,00 ₺" Foreground="#F4F7FC" HorizontalAlignment="Right"  Grid.Column="1" Margin="8,4,0,0"/>
                                                     </Grid>
                                                 </StackPanel>
-                                            </Border>
-                                            <Border Style="{StaticResource PaymentWorkspaceCard}" Margin="8,0,0,0" Padding="10">
+                                            </local:InformationCard></Border>
+                                            <Border Margin="8,0,0,0" Background="Transparent" BorderThickness="0" Padding="0"><local:InformationCard Header="BRÜT / NET KONTROLÜ"><local:InformationCard.Icon><Path Data="{StaticResource MetricBankGeometry}" Style="{StaticResource InformationCardGlyph}"/></local:InformationCard.Icon>
                                                 <StackPanel>
-                                                    <TextBlock Text="BRÜT / NET KONTROLÜ" Style="{StaticResource CardTitle}"/>
                                                     <TextBlock Text="Brüt Tutar" Style="{StaticResource FieldLabel}" Margin="0,6,0,0"/>
                                                     <TextBlock x:Name="GrossResultTextBlock" Text="0,00 ₺" FontSize="13.5" FontWeight="Bold" Foreground="White"/>
                                                     <Border Height="1" Background="{StaticResource Line200Brush}" Margin="0,4.5,0,4.5"/>
                                                     <TextBlock x:Name="NetControlLabel" Text="Ele Geçen" Style="{StaticResource FieldLabel}"/>
-                                                    <TextBlock x:Name="NetControlResultTextBlock" Text="0,00 ₺" FontSize="13.5" FontWeight="Bold" Foreground="{StaticResource Blue600Brush}"/>
+                                                    <TextBlock x:Name="NetControlResultTextBlock" Text="0,00 ₺" FontSize="13.5" FontWeight="Bold" Foreground="{StaticResource MetricGold}"/>
                                                 </StackPanel>
-                                            </Border>
-                                            <Border Style="{StaticResource PaymentWorkspaceCard}" Margin="8,0,0,0" Padding="10">
+                                            </local:InformationCard></Border>
+                                            <Border Margin="8,0,0,0" Background="Transparent" BorderThickness="0" Padding="0"><local:InformationCard Header="KESİNTİ DETAYI"><local:InformationCard.Icon><Path Data="{StaticResource MetricLedgerGeometry}" Style="{StaticResource InformationCardGlyph}"/></local:InformationCard.Icon>
                                                 <StackPanel>
-                                                    <TextBlock Text="KESİNTİ DETAYI" Style="{StaticResource CardTitle}"/>
                                                     <TextBlock Text="Hesaplanan kesintilerin dağılımı" Style="{StaticResource CardSubtitle}" Margin="0,2,0,6"/>
                                                     <Grid>
                                                         <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
@@ -889,7 +847,7 @@
                                                         <TextBlock x:Name="AdditionalGuaranteeResultTextBlock" Grid.Row="6" Text="0,00 ₺" HorizontalAlignment="Right" Foreground="White"  Grid.Column="1" Margin="8,4,0,0"/>
                                                     </Grid>
                                                 </StackPanel>
-                                            </Border>
+                                            </local:InformationCard></Border>
                                         </UniformGrid>
                                     </Grid>
                                     </StackPanel>
@@ -965,14 +923,14 @@
                 <TextBlock x:Name="RouteCountTextBlock" Grid.Column="1" Foreground="#C5D7E7" Margin="14,0,0,0" FontWeight="SemiBold" VerticalAlignment="Bottom"/>
             </Grid>
             <ItemsControl x:Name="RoutesListBox"><ItemsControl.ItemTemplate><DataTemplate>
-                <Border Background="#0A2A49" BorderBrush="#335A79" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,4"><Grid>
+                <Border Background="#132541" BorderBrush="#384C64" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,4"><Grid>
                     <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                     <StackPanel Margin="0,0,14,0">
                         <TextBlock Text="{Binding PanelTitleText}" Foreground="White" FontSize="14" FontWeight="Bold" TextWrapping="Wrap"/>
                         <TextBlock Text="{Binding RelationshipText}" Foreground="#C5D7E7" TextWrapping="Wrap" Margin="0,4,0,0"/>
                         <TextBlock Text="{Binding PanelTransportText}" Foreground="#C5D7E7" TextWrapping="Wrap" Margin="0,4,0,0"/>
                         <TextBlock Text="{Binding PanelGuideText}" Foreground="#C5D7E7" TextWrapping="Wrap" Margin="0,4,0,0"/>
-                        <TextBlock Text="{Binding PanelContractText}" Foreground="#F4C247" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                        <TextBlock Text="{Binding PanelContractText}" Foreground="#D7AE61" TextWrapping="Wrap" Margin="0,4,0,0"/>
                     </StackPanel>
                     <WrapPanel Grid.Column="1" VerticalAlignment="Center">
                         <Button Content="DÜZENLE" Tag="{Binding}" Click="EditRouteButton_Click" Style="{StaticResource SecondaryButton}" Height="34" MinWidth="90" Margin="0,0,6,4"/>
@@ -1042,14 +1000,14 @@
                     <TextBlock x:Name="ContractorCountTextBlock" Grid.Column="1" Foreground="{StaticResource Blue600Brush}" FontWeight="SemiBold" Margin="14,0,0,0" VerticalAlignment="Bottom"/>
                 </Grid>
                 <ItemsControl x:Name="ContractorsListBox"><ItemsControl.ItemTemplate><DataTemplate>
-                    <Border Background="#0A2A49" BorderBrush="#335A79" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,4">
+                    <Border Background="#132541" BorderBrush="#384C64" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,4">
                         <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                             <StackPanel Margin="0,0,14,0">
                                 <TextBlock Text="{Binding Name}" Foreground="White" FontSize="14" FontWeight="Bold" TextWrapping="Wrap"/>
                                 <TextBlock Text="{Binding ProgramDisplayText}" Foreground="#C5D7E7" Margin="0,4,0,0" TextWrapping="Wrap"/>
                                 <TextBlock Text="{Binding TaxOrIdentityNumber, StringFormat='TC / Vergi No: {0}'}" Foreground="#C5D7E7" TextWrapping="Wrap" Margin="0,4,0,0"/>
                                 <TextBlock Text="{Binding BankDisplayText}" Foreground="#C5D7E7" TextWrapping="Wrap" Margin="0,4,0,0"/>
-                                <TextBlock Text="{Binding VatExemptText}" Foreground="#F4C247" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,5,0,0"/>
+                                <TextBlock Text="{Binding VatExemptText}" Foreground="#D7AE61" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,5,0,0"/>
                             </StackPanel>
                             <WrapPanel Grid.Column="1" VerticalAlignment="Center">
                                 <Button Content="DÜZENLE" Tag="{Binding}" Click="EditContractorButton_Click" Style="{StaticResource SecondaryButton}" Height="34" MinWidth="90" Margin="0,0,6,4"/>
@@ -1072,7 +1030,7 @@
         <StackPanel Grid.Column="1" Margin="12,0,0,0"><TextBlock Text="Eğitim türü" Foreground="{StaticResource NightTextBrush}"/><ComboBox x:Name="RecordsProgramComboBox" SelectedIndex="0" Style="{StaticResource FieldComboBox}" SelectionChanged="RecordsDateFilter_Changed" Height="34"><ComboBoxItem Content="Özel Eğitim Taşıma" Tag="SpecialEducation"/><ComboBoxItem Content="Temel Eğitim/Ortaöğretim Taşıma" Tag="BasicOrSecondary"/></ComboBox></StackPanel>
     </Grid>
     <TabControl x:Name="RecordsTabs" Grid.Row="1" SelectionChanged="RecordsTabs_SelectionChanged" Background="{StaticResource NightTableBrush}" BorderThickness="0" Padding="0,8,0,0">
-        <TabControl.Resources><Style TargetType="TabItem"><Setter Property="Foreground" Value="White"/><Setter Property="Background" Value="#103554"/><Setter Property="Padding" Value="18,8"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="TabItem"><Border Background="{TemplateBinding Background}" CornerRadius="7,7,0,0" Padding="{TemplateBinding Padding}" Margin="0,0,6,0"><ContentPresenter ContentSource="Header"/></Border><ControlTemplate.Triggers><Trigger Property="IsSelected" Value="True"><Setter Property="Background" Value="#F4C247"/><Setter Property="Foreground" Value="#08223A"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style></TabControl.Resources>
+        <TabControl.Resources><Style TargetType="TabItem"><Setter Property="Foreground" Value="White"/><Setter Property="Background" Value="#103554"/><Setter Property="Padding" Value="18,8"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="TabItem"><Border Background="{TemplateBinding Background}" CornerRadius="7,7,0,0" Padding="{TemplateBinding Padding}" Margin="0,0,6,0"><ContentPresenter ContentSource="Header"/></Border><ControlTemplate.Triggers><Trigger Property="IsSelected" Value="True"><Setter Property="Background" Value="#D7AE61"/><Setter Property="Foreground" Value="#08223A"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style></TabControl.Resources>
         <TabItem x:Name="HistoryRecordsTab" Header="Hakediş Kayıtları" Tag="History"><Grid x:Name="HistoryPanel" Visibility="Collapsed">
     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
     <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" MaxHeight="190"><StackPanel><Border Style="{StaticResource PaymentWorkspaceCard}" Padding="8" Margin="0,0,0,6"><StackPanel>
@@ -1190,15 +1148,15 @@
 <TextBlock Text="İCMAL" Style="{StaticResource PageTitle}"/>
 <TextBlock Text="Kaydedilmiş hakedişlerin toplu ödeme ve kesinti görünümünü izleyin." Style="{StaticResource PageSubtitle}"/>
 <Grid Margin="0,0,0,8.5"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
-<Border Grid.Column="0" Style="{StaticResource CardCompact}" Margin="0,0,6.5,0"><StackPanel><TextBlock Text="SON DÖNEM" Style="{StaticResource CardTitle}"/><TextBlock x:Name="SummaryLatestPeriodTextBlock" Text="—" Foreground="White" FontSize="15" FontWeight="Bold" Margin="0,6,0,0"/><TextBlock x:Name="SummaryCountTextBlock" Text="0 hakediş" Style="{StaticResource CardSubtitle}"/></StackPanel></Border>
-<Border Grid.Column="1" Style="{StaticResource CardCompact}" Margin="4,0"><StackPanel><TextBlock Text="BRÜT TOPLAM" Style="{StaticResource CardTitle}"/><TextBlock x:Name="SummaryGrossTotalTextBlock" Text="0,00 ₺" Foreground="White" FontSize="15" FontWeight="Bold" Margin="0,6,0,0"/><TextBlock Text="Kayıtlı hesaplamalar" Style="{StaticResource CardSubtitle}"/></StackPanel></Border>
-<Border Grid.Column="2" Style="{StaticResource CardCompact}" Margin="6.5,0,0,0"><StackPanel><TextBlock Text="NET TOPLAM" Style="{StaticResource CardTitle}"/><TextBlock x:Name="SummaryNetTotalTextBlock" Text="0,00 ₺" Foreground="{StaticResource Gold500Brush}" FontSize="15" FontWeight="Bold" Margin="0,6,0,0"/><TextBlock Text="Kesintiler sonrası" Style="{StaticResource CardSubtitle}"/></StackPanel></Border>
+<Border Grid.Column="0" Style="{StaticResource CardCompact}" Margin="0,0,6.5,0" Padding="0" BorderThickness="0" Background="Transparent"><local:InformationCard Header="SON DÖNEM"><local:InformationCard.Icon><Path Data="{StaticResource MetricClockGeometry}" Style="{StaticResource InformationCardGlyph}"/></local:InformationCard.Icon><StackPanel><Viewbox Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Left" MaxHeight="36"><TextBlock x:Name="SummaryLatestPeriodTextBlock" Text="—" Foreground="#F4F7FC" FontSize="22" FontWeight="Bold" Margin="0,6,0,0"/></Viewbox><TextBlock x:Name="SummaryCountTextBlock" Text="0 hakediş" Style="{StaticResource CardSubtitle}"/></StackPanel></local:InformationCard></Border>
+<Border Grid.Column="1" Style="{StaticResource CardCompact}" Margin="4,0" Padding="0" BorderThickness="0" Background="Transparent"><local:InformationCard Header="BRÜT TOPLAM"><local:InformationCard.Icon><Path Data="{StaticResource MetricMoneyGeometry}" Style="{StaticResource InformationCardGlyph}"/></local:InformationCard.Icon><StackPanel><Viewbox Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Left" MaxHeight="36"><TextBlock x:Name="SummaryGrossTotalTextBlock" Text="0,00 ₺" Foreground="#F4F7FC" FontSize="22" FontWeight="Bold" Margin="0,6,0,0"/></Viewbox><TextBlock Text="Kayıtlı hesaplamalar" Style="{StaticResource CardSubtitle}"/></StackPanel></local:InformationCard></Border>
+<Border Grid.Column="2" Style="{StaticResource CardCompact}" Margin="6.5,0,0,0" Padding="0" BorderThickness="0" Background="Transparent"><local:InformationCard Header="NET TOPLAM"><local:InformationCard.Icon><Path Data="{StaticResource MetricMoneyGeometry}" Style="{StaticResource InformationCardGlyph}"/></local:InformationCard.Icon><StackPanel><Viewbox Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Left" MaxHeight="36"><TextBlock x:Name="SummaryNetTotalTextBlock" Text="0,00 ₺" Foreground="#F4F7FC" FontSize="22" FontWeight="Bold" Margin="0,6,0,0"/></Viewbox><TextBlock Text="Kesintiler sonrası" Style="{StaticResource CardSubtitle}"/></StackPanel></local:InformationCard></Border>
 </Grid>
 <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
 <Border Grid.Column="0" Style="{StaticResource Card}" Margin="0,0,8,0"><StackPanel><TextBlock Text="HAKEDİŞ DAĞILIMI" Style="{StaticResource CardTitle}"/><TextBlock Text="Kaydedilmiş hakedişlerin dönem ve tutar özeti" Style="{StaticResource CardSubtitle}" Margin="0,0,0,8"/>
 <ItemsControl x:Name="SummaryItemsControl">
 <ItemsControl.ItemTemplate><DataTemplate>
-<Border Background="#0A2A49" BorderBrush="#335A79" BorderThickness="1" CornerRadius="8" Padding="8,7" Margin="0,0,0,6">
+<Border Background="#132541" BorderBrush="#384C64" BorderThickness="1" CornerRadius="8" Padding="8,7" Margin="0,0,0,6">
 <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="145"/><ColumnDefinition Width="145"/></Grid.ColumnDefinitions>
 <StackPanel><TextBlock Text="{Binding Title}" Foreground="White" FontSize="11.5" FontWeight="SemiBold"/><TextBlock Text="{Binding PeriodText}" Foreground="#B9CBDA" FontSize="11.5" Margin="0,2,0,0"/></StackPanel>
 <TextBlock Grid.Column="1" Text="{Binding GrossText}" Foreground="White" FontSize="11.5" HorizontalAlignment="Right" VerticalAlignment="Center"/>
@@ -1208,9 +1166,9 @@
 <Border x:Name="SummaryEmptyStateBorder" Style="{StaticResource InfoNote}" Margin="0,4,0,0" Padding="8.5,8"><TextBlock Text="Henüz kaydedilmiş hakediş yok. Hakediş ekranından ilk hesaplamayı oluşturduğunuzda bu alan otomatik dolacak." Foreground="{StaticResource Text900Brush}" FontSize="11.5" FontWeight="SemiBold" TextWrapping="Wrap"/></Border>
 </StackPanel></Border>
 <Border Grid.Column="1" Style="{StaticResource Card}" Margin="8,0,0,0"><StackPanel><TextBlock Text="KESİNTİ ÖZETİ" Style="{StaticResource CardTitle}"/><TextBlock Text="Kaydedilmiş hakedişlerdeki toplam kesintiler" Style="{StaticResource CardSubtitle}" Margin="0,0,0,8"/>
-<Border Background="#0A2A49" CornerRadius="8" Padding="8" Margin="0,0,0,6.5"><Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><TextBlock Text="Tevkifat" Foreground="White"/><TextBlock x:Name="SummaryWithholdingTextBlock" Grid.Column="1" Text="0,00 ₺" Foreground="White"/></Grid></Border>
-<Border Background="#0A2A49" CornerRadius="8" Padding="8" Margin="0,0,0,6.5"><Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><TextBlock Text="Damga Vergisi" Foreground="White"/><TextBlock x:Name="SummaryStampTextBlock" Grid.Column="1" Text="0,00 ₺" Foreground="White"/></Grid></Border>
-<Border Background="#0A2A49" CornerRadius="8" Padding="8"><Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><TextBlock Text="Diğer Kesintiler" Foreground="White"/><TextBlock x:Name="SummaryOtherDeductionsTextBlock" Grid.Column="1" Text="0,00 ₺" Foreground="White"/></Grid></Border>
+<Border Background="#132541" CornerRadius="8" Padding="8" Margin="0,0,0,6.5"><Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><TextBlock Text="Tevkifat" Foreground="White"/><TextBlock x:Name="SummaryWithholdingTextBlock" Grid.Column="1" Text="0,00 ₺" Foreground="White"/></Grid></Border>
+<Border Background="#132541" CornerRadius="8" Padding="8" Margin="0,0,0,6.5"><Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><TextBlock Text="Damga Vergisi" Foreground="White"/><TextBlock x:Name="SummaryStampTextBlock" Grid.Column="1" Text="0,00 ₺" Foreground="White"/></Grid></Border>
+<Border Background="#132541" CornerRadius="8" Padding="8"><Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><TextBlock Text="Diğer Kesintiler" Foreground="White"/><TextBlock x:Name="SummaryOtherDeductionsTextBlock" Grid.Column="1" Text="0,00 ₺" Foreground="White"/></Grid></Border>
 </StackPanel></Border>
 </Grid></StackPanel>
                             </ScrollViewer>
@@ -1223,9 +1181,9 @@
 <TextBlock Text="KABUL TUTANAĞI" Style="{StaticResource PageTitle}"/>
 <TextBlock Text="Seçilen son hakediş verilerinden kurum formatına uygun kabul tutanağı hazırlayın." Style="{StaticResource PageSubtitle}"/>
 <Grid Margin="0,0,0,8.5"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
-<Border Grid.Column="0" Style="{StaticResource CardCompact}" Margin="0,0,6.5,0"><StackPanel><TextBlock Text="SÖZLEŞME" Style="{StaticResource CardTitle}"/><TextBlock x:Name="AcceptanceContractTextBlock" Text="Kayıt yok" Foreground="White" FontSize="11.5" FontWeight="Bold" Margin="0,6,0,0"/></StackPanel></Border>
-<Border Grid.Column="1" Style="{StaticResource CardCompact}" Margin="4,0"><StackPanel><TextBlock Text="SON HAKEDİŞ" Style="{StaticResource CardTitle}"/><TextBlock x:Name="AcceptanceProgressTextBlock" Text="Kayıt yok" Foreground="White" FontSize="11.5" FontWeight="Bold" Margin="0,6,0,0"/></StackPanel></Border>
-<Border Grid.Column="2" Style="{StaticResource CardCompact}" Margin="6.5,0,0,0"><StackPanel><TextBlock Text="NET ÖDEME" Style="{StaticResource CardTitle}"/><TextBlock x:Name="AcceptanceNetTextBlock" Text="0,00 ₺" Foreground="{StaticResource Gold500Brush}" FontSize="13.5" FontWeight="Bold" Margin="0,6,0,0"/></StackPanel></Border>
+<Border Grid.Column="0" Style="{StaticResource CardCompact}" Margin="0,0,6.5,0" Padding="0" BorderThickness="0" Background="Transparent"><local:InformationCard Header="SÖZLEŞME"><local:InformationCard.Icon><Path Data="{StaticResource MetricLedgerGeometry}" Style="{StaticResource InformationCardGlyph}"/></local:InformationCard.Icon><StackPanel><Viewbox Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Left" MaxHeight="36"><TextBlock x:Name="AcceptanceContractTextBlock" Text="Kayıt yok" Foreground="#F4F7FC" FontSize="22" FontWeight="Bold" Margin="0,6,0,0"/></Viewbox></StackPanel></local:InformationCard></Border>
+<Border Grid.Column="1" Style="{StaticResource CardCompact}" Margin="4,0" Padding="0" BorderThickness="0" Background="Transparent"><local:InformationCard Header="SON HAKEDİŞ"><local:InformationCard.Icon><Path Data="{StaticResource MetricLedgerGeometry}" Style="{StaticResource InformationCardGlyph}"/></local:InformationCard.Icon><StackPanel><Viewbox Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Left" MaxHeight="36"><TextBlock x:Name="AcceptanceProgressTextBlock" Text="Kayıt yok" Foreground="#F4F7FC" FontSize="22" FontWeight="Bold" Margin="0,6,0,0"/></Viewbox></StackPanel></local:InformationCard></Border>
+<Border Grid.Column="2" Style="{StaticResource CardCompact}" Margin="6.5,0,0,0" Padding="0" BorderThickness="0" Background="Transparent"><local:InformationCard Header="NET ÖDEME"><local:InformationCard.Icon><Path Data="{StaticResource MetricMoneyGeometry}" Style="{StaticResource InformationCardGlyph}"/></local:InformationCard.Icon><StackPanel><Viewbox Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Left" MaxHeight="36"><TextBlock x:Name="AcceptanceNetTextBlock" Text="0,00 ₺" Foreground="#F4F7FC" FontSize="22" FontWeight="Bold" Margin="0,6,0,0"/></Viewbox></StackPanel></local:InformationCard></Border>
 </Grid>
 <Border Style="{StaticResource Card}"><StackPanel>
 <TextBlock Text="TUTANAK ÖNİZLEMESİ" Style="{StaticResource CardTitle}"/>
@@ -1266,9 +1224,9 @@
     </StackPanel>
     <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="0,0,4,0"><StackPanel>
         <UniformGrid Columns="3" Margin="0,0,0,10">
-            <Border Style="{StaticResource CardCompact}" Margin="0,0,6,0"><StackPanel><TextBlock Text="YÜKLENİCİ KAYITLARI" Style="{StaticResource FieldLabel}"/><TextBlock x:Name="ReportCountTextBlock" Text="0" Foreground="White" FontSize="20" FontWeight="Bold" Margin="0,4,0,0"/></StackPanel></Border>
-            <Border Style="{StaticResource CardCompact}" Margin="3,0,3,0"><StackPanel><TextBlock Text="SEÇİLİ KAYIT • BRÜT" Style="{StaticResource FieldLabel}"/><TextBlock x:Name="ReportGrossTextBlock" Text="0,00 ₺" Foreground="White" FontSize="18" FontWeight="Bold" Margin="0,4,0,0"/></StackPanel></Border>
-            <Border Style="{StaticResource CardCompact}" Margin="6,0,0,0"><StackPanel><TextBlock Text="SEÇİLİ KAYIT • NET" Style="{StaticResource FieldLabel}"/><TextBlock x:Name="ReportNetTextBlock" Text="0,00 ₺" Foreground="#F4C247" FontSize="18" FontWeight="Bold" Margin="0,4,0,0"/></StackPanel></Border>
+            <Border Style="{StaticResource CardCompact}" Margin="0,0,6,0" Padding="0" BorderThickness="0" Background="Transparent"><local:InformationCard Header="YÜKLENİCİ KAYITLARI"><local:InformationCard.Icon><Path Data="{StaticResource MetricLedgerGeometry}" Style="{StaticResource InformationCardGlyph}"/></local:InformationCard.Icon><StackPanel><Viewbox Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Left" MaxHeight="36"><TextBlock x:Name="ReportCountTextBlock" Text="0" Foreground="#F4F7FC" FontSize="22" FontWeight="Bold" Margin="0,4,0,0"/></Viewbox></StackPanel></local:InformationCard></Border>
+            <Border Style="{StaticResource CardCompact}" Margin="3,0,3,0" Padding="0" BorderThickness="0" Background="Transparent"><local:InformationCard Header="SEÇİLİ KAYIT • BRÜT"><local:InformationCard.Icon><Path Data="{StaticResource MetricMoneyGeometry}" Style="{StaticResource InformationCardGlyph}"/></local:InformationCard.Icon><StackPanel><Viewbox Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Left" MaxHeight="36"><TextBlock x:Name="ReportGrossTextBlock" Text="0,00 ₺" Foreground="#F4F7FC" FontSize="22" FontWeight="Bold" Margin="0,4,0,0"/></Viewbox></StackPanel></local:InformationCard></Border>
+            <Border Style="{StaticResource CardCompact}" Margin="6,0,0,0" Padding="0" BorderThickness="0" Background="Transparent"><local:InformationCard Header="SEÇİLİ KAYIT • NET"><local:InformationCard.Icon><Path Data="{StaticResource MetricMoneyGeometry}" Style="{StaticResource InformationCardGlyph}"/></local:InformationCard.Icon><StackPanel><Viewbox Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Left" MaxHeight="36"><TextBlock x:Name="ReportNetTextBlock" Text="0,00 ₺" Foreground="#F4F7FC" FontSize="22" FontWeight="Bold" Margin="0,4,0,0"/></Viewbox></StackPanel></local:InformationCard></Border>
         </UniformGrid>
         <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
             <Border Style="{StaticResource Card}" Padding="10" Margin="0,0,5,0"><StackPanel>
@@ -1278,25 +1236,25 @@
                     <ListBox.ItemContainerStyle><Style TargetType="ListBoxItem"><Setter Property="HorizontalContentAlignment" Value="Stretch"/><Setter Property="Padding" Value="0"/><Setter Property="FocusVisualStyle" Value="{x:Null}"/></Style></ListBox.ItemContainerStyle>
                     <ListBox.ItemTemplate><DataTemplate>
                         <Border CornerRadius="8" BorderThickness="1.5" Padding="10" Margin="0,3"><Border.Style><Style TargetType="Border">
-                            <Setter Property="Background" Value="#0A2A49"/><Setter Property="BorderBrush" Value="#335A79"/>
-                            <Style.Triggers><DataTrigger Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True"><Setter Property="Background" Value="#123B5C"/><Setter Property="BorderBrush" Value="#F4C247"/></DataTrigger></Style.Triggers>
+                            <Setter Property="Background" Value="#132541"/><Setter Property="BorderBrush" Value="#384C64"/>
+                            <Style.Triggers><DataTrigger Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True"><Setter Property="Background" Value="#123B5C"/><Setter Property="BorderBrush" Value="#D7AE61"/></DataTrigger></Style.Triggers>
                         </Style></Border.Style><Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                             <StackPanel Margin="0,0,10,0"><TextBlock Text="{Binding PeriodText}" Foreground="White" FontWeight="Bold" TextWrapping="Wrap"/><TextBlock Text="{Binding Title}" Foreground="#C5D7E7" FontSize="11" TextWrapping="Wrap" Margin="0,3,0,0"/></StackPanel>
-                            <TextBlock Grid.Column="1" Text="{Binding NetText}" Foreground="#F4C247" FontWeight="SemiBold" FontSize="12" VerticalAlignment="Center"/>
+                            <TextBlock Grid.Column="1" Text="{Binding NetText}" Foreground="#D7AE61" FontWeight="SemiBold" FontSize="12" VerticalAlignment="Center"/>
                         </Grid></Border>
                     </DataTemplate></ListBox.ItemTemplate>
                 </ListBox>
                 <Border x:Name="ReportEmptyStateBorder" Style="{StaticResource StatusBanner}" Margin="0,5,0,0"><TextBlock x:Name="ReportEmptyStateTextBlock" Text="Kayıtları görmek için ihale ve yüklenici seçin." Foreground="{StaticResource Text900Brush}" TextWrapping="Wrap"/></Border>
             </StackPanel></Border>
             <Border Grid.Column="1" Style="{StaticResource Card}" Padding="10" Margin="5,0,0,0"><StackPanel>
-                <TextBlock Text="SEÇİLİ HAKEDİŞ" Foreground="#F4C247" FontWeight="Bold"/>
+                <TextBlock Text="SEÇİLİ HAKEDİŞ" Foreground="#D7AE61" FontWeight="Bold"/>
                 <TextBlock x:Name="ReportDetailTitleTextBlock" Text="Hakediş seçilmedi" Foreground="White" FontSize="14" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,6,0,0"/>
                 <TextBlock x:Name="ReportDetailMetaTextBlock" Text="Dönem listesinden bir kayıt seçin." Foreground="#C5D7E7" TextWrapping="Wrap" Margin="0,5,0,10"/>
-                <TextBlock Text="BİRLİKTE HAZIRLANAN 4 BELGE" Foreground="#F4C247" FontSize="11" FontWeight="Bold" Margin="0,0,0,6"/>
-                <Grid Margin="0,2"><Grid.ColumnDefinitions><ColumnDefinition Width="24"/><ColumnDefinition/></Grid.ColumnDefinitions><TextBlock Text="&#xE8A5;" FontFamily="Segoe MDL2 Assets" Foreground="#F4C247" FontSize="15"/><TextBlock Grid.Column="1" Text="Hakediş Raporu" Foreground="White" TextWrapping="Wrap"/></Grid>
-                <Grid Margin="0,4"><Grid.ColumnDefinitions><ColumnDefinition Width="24"/><ColumnDefinition/></Grid.ColumnDefinitions><TextBlock Text="&#xE8A5;" FontFamily="Segoe MDL2 Assets" Foreground="#F4C247" FontSize="15"/><TextBlock x:Name="ServiceReportSheetNameTextBlock" Grid.Column="1" Text="Hizmet İşleri Hakediş Raporu" Foreground="White" TextWrapping="Wrap"/></Grid>
-                <Grid Margin="0,4"><Grid.ColumnDefinitions><ColumnDefinition Width="24"/><ColumnDefinition/></Grid.ColumnDefinitions><TextBlock Text="&#xE8A5;" FontFamily="Segoe MDL2 Assets" Foreground="#F4C247" FontSize="15"/><TextBlock Grid.Column="1" Text="Hizmet İşleri Kabul Tutanağı" Foreground="White" TextWrapping="Wrap"/></Grid>
-                <Grid Margin="0,4"><Grid.ColumnDefinitions><ColumnDefinition Width="24"/><ColumnDefinition/></Grid.ColumnDefinitions><TextBlock Text="&#xE8A5;" FontFamily="Segoe MDL2 Assets" Foreground="#F4C247" FontSize="15"/><TextBlock Grid.Column="1" Text="Hakediş İcmali" Foreground="White" TextWrapping="Wrap"/></Grid>
+                <TextBlock Text="BİRLİKTE HAZIRLANAN 4 BELGE" Foreground="#D7AE61" FontSize="11" FontWeight="Bold" Margin="0,0,0,6"/>
+                <Grid Margin="0,2"><Grid.ColumnDefinitions><ColumnDefinition Width="24"/><ColumnDefinition/></Grid.ColumnDefinitions><TextBlock Text="&#xE8A5;" FontFamily="Segoe MDL2 Assets" Foreground="#D7AE61" FontSize="15"/><TextBlock Grid.Column="1" Text="Hakediş Raporu" Foreground="White" TextWrapping="Wrap"/></Grid>
+                <Grid Margin="0,4"><Grid.ColumnDefinitions><ColumnDefinition Width="24"/><ColumnDefinition/></Grid.ColumnDefinitions><TextBlock Text="&#xE8A5;" FontFamily="Segoe MDL2 Assets" Foreground="#D7AE61" FontSize="15"/><TextBlock x:Name="ServiceReportSheetNameTextBlock" Grid.Column="1" Text="Hizmet İşleri Hakediş Raporu" Foreground="White" TextWrapping="Wrap"/></Grid>
+                <Grid Margin="0,4"><Grid.ColumnDefinitions><ColumnDefinition Width="24"/><ColumnDefinition/></Grid.ColumnDefinitions><TextBlock Text="&#xE8A5;" FontFamily="Segoe MDL2 Assets" Foreground="#D7AE61" FontSize="15"/><TextBlock Grid.Column="1" Text="Hizmet İşleri Kabul Tutanağı" Foreground="White" TextWrapping="Wrap"/></Grid>
+                <Grid Margin="0,4"><Grid.ColumnDefinitions><ColumnDefinition Width="24"/><ColumnDefinition/></Grid.ColumnDefinitions><TextBlock Text="&#xE8A5;" FontFamily="Segoe MDL2 Assets" Foreground="#D7AE61" FontSize="15"/><TextBlock Grid.Column="1" Text="Hakediş İcmali" Foreground="White" TextWrapping="Wrap"/></Grid>
                 <Border x:Name="ReportReadinessBorder" Background="{StaticResource NightTableBrush}" CornerRadius="8" Padding="9" Margin="0,9,0,0"><TextBlock x:Name="ReportReadinessTextBlock" Text="Belge işlemleri kayıt seçildiğinde kullanılabilir." Foreground="#B9CDDF" TextWrapping="Wrap"/></Border>
             </StackPanel></Border>
         </Grid>
@@ -1389,7 +1347,7 @@
                         <TextBlock Text="HESAPLAMA SABİTLERİ" Style="{StaticResource PageTitle}"/>
                         <TextBlock Text="Her oran değişikliği kullanıcı onayı, gerekçe ve denetim kaydıyla saklanır." Style="{StaticResource PageSubtitle}"/>
                         <Border Style="{StaticResource PremiumPanel}" Padding="12" Margin="0,0,0,10"><StackPanel>
-                            <TextBlock Text="ÖNEMLİ" Foreground="#F4C45E" FontSize="11" FontWeight="Bold"/>
+                            <TextBlock Text="ÖNEMLİ" Foreground="#E8C778" FontSize="11" FontWeight="Bold"/>
                             <TextBlock Text="İlk değerler kaynak Excel'deki oranlardır; kendiliğinden mevzuata uygunluk teyidi anlamına gelmez. Yeni hesaplamalar en güncel kaydedilmiş sabitleri kullanır. Geçmiş ödemeler denetim izi korunarak otomatik değiştirilmez; açıkça yeniden hesaplanmaları gerekir." Foreground="{StaticResource Text900Brush}" FontSize="11.5" TextWrapping="Wrap" Margin="0,5,0,0"/>
                         </StackPanel></Border>
                         <Border Style="{StaticResource Card}" Padding="14" Margin="0,0,0,10">

@@ -412,3 +412,7 @@ dist/
 # Local Windows builds and generated PDF review archive
 /Yayin/OEHS/
 /OfficialPdfVisualReview.zip
+
+# Local review artifacts and imported user records
+/tmp/
+/output/

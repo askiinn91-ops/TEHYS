@@ -86,7 +86,7 @@ public sealed partial class HakedisCreateHybridUiContractTests
         Assert.Equal(24,samples.Length);
         foreach(var sample in samples)
         {
-            var row=new MainWindow.MultiRoutePaymentDraftRow();
+            var row=new WorkspaceModels.MultiRoutePaymentDraftRow();
             row.Configure(sample.Input.ProgramType,sample.Input.ContractAmount,sample.Input.IsVatExempt,ProgressPaymentCalculationConstants.Defaults);
             row.LoadInput(sample.Input,true);
             Assert.Equal(sample.Input,row.CreateInput());
@@ -111,7 +111,7 @@ public sealed partial class HakedisCreateHybridUiContractTests
                     SetField(window,"_calculationConstantsHistory",new List<ProgressPaymentCalculationConstantsChange>());
                     var contract=ArchiveProgressEditorContextTests.CreateArchive().Contract with {ProgramType=group.Key};
                     Collection(window,"_contracts").Add(contract);
-                    var firm=System.Activator.CreateInstance(typeof(MainWindow).GetNestedType("ContractorDraft",System.Reflection.BindingFlags.NonPublic)!,
+                    var firm=System.Activator.CreateInstance(typeof(WorkspaceModels).GetNestedType("ContractorDraft",System.Reflection.BindingFlags.NonPublic)!,
                         "Excel deneme firması","99999999990","","","","","",group.Key,false)!;
                     Collection(window,"_contractors").Add(firm);
                     var programs=Field<ComboBox>(window,"TransportProgramTypeComboBox");programs.Items.Add(new ComboBoxItem{Tag=group.Key.ToString()});programs.SelectedIndex=0;
@@ -126,7 +126,7 @@ public sealed partial class HakedisCreateHybridUiContractTests
                     var period=new ProgressPaymentMonthOption(new System.DateOnly(2026,11,1),new System.DateOnly(2026,11,30));
                     var periods=Field<ComboBox>(window,"ProgressPeriodMonthComboBox");periods.Items.Add(period);periods.SelectedItem=period;
                     Invoke(window,"UpdateHybridRouteDraftRows");
-                    var rows=Field<ObservableCollection<MainWindow.MultiRoutePaymentDraftRow>>(window,"_multiRoutePaymentRows");
+                    var rows=Field<ObservableCollection<WorkspaceModels.MultiRoutePaymentDraftRow>>(window,"_multiRoutePaymentRows");
                     Assert.Equal(samples.Length,rows.Count);
                     for(var n=0;n<rows.Count;n++) rows[n].LoadInput(samples[n].Input,true);
                     Invoke(window,"RefreshHybridTotals");

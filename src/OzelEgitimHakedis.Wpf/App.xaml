@@ -1,21 +1,22 @@
-﻿<Application x:Class="OzelEgitimHakedis.Wpf.App"
+<Application x:Class="OzelEgitimHakedis.Wpf.App"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:OzelEgitimHakedis.Wpf"
              StartupUri="MainWindow.xaml">
     <Application.Resources>
-        <!-- Gece Mavisi: ortak yüzey, giriş, tablo ve etkileşim renkleri -->
-        <Color x:Key="Navy900">#061E32</Color>
-        <Color x:Key="Navy950">#041726</Color>
+        <!-- Ek Ders slate/gold palette; shared by all forms, tables, cards and dialogs. -->
+        <Color x:Key="Navy900">#0B162B</Color>
+        <Color x:Key="Navy950">#091426</Color>
         <Color x:Key="Blue600">#2468D8</Color>
         <Color x:Key="Blue700">#1756B8</Color>
-        <Color x:Key="Gold500">#F4C45E</Color>
-        <Color x:Key="Gold600">#D5AB56</Color>
+        <Color x:Key="Gold500">#E8C778</Color>
+        <Color x:Key="Gold600">#D7AE61</Color>
         <Color x:Key="Danger500">#E53935</Color>
         <Color x:Key="Text900">#F0F6FC</Color>
         <Color x:Key="Text600">#B9CDDF</Color>
         <Color x:Key="Text700">#D5E4F1</Color>
-        <Color x:Key="Line200">#466780</Color>
-        <Color x:Key="Surface">#09283F</Color>
+        <Color x:Key="Line200">#384C64</Color>
+        <Color x:Key="Surface">#111F36</Color>
 
         <SolidColorBrush x:Key="Navy900Brush" Color="{StaticResource Navy900}"/>
         <SolidColorBrush x:Key="Navy950Brush" Color="{StaticResource Navy950}"/>
@@ -31,25 +32,23 @@
         <SolidColorBrush x:Key="SurfaceBrush" Color="{StaticResource Surface}"/>
 
         <LinearGradientBrush x:Key="PremiumPanelBrush" StartPoint="0,0" EndPoint="1,1">
-            <GradientStop Color="#123952" Offset="0"/>
-            <GradientStop Color="#0B2C44" Offset="0.58"/>
-            <GradientStop Color="#071F33" Offset="1"/>
+            <GradientStop Color="#182943" Offset="0"/>
+            <GradientStop Color="#132541" Offset="0.58"/>
+            <GradientStop Color="#111F36" Offset="1"/>
         </LinearGradientBrush>
-        <SolidColorBrush x:Key="PremiumInputBrush" Color="#082744"/>
-        <SolidColorBrush x:Key="PremiumInputBorderBrush" Color="#365874"/>
+        <SolidColorBrush x:Key="PremiumInputBrush" Color="#23374E"/>
+        <SolidColorBrush x:Key="PremiumInputBorderBrush" Color="#617C99"/>
         <SolidColorBrush x:Key="PremiumMutedTextBrush" Color="#B9CBDA"/>
-        <SolidColorBrush x:Key="PremiumGoldBorderBrush" Color="#AD9054"/>
+        <SolidColorBrush x:Key="PremiumGoldBorderBrush" Color="#617C99"/>
 
         <SolidColorBrush x:Key="NightTextBrush" Color="#F0F6FC"/>
         <SolidColorBrush x:Key="NightInkBrush" Color="#08223A"/>
-        <SolidColorBrush x:Key="NightTableBrush" Color="#09283F"/>
-        <SolidColorBrush x:Key="NightAlternateBrush" Color="#14374F"/>
+        <SolidColorBrush x:Key="NightTableBrush" Color="#111F36"/>
+        <SolidColorBrush x:Key="NightAlternateBrush" Color="#182943"/>
         <SolidColorBrush x:Key="NightSelectionBrush" Color="#A8D8F2"/>
-        <LinearGradientBrush x:Key="NightInputBrush" StartPoint="0,0" EndPoint="0,1">
-            <GradientStop Color="#264E69" Offset="0"/><GradientStop Color="#12354D" Offset="1"/>
-        </LinearGradientBrush>
+        <SolidColorBrush x:Key="NightInputBrush" Color="#23374E"/>
         <LinearGradientBrush x:Key="NightPrimaryBrush" StartPoint="0,0" EndPoint="0,1">
-            <GradientStop Color="#DDF4FF" Offset="0"/><GradientStop Color="#83CEE9" Offset="1"/>
+            <GradientStop Color="#E8C778" Offset="0"/><GradientStop Color="#D7AE61" Offset="1"/>
         </LinearGradientBrush>
         <Style TargetType="Window">
             <Setter Property="Background" Value="{StaticResource Navy900Brush}"/>
@@ -68,7 +67,7 @@
             <Setter Property="Foreground" Value="{StaticResource NightTextBrush}"/>
             <Setter Property="CaretBrush" Value="White"/>
             <Setter Property="SelectionBrush" Value="#4286B1"/>
-            <Setter Property="BorderBrush" Value="#5A7B94"/>
+            <Setter Property="BorderBrush" Value="#617C99"/>
             <Setter Property="FontFamily" Value="Segoe UI"/>
             <Setter Property="FontSize" Value="12"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
@@ -79,7 +78,7 @@
         <Style TargetType="ComboBox">
             <Setter Property="Background" Value="{StaticResource NightInputBrush}"/>
             <Setter Property="Foreground" Value="{StaticResource NightTextBrush}"/>
-            <Setter Property="BorderBrush" Value="#5A7B94"/>
+            <Setter Property="BorderBrush" Value="#617C99"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="MaxDropDownHeight" Value="320"/>
             <Setter Property="Template">
@@ -111,7 +110,7 @@
                                 IsReadOnly="{TemplateBinding IsReadOnly}" VerticalContentAlignment="Center"/>
                             <Popup x:Name="PART_Popup" Placement="Bottom" AllowsTransparency="True" Focusable="False"
                                 IsOpen="{TemplateBinding IsDropDownOpen}" PopupAnimation="Fade">
-                                <Border Background="#09283F" BorderBrush="#5A7B94" BorderThickness="1" CornerRadius="6"
+                                <Border Background="#111F36" BorderBrush="#617C99" BorderThickness="1" CornerRadius="6"
                                     MinWidth="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}"
                                     MaxHeight="{TemplateBinding MaxDropDownHeight}" Padding="3">
                                     <ScrollViewer CanContentScroll="True"><ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained"/></ScrollViewer>
@@ -186,11 +185,11 @@
                         </Grid>
                         <ControlTemplate.Triggers>
                             <Trigger Property="Uid" Value="Active">
-                                <Setter Property="Background" Value="#1D4E91"/>
+                                <Setter Property="Background" Value="#354C65"/>
                                 <Setter TargetName="Accent" Property="Background" Value="{StaticResource Gold500Brush}"/>
                             </Trigger>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter Property="Background" Value="#123B6C"/>
+                                <Setter Property="Background" Value="#23374E"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -238,7 +237,7 @@
         <Style x:Key="FieldTextBox" TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
             <Setter Property="Background" Value="{StaticResource NightInputBrush}"/>
             <Setter Property="Foreground" Value="{StaticResource NightTextBrush}"/>
-            <Setter Property="BorderBrush" Value="#5A7B94"/>
+            <Setter Property="BorderBrush" Value="#617C99"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="Height" Value="33"/>
             <Setter Property="Padding" Value="7,0"/>
@@ -266,8 +265,8 @@
         <Style x:Key="PremiumPanel" TargetType="Border">
             <Setter Property="Background" Value="{StaticResource PremiumPanelBrush}"/>
             <Setter Property="BorderBrush" Value="{StaticResource PremiumGoldBorderBrush}"/>
-            <Setter Property="BorderThickness" Value="1.25"/>
-            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="10"/>
             <Setter Property="Padding" Value="10.5"/>
             <Setter Property="SnapsToDevicePixels" Value="True"/>
         </Style>
@@ -286,8 +285,8 @@
         <Style x:Key="Card" TargetType="Border">
             <Setter Property="Background" Value="{StaticResource PremiumPanelBrush}"/>
             <Setter Property="BorderBrush" Value="{StaticResource PremiumGoldBorderBrush}"/>
-            <Setter Property="BorderThickness" Value="1.25"/>
-            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="10"/>
             <Setter Property="Padding" Value="10"/>
             <Setter Property="SnapsToDevicePixels" Value="True"/>
         </Style>
@@ -298,7 +297,7 @@
         </Style>
 
         <Style x:Key="PaymentWorkspaceCard" TargetType="Border" BasedOn="{StaticResource CardCompact}">
-            <Setter Property="Background" Value="#0A223A"/>
+            <Setter Property="Background" Value="#111F36"/>
             <Setter Property="BorderBrush" Value="#35546F"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="Padding" Value="10"/>
@@ -324,7 +323,7 @@
 
         <Style x:Key="StatusBanner" TargetType="Border">
             <Setter Property="Background" Value="{StaticResource NightTableBrush}"/>
-            <Setter Property="BorderBrush" Value="#466780"/>
+            <Setter Property="BorderBrush" Value="#384C64"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="CornerRadius" Value="9"/>
             <Setter Property="Padding" Value="9,7"/>
@@ -333,7 +332,7 @@
         <Style x:Key="SecondaryButton" TargetType="Button" BasedOn="{StaticResource StandardButtonBase}">
             <Setter Property="Foreground" Value="{StaticResource NightTextBrush}"/>
             <Setter Property="Background" Value="{StaticResource NightInputBrush}"/>
-            <Setter Property="BorderBrush" Value="#5A7B94"/>
+            <Setter Property="BorderBrush" Value="#617C99"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="Padding" Value="8,4"/>
             <Setter Property="Template">
@@ -364,7 +363,7 @@
         <Style x:Key="FieldComboBox" TargetType="ComboBox" BasedOn="{StaticResource {x:Type ComboBox}}">
             <Setter Property="Background" Value="{StaticResource NightInputBrush}"/>
             <Setter Property="Foreground" Value="{StaticResource NightTextBrush}"/>
-            <Setter Property="BorderBrush" Value="#5A7B94"/>
+            <Setter Property="BorderBrush" Value="#617C99"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="Height" Value="31"/>
             <Setter Property="Padding" Value="7,1"/>
@@ -376,7 +375,7 @@
         <Style x:Key="FieldDatePicker" TargetType="DatePicker">
             <Setter Property="Background" Value="{StaticResource NightInputBrush}"/>
             <Setter Property="Foreground" Value="{StaticResource NightTextBrush}"/>
-            <Setter Property="BorderBrush" Value="#5A7B94"/>
+            <Setter Property="BorderBrush" Value="#617C99"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="Height" Value="32"/>
             <Setter Property="FontFamily" Value="Segoe UI"/>
@@ -512,7 +511,7 @@
 
         <Style x:Key="InfoNote" TargetType="Border">
             <Setter Property="Background" Value="{StaticResource NightTableBrush}"/>
-            <Setter Property="BorderBrush" Value="#466780"/>
+            <Setter Property="BorderBrush" Value="#384C64"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="CornerRadius" Value="9"/>
             <Setter Property="Padding" Value="7,5"/>
@@ -552,7 +551,7 @@
 
         <Style x:Key="ModernListBox" TargetType="ListBox" BasedOn="{StaticResource {x:Type ListBox}}">
             <Setter Property="Background" Value="{StaticResource NightTableBrush}"/>
-            <Setter Property="BorderBrush" Value="#466780"/>
+            <Setter Property="BorderBrush" Value="#384C64"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="Padding" Value="5"/>
             <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Hidden"/>
@@ -622,7 +621,7 @@
                                 <Setter TargetName="ItemBorder" Property="Background" Value="#123B5C"/>
                             </Trigger>
                             <Trigger Property="IsSelected" Value="True">
-                                <Setter TargetName="ItemBorder" Property="Background" Value="#1D4E91"/>
+                                <Setter TargetName="ItemBorder" Property="Background" Value="#354C65"/>
                                 <Setter TargetName="ItemBorder" Property="BorderBrush" Value="{StaticResource Gold500Brush}"/>
                                 <Setter Property="Foreground" Value="White"/>
                                 <Setter Property="FontWeight" Value="SemiBold"/>
@@ -668,7 +667,7 @@
 
         <Style x:Key="ModernDataGrid" TargetType="DataGrid">
             <Setter Property="Background" Value="{StaticResource NightTableBrush}"/>
-            <Setter Property="BorderBrush" Value="#466780"/>
+            <Setter Property="BorderBrush" Value="#384C64"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="GridLinesVisibility" Value="Horizontal"/>
             <Setter Property="HorizontalGridLinesBrush" Value="#294D67"/>
@@ -702,8 +701,8 @@
         <Style TargetType="DataGridRow" BasedOn="{StaticResource ModernDataGridRow}"/>
         <Style TargetType="DataGridCell" BasedOn="{StaticResource ModernDataGridCell}"/>
         <Style TargetType="ToolTip">
-            <Setter Property="Background" Value="#14374F"/><Setter Property="Foreground" Value="#F0F6FC"/>
-            <Setter Property="BorderBrush" Value="#5A7B94"/><Setter Property="Padding" Value="10,7"/>
+            <Setter Property="Background" Value="#182943"/><Setter Property="Foreground" Value="#F0F6FC"/>
+            <Setter Property="BorderBrush" Value="#617C99"/><Setter Property="Padding" Value="10,7"/>
         </Style>
         <Style TargetType="DatePickerTextBox">
             <Setter Property="Background" Value="Transparent"/><Setter Property="Foreground" Value="#F0F6FC"/>
@@ -730,6 +729,52 @@
                     </ControlTemplate>
                 </Setter.Value>
             </Setter>
+        </Style>
+
+        <!-- Native WPF adaptation of Ek Ders information cards; no new UI dependency. -->
+        <SolidColorBrush x:Key="MetricGold" Color="#E8C778"/>
+        <LinearGradientBrush x:Key="InformationCardSurface" StartPoint="0,0" EndPoint="1,.2">
+            <GradientStop Color="#142741" Offset="0"/><GradientStop Color="#0B192C" Offset="1"/>
+        </LinearGradientBrush>
+        <Geometry x:Key="MetricLedgerGeometry">M2,5 L29,5 29,29 2,29 Z M2,11 L29,11 M2,17 L29,17 M2,23 L29,23 M11,11 L11,29 M20,11 L20,29 M8,1 L8,8 M16,1 L16,8 M24,1 L24,8</Geometry>
+        <Geometry x:Key="MetricBankGeometry">M2,10 L16,2 L30,10 Z M4,14 L28,14 M7,14 L7,27 M16,14 L16,27 M25,14 L25,27 M2,30 L30,30</Geometry>
+        <Geometry x:Key="MetricMoneyGeometry">M3,8 C3,2 29,2 29,8 C29,14 3,14 3,8 M3,8 L3,22 C3,29 29,29 29,22 L29,8 M3,15 C3,22 29,22 29,15</Geometry>
+        <Geometry x:Key="MetricClockGeometry">M30,16 A14,14 0 1 1 2,16 A14,14 0 1 1 30,16 M16,7 L16,16 23,20</Geometry>
+        <Style TargetType="local:InformationCard">
+            <Setter Property="Background" Value="{StaticResource InformationCardSurface}"/>
+            <Setter Property="BorderBrush" Value="#B79654"/>
+            <Setter Property="BorderThickness" Value="3,1,1,1"/>
+            <Setter Property="Foreground" Value="#F4F7FC"/>
+            <Setter Property="Padding" Value="12,10"/>
+            <Setter Property="MinHeight" Value="108"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="local:InformationCard">
+                <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="13" SnapsToDevicePixels="True">
+                    <Grid ClipToBounds="True">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="3*"/><ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Viewbox x:Name="CardIconPresenter" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Top" MaxWidth="64" MaxHeight="64" Margin="0,12,10,0"
+                                 Stretch="Uniform" Opacity=".14" IsHitTestVisible="False">
+                            <ContentPresenter Content="{TemplateBinding Icon}"/>
+                        </Viewbox>
+                        <Grid x:Name="CardDataRegion" Grid.Column="0" ClipToBounds="True" Margin="{TemplateBinding Padding}">
+                            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                            <TextBlock Text="{TemplateBinding Header}" Foreground="#F4F7FC" FontSize="14" FontWeight="SemiBold"
+                                       TextWrapping="Wrap" Margin="0,0,0,6"/>
+                            <ContentPresenter Grid.Row="1" ContentSource="Content" VerticalAlignment="Center"
+                                              TextElement.Foreground="#F4F7FC"/>
+                        </Grid>
+                    </Grid>
+                </Border>
+            </ControlTemplate></Setter.Value></Setter>
+        </Style>
+        <Style x:Key="InformationCardGlyph" TargetType="Path">
+            <Setter Property="Width" Value="32"/><Setter Property="Height" Value="32"/><Setter Property="Stretch" Value="Uniform"/>
+            <Setter Property="Stroke" Value="{StaticResource MetricGold}"/><Setter Property="StrokeThickness" Value="1.7"/>
+            <Setter Property="StrokeLineJoin" Value="Round"/><Setter Property="StrokeStartLineCap" Value="Round"/><Setter Property="StrokeEndLineCap" Value="Round"/>
         </Style>
     </Application.Resources>
 </Application>

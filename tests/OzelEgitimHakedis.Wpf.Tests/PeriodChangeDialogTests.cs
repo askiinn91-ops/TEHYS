@@ -15,7 +15,7 @@ public sealed partial class HakedisCreateHybridUiContractTests
         RunOnSta(() =>
         {
             var window=CreateHybridUpdateHarness("unused-period-prices");
-            var row=Assert.Single(Field<System.Collections.ObjectModel.ObservableCollection<MainWindow.MultiRoutePaymentDraftRow>>(window,"_multiRoutePaymentRows"));
+            var row=Assert.Single(Field<System.Collections.ObjectModel.ObservableCollection<WorkspaceModels.MultiRoutePaymentDraftRow>>(window,"_multiRoutePaymentRows"));
             ProgressPaymentInput Rate(decimal price)=>PaymentRatePeriodService.Apply(row.CreateInput(),new[]{new PaymentRatePeriod(18,price)},null);
             var first=Rate(1200);var pending=Rate(1600);var revised=Rate(1800);
             ProgressPaymentHistoryData Payment(ProgressPaymentInput input,int day)=>new(Guid.NewGuid(),new DateTime(2026,10,day,12,0,0,DateTimeKind.Utc),input,
@@ -62,7 +62,7 @@ public sealed partial class HakedisCreateHybridUiContractTests
             var result=Assert.IsType<ProgressPaymentInput>(dialog.ResultInput);
             Assert.Equal(300m,result.PriceDifference);
             Assert.Equal(program==TransportationProgramType.SpecialEducation?80m:0m,result.GuidePriceDifference);
-            var row=new MainWindow.MultiRoutePaymentDraftRow();
+            var row=new WorkspaceModels.MultiRoutePaymentDraftRow();
             row.Configure(program,100000,false,ProgressPaymentCalculationConstants.Defaults);
             row.LoadInput(input,true);row.AcceptChanges();row.ApplyPeriodInput(result);
             Assert.True(row.HasChanges);
@@ -91,7 +91,7 @@ public sealed partial class HakedisCreateHybridUiContractTests
             {
                 var root=Path.Combine(directory.FullName,"data");
                 var window=CreateHybridUpdateHarness(root);
-                var rows=Field<System.Collections.ObjectModel.ObservableCollection<MainWindow.MultiRoutePaymentDraftRow>>(window,"_multiRoutePaymentRows");
+                var rows=Field<System.Collections.ObjectModel.ObservableCollection<WorkspaceModels.MultiRoutePaymentDraftRow>>(window,"_multiRoutePaymentRows");
                 var row=Assert.Single(rows);
                 row.ApplyPeriodInput(PaymentRatePeriodService.Apply(row.CreateInput(),
                     new[]{new PaymentRatePeriod(10,1000,100),new PaymentRatePeriod(8,1200,200)},
@@ -128,7 +128,7 @@ public sealed partial class HakedisCreateHybridUiContractTests
                 var route=Collection(window,"_routes")[0]!;
                 selector.Items.Add(route);selector.SelectedItems.Add(route);
                 Invoke(window,"UpdateHybridRouteDraftRows");
-                var next=Assert.Single(Field<System.Collections.ObjectModel.ObservableCollection<MainWindow.MultiRoutePaymentDraftRow>>(window,"_multiRoutePaymentRows"));
+                var next=Assert.Single(Field<System.Collections.ObjectModel.ObservableCollection<WorkspaceModels.MultiRoutePaymentDraftRow>>(window,"_multiRoutePaymentRows"));
                 Assert.Equal(0m,next.WorkDays);Assert.Equal(0m,next.PriceDifference);Assert.Null(next.TransportPeriods);
                 Assert.Equal(1200m,next.DailyPrice);Assert.Equal(150m,next.GuideDailyPrice);
                 Assert.Equal(300m,payment.Input.PriceDifference);

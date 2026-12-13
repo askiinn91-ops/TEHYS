@@ -50,7 +50,7 @@ public sealed partial class HakedisCreateHybridUiContractTests
             Collection(window, "_routes").Add(route);
             selector.SelectedItems.Add(route);
             Invoke(window, "UpdateHybridRouteDraftRows");
-            var rows = Field<System.Collections.ObjectModel.ObservableCollection<MainWindow.MultiRoutePaymentDraftRow>>(window, "_multiRoutePaymentRows");
+            var rows = Field<System.Collections.ObjectModel.ObservableCollection<WorkspaceModels.MultiRoutePaymentDraftRow>>(window, "_multiRoutePaymentRows");
             var row = Assert.Single(rows);
             row.DailyPrice = 1234.5678m;
             row.GuideDailyPrice = 333.25m;
@@ -94,7 +94,7 @@ public sealed partial class HakedisCreateHybridUiContractTests
                 Assert.NotNull(buttonField);
                 var button = Assert.IsType<Button>(buttonField!.GetValue(window));
                 Assert.False(button.IsEnabled);
-                var rows = Field<System.Collections.ObjectModel.ObservableCollection<MainWindow.MultiRoutePaymentDraftRow>>(window, "_multiRoutePaymentRows");
+                var rows = Field<System.Collections.ObjectModel.ObservableCollection<WorkspaceModels.MultiRoutePaymentDraftRow>>(window, "_multiRoutePaymentRows");
                 rows[0].WorkDays = 18.5m; rows[0].DailyPrice = 1234.5678m;
                 rows[0].GuideWorkDays = 17m; rows[0].GuideDailyPrice = 333.25m;
                 rows[0].TaxDebt = 12m; rows[0].RouteName = "Yeni Merkez";
@@ -145,7 +145,7 @@ public sealed partial class HakedisCreateHybridUiContractTests
                 if(failure=="disk") File.WriteAllText(root,"not a directory");
                 var window=CreateHybridUpdateHarness(root);
                 var original=Collection(window,"_routes")[0];
-                var row=Assert.Single(Field<System.Collections.ObjectModel.ObservableCollection<MainWindow.MultiRoutePaymentDraftRow>>(window,"_multiRoutePaymentRows"));
+                var row=Assert.Single(Field<System.Collections.ObjectModel.ObservableCollection<WorkspaceModels.MultiRoutePaymentDraftRow>>(window,"_multiRoutePaymentRows"));
                 row.GuideDailyPrice=300m;
                 if(failure=="discount") row.DiscountAmount=-1m;
                 Assert.False((bool)Invoke(window,"ApplyHybridRouteChanges",true)!);
@@ -164,13 +164,13 @@ public sealed partial class HakedisCreateHybridUiContractTests
         RunOnSta(() =>
         {
             var window=CreateHybridUpdateHarness("unused-test-root");
-            var rows=Field<System.Collections.ObjectModel.ObservableCollection<MainWindow.MultiRoutePaymentDraftRow>>(window,"_multiRoutePaymentRows");
+            var rows=Field<System.Collections.ObjectModel.ObservableCollection<WorkspaceModels.MultiRoutePaymentDraftRow>>(window,"_multiRoutePaymentRows");
             var key=Assert.Single(rows).RouteKey;
             var input=new ProgressPaymentInput(19m,1234m,0,0,100000,false,27m,0,0,GuideWorkDays:17m,GuideDailyPrice:200m);
             SetField(window,"_savedHybridPaymentDrafts",new System.Collections.Generic.List<HybridPaymentDraftData>{new(key,new DateOnly(2026,10,1),input)});
             var months=Field<ComboBox>(window,"ProgressPeriodMonthComboBox");
             months.SelectedIndex=-1;
-            rows.Clear();Field<RouteDraftCache<MainWindow.MultiRoutePaymentDraftRow>>(window,"_multiRouteDraftCache").Clear();
+            rows.Clear();Field<RouteDraftCache<WorkspaceModels.MultiRoutePaymentDraftRow>>(window,"_multiRouteDraftCache").Clear();
             Invoke(window,"UpdateHybridRouteDraftRows");
             months.SelectedIndex=0;
             // WPF harness bypasses initialization; exercise the transition body directly.
@@ -188,7 +188,7 @@ public sealed partial class HakedisCreateHybridUiContractTests
         RunOnSta(() =>
         {
             var window=CreateHybridUpdateHarness("unused-test-root");
-            var row=Assert.Single(Field<System.Collections.ObjectModel.ObservableCollection<MainWindow.MultiRoutePaymentDraftRow>>(window,"_multiRoutePaymentRows"));
+            var row=Assert.Single(Field<System.Collections.ObjectModel.ObservableCollection<WorkspaceModels.MultiRoutePaymentDraftRow>>(window,"_multiRoutePaymentRows"));
             row.TaxDebt=27m;row.GuideWorkDays=17m;
             var updated=CreateRoute("01","Yeni kaynak","12345678901",dailyPrice:1600m,guidePrice:300m);
             Collection(window,"_routes")[0]=updated;
@@ -215,11 +215,11 @@ public sealed partial class HakedisCreateHybridUiContractTests
             var payment=archive.ProgressPayment with { Input=input,Calculation=ProgressPaymentCalculator.Calculate(input),
                 TenderNumber="IHALE-01",ContractNumber="SOZ-01",ContractorTaxOrIdentityNumber="12345678901",ContractDate=new DateOnly(2026,1,1) };
             Collection(window,"_progressHistory").Add(payment);
-            var route=Activator.CreateInstance(typeof(MainWindow).GetNestedType("RouteDraft",BindingFlags.NonPublic)!,
+            var route=Activator.CreateInstance(typeof(WorkspaceModels).GetNestedType("RouteDraft",BindingFlags.NonPublic)!,
                 "01","Hat 01",1000m,0m,20m,"IHALE-01","12345678901","Firma","SOZ-01",input.ProgramType,100000m,new DateOnly(2026,1,1))!;
             Collection(window,"_routes").Add(route);SetField(window,"_editingRoute",route);
             SetField(window,"_historyCorrectionTargetId",payment.Id);
-            var section=typeof(MainWindow).GetNestedType("HistoryCorrectionSection",BindingFlags.NonPublic)!;
+            var section=typeof(WorkspaceModels).GetNestedType("HistoryCorrectionSection",BindingFlags.NonPublic)!;
             SetField(window,"_historyCorrectionSection",Enum.Parse(section,"Route"));
             Field<TextBox>(window,"RouteNumberTextBox").Text="01";Field<TextBox>(window,"RouteNameTextBox").Text="Hat 01";
             Field<TextBox>(window,"RouteDailyPriceTextBox").Text="1.000,00";
@@ -227,8 +227,7 @@ public sealed partial class HakedisCreateHybridUiContractTests
             Field<DatePicker>(window,"RouteContractDatePicker").SelectedDate=new DateTime(2026,1,2);
             Assert.True((bool)Invoke(window,"HistoryCorrectionInputsDiffer")!);
             var args=new object?[]{null,null,null};
-            var method=typeof(MainWindow).GetMethod("TryCreateHistoryCorrectionPreview",BindingFlags.NonPublic|BindingFlags.Instance)!;
-            Assert.True((bool)method.Invoke(window,args)!);
+            Assert.True((bool)TestWorkspaceHarness.Invoke(window,"TryCreateHistoryCorrectionPreview",args)!);
             var preview=Assert.IsType<ProgressPaymentInput>(args[0]);
             Assert.Equal(9m,preview.WorkDays);Assert.Equal(1200m,preview.DailyPrice);Assert.Equal(125000m,preview.ContractAmount);
             Assert.Equal(10800m,Assert.IsType<ProgressPaymentCalculation>(args[1]).ServiceAmount);
@@ -246,7 +245,7 @@ public sealed partial class HakedisCreateHybridUiContractTests
             archive=archive with { Route=archive.Route with { ContractAmount=100000m, ContractDate=new DateOnly(2026,1,1) },
                 ProgressPayment=archive.ProgressPayment with { Input=input,Calculation=ProgressPaymentCalculator.Calculate(input),ContractDate=new DateOnly(2026,1,1) } };
             SetField(window,"_editingArchiveSnapshot",archive);
-            var section=typeof(MainWindow).GetNestedType("ArchiveCorrectionSection",BindingFlags.NonPublic)!;
+            var section=typeof(WorkspaceModels).GetNestedType("ArchiveCorrectionSection",BindingFlags.NonPublic)!;
             SetField(window,"_archiveCorrectionSection",Enum.Parse(section,"Route"));
             Field<TextBox>(window,"RouteNumberTextBox").Text=archive.Route.RouteNumber;
             Field<TextBox>(window,"RouteNameTextBox").Text=archive.Route.Name;
@@ -257,8 +256,7 @@ public sealed partial class HakedisCreateHybridUiContractTests
             Field<DatePicker>(window,"RouteContractDatePicker").SelectedDate=new DateTime(2026,1,2);
             Assert.True((bool)Invoke(window,"ArchiveCorrectionInputsDiffer")!);
             var args=new object?[]{null,null,null};
-            var method=typeof(MainWindow).GetMethod("TryCreateArchiveCorrectionPreview",BindingFlags.NonPublic|BindingFlags.Instance)!;
-            Assert.True((bool)method.Invoke(window,args)!);
+            Assert.True((bool)TestWorkspaceHarness.Invoke(window,"TryCreateArchiveCorrectionPreview",args)!);
             var preview=Assert.IsType<ProgressPaymentInput>(args[0]);
             Assert.Equal(9m,preview.WorkDays);Assert.Equal(1200m,preview.DailyPrice);Assert.Equal(125000m,preview.ContractAmount);
             Assert.Equal(10800m,Assert.IsType<ProgressPaymentCalculation>(args[1]).ServiceAmount);
@@ -356,7 +354,7 @@ public sealed partial class HakedisCreateHybridUiContractTests
             {
                 var root=Path.Combine(temp.FullName,"data");
                 var window=CreateHybridUpdateHarness(root);
-                var row=Assert.Single(Field<System.Collections.ObjectModel.ObservableCollection<MainWindow.MultiRoutePaymentDraftRow>>(window,"_multiRoutePaymentRows"));
+                var row=Assert.Single(Field<System.Collections.ObjectModel.ObservableCollection<WorkspaceModels.MultiRoutePaymentDraftRow>>(window,"_multiRoutePaymentRows"));
                 row.GuideDailyPrice=200m;row.GuideWorkDays=17m;row.TaxDebt=27m;
                 Assert.True((bool)Invoke(window,"ApplyHybridRouteChanges",true)!);
                 Collection(window,"_routes")[0]=CreateRoute("01","Merkez","12345678901",guidePrice:300m);
@@ -372,10 +370,10 @@ public sealed partial class HakedisCreateHybridUiContractTests
                 var selector=Field<ListBox>(reopened,"ProgressRouteComboBox");
                 selector.Items.Clear();selector.Items.Add(updated);selector.SelectedItems.Add(updated);
                 SetField(reopened,"_savedHybridPaymentDrafts",data.HybridPaymentDrafts!.ToList());
-                Field<System.Collections.ObjectModel.ObservableCollection<MainWindow.MultiRoutePaymentDraftRow>>(reopened,"_multiRoutePaymentRows").Clear();
-                Field<RouteDraftCache<MainWindow.MultiRoutePaymentDraftRow>>(reopened,"_multiRouteDraftCache").Clear();
+                Field<System.Collections.ObjectModel.ObservableCollection<WorkspaceModels.MultiRoutePaymentDraftRow>>(reopened,"_multiRoutePaymentRows").Clear();
+                Field<RouteDraftCache<WorkspaceModels.MultiRoutePaymentDraftRow>>(reopened,"_multiRouteDraftCache").Clear();
                 Invoke(reopened,"UpdateHybridRouteDraftRows");
-                var restored=Assert.Single(Field<System.Collections.ObjectModel.ObservableCollection<MainWindow.MultiRoutePaymentDraftRow>>(reopened,"_multiRoutePaymentRows"));
+                var restored=Assert.Single(Field<System.Collections.ObjectModel.ObservableCollection<WorkspaceModels.MultiRoutePaymentDraftRow>>(reopened,"_multiRoutePaymentRows"));
                 Assert.Equal(300m,restored.GuideDailyPrice);
                 Assert.Equal(17m,restored.GuideWorkDays);
                 Assert.Equal(27m,restored.TaxDebt);
@@ -394,7 +392,7 @@ public sealed partial class HakedisCreateHybridUiContractTests
             {
                 var root=Path.Combine(temp.FullName,"data");
                 var window=CreateHybridUpdateHarness(root);
-                var row=Assert.Single(Field<System.Collections.ObjectModel.ObservableCollection<MainWindow.MultiRoutePaymentDraftRow>>(window,"_multiRoutePaymentRows"));
+                var row=Assert.Single(Field<System.Collections.ObjectModel.ObservableCollection<WorkspaceModels.MultiRoutePaymentDraftRow>>(window,"_multiRoutePaymentRows"));
                 row.GuideDailyPrice=200m;row.TaxDebt=27m;
                 Assert.True((bool)Invoke(window,"ApplyHybridRouteChanges",true)!);
                 var oldKey=row.RouteKey;
@@ -407,7 +405,7 @@ public sealed partial class HakedisCreateHybridUiContractTests
                 Assert.NotEqual(oldKey,draft.RouteKey);
                 Assert.Equal(row.RouteKey,draft.RouteKey);
                 Assert.Equal(27m,draft.Input.TaxDebt);
-                var cache=Field<RouteDraftCache<MainWindow.MultiRoutePaymentDraftRow>>(window,"_multiRouteDraftCache");
+                var cache=Field<RouteDraftCache<WorkspaceModels.MultiRoutePaymentDraftRow>>(window,"_multiRouteDraftCache");
                 Assert.False(cache.ContainsKey(oldKey));
                 Assert.Same(row,cache[draft.RouteKey]);
             }
@@ -446,7 +444,7 @@ public sealed partial class HakedisCreateHybridUiContractTests
             var grid=(DataGrid)layout.FindName("MultiRoutePaymentGrid");
             var column=grid.Columns.OfType<DataGridBoundColumn>().Single(column=>(column.Binding as Binding)?.Path?.Path==property);
             var binding=(Binding)column.Binding;
-            var row=new MainWindow.MultiRoutePaymentDraftRow();
+            var row=new WorkspaceModels.MultiRoutePaymentDraftRow();
             binding.Source=row;
             var editor=new TextBox();
             layout.Children.Add(editor); // Inherit the same tr-TR XAML language as real grid editors.
@@ -454,7 +452,7 @@ public sealed partial class HakedisCreateHybridUiContractTests
             editor.SetCurrentValue(TextBox.TextProperty,entered);
             expression.UpdateSource();
             Assert.False(Validation.GetHasError(editor));
-            Assert.Equal((decimal)expected,(decimal)typeof(MainWindow.MultiRoutePaymentDraftRow).GetProperty(property)!.GetValue(row)!);
+            Assert.Equal((decimal)expected,(decimal)typeof(WorkspaceModels.MultiRoutePaymentDraftRow).GetProperty(property)!.GetValue(row)!);
         });
     }
 
@@ -477,7 +475,7 @@ public sealed partial class HakedisCreateHybridUiContractTests
             var grid=(DataGrid)layout.FindName("MultiRoutePaymentGrid");
             var column=grid.Columns.OfType<DataGridBoundColumn>().Single(column=>(column.Binding as Binding)?.Path?.Path==property);
             var binding=(Binding)column.Binding;
-            var row=new MainWindow.MultiRoutePaymentDraftRow();
+            var row=new WorkspaceModels.MultiRoutePaymentDraftRow();
             binding.Source=row;
             var editor=new TextBox();
             layout.Children.Add(editor);
@@ -485,11 +483,11 @@ public sealed partial class HakedisCreateHybridUiContractTests
             editor.SetCurrentValue(TextBox.TextProperty,"12.536,48");
             expression.UpdateSource();
             Assert.False(Validation.GetHasError(editor));
-            Assert.Equal(12536.48m,(decimal)typeof(MainWindow.MultiRoutePaymentDraftRow).GetProperty(property)!.GetValue(row)!);
+            Assert.Equal(12536.48m,(decimal)typeof(WorkspaceModels.MultiRoutePaymentDraftRow).GetProperty(property)!.GetValue(row)!);
             editor.SetCurrentValue(TextBox.TextProperty,"12.53,48");
             expression.UpdateSource();
             Assert.True(Validation.GetHasError(editor));
-            Assert.Equal(12536.48m,(decimal)typeof(MainWindow.MultiRoutePaymentDraftRow).GetProperty(property)!.GetValue(row)!);
+            Assert.Equal(12536.48m,(decimal)typeof(WorkspaceModels.MultiRoutePaymentDraftRow).GetProperty(property)!.GetValue(row)!);
         });
     }
 
@@ -503,7 +501,7 @@ public sealed partial class HakedisCreateHybridUiContractTests
             ((Border)layout.FindName("MultiRouteEntryBorder")).Visibility=Visibility.Visible;
             var controller=CreateEditorHarness();
             grid.Loaded += (_,e) => Invoke(controller,"HybridGrid_Loaded",grid,e);
-            var row=new MainWindow.MultiRoutePaymentDraftRow();
+            var row=new WorkspaceModels.MultiRoutePaymentDraftRow();
             grid.ItemsSource=new[] { row };
             var column=grid.Columns.OfType<DataGridBoundColumn>().Single(c=>(c.Binding as Binding)?.Path?.Path=="PriceDifference");
             var host=new Window{Content=layout,Width=1920,Height=1080,ShowInTaskbar=false};
@@ -635,7 +633,7 @@ public sealed partial class HakedisCreateHybridUiContractTests
                 Field<ComboBox>(window, "ProgressPeriodMonthComboBox").Items.Clear();
                 var firms = Collection(window, "_contractors");
                 firms.Clear();
-                var legacy = Activator.CreateInstance(typeof(MainWindow).GetNestedType("ContractorDraft", BindingFlags.NonPublic)!,
+                var legacy = Activator.CreateInstance(typeof(WorkspaceModels).GetNestedType("ContractorDraft", BindingFlags.NonPublic)!,
                     "Eski firma", "12345678901", "Eski adres", "05321234567", "firma@example.com", "TR01", "Yetkili", TransportationProgramType.SpecialEducation, false)!;
                 firms.Add(legacy);
                 Invoke(window, "EditContractorButton_Click", new Button { Tag = legacy }, new RoutedEventArgs());
@@ -766,7 +764,7 @@ public sealed partial class HakedisCreateHybridUiContractTests
             {
                 var root=Path.Combine(temp.FullName,"data");
                 var window=CreateHybridUpdateHarness(root);
-                var rows=Field<System.Collections.ObjectModel.ObservableCollection<MainWindow.MultiRoutePaymentDraftRow>>(window,"_multiRoutePaymentRows");
+                var rows=Field<System.Collections.ObjectModel.ObservableCollection<WorkspaceModels.MultiRoutePaymentDraftRow>>(window,"_multiRoutePaymentRows");
                 var row=Assert.Single(rows);row.WorkDays=18.5m;row.GuideDailyPrice=1234.5678m;row.RouteName="Düzenlenmiş hat";
                 var grid=Field<DataGrid>(window,"MultiRoutePaymentGrid");grid.AutoGenerateColumns=false;grid.CanUserAddRows=false;grid.ItemsSource=rows;
                 var name=new DataGridTextColumn{Header="Hattın Adı",Binding=new Binding(nameof(row.RouteName)){Mode=BindingMode.TwoWay,UpdateSourceTrigger=UpdateSourceTrigger.LostFocus}};
@@ -810,7 +808,7 @@ public sealed partial class HakedisCreateHybridUiContractTests
     }
 
     [Fact]
-    public void MidnightFinance_ShouldKeepEightCardsWithVectorSymbolsAndPorcelainNetCard()
+    public void SlateFinance_ShouldKeepEightCardsWithVectorSymbolsAndSharedInformationCards()
     {
         RunOnSta(() =>
         {
@@ -830,7 +828,8 @@ public sealed partial class HakedisCreateHybridUiContractTests
                 Assert.NotEmpty(VisualDescendants<System.Windows.Shapes.Path>(icon));
             }
             var net=(Border)layout.FindName("HomeNetCard");
-            Assert.Equal(Color.FromRgb(241,245,249),Assert.IsType<SolidColorBrush>(net.Background).Color);
+            Assert.IsType<LinearGradientBrush>(net.Background);
+            Assert.IsType<InformationCard>(net.Child);
         });
     }
 
@@ -902,14 +901,14 @@ public sealed partial class HakedisCreateHybridUiContractTests
                 ((Grid)layout.FindName("SinglePaymentFieldsGrid")).Visibility=Visibility.Collapsed;
                 ((Border)layout.FindName("MultiRouteEntryBorder")).Visibility=Visibility.Visible;
                 var grid=(DataGrid)layout.FindName("MultiRoutePaymentGrid");
-                var first=new MainWindow.MultiRoutePaymentDraftRow{RouteNumber="01",RouteName="Merkez İlkokulu",WorkDays=22,DailyPrice=19539.1608m,PriceDifference=150};
-                var second=new MainWindow.MultiRoutePaymentDraftRow{RouteNumber="02",RouteName="Kuzey İlkokulu",WorkDays=18,DailyPrice=19539.1608m,PriceDifference=30,TaxDebt=25};
+                var first=new WorkspaceModels.MultiRoutePaymentDraftRow{RouteNumber="01",RouteName="Merkez İlkokulu",WorkDays=22,DailyPrice=19539.1608m,PriceDifference=150};
+                var second=new WorkspaceModels.MultiRoutePaymentDraftRow{RouteNumber="02",RouteName="Kuzey İlkokulu",WorkDays=18,DailyPrice=19539.1608m,PriceDifference=30,TaxDebt=25};
                 first.Configure(TransportationProgramType.SpecialEducation,100000m,false,ProgressPaymentCalculationConstants.Defaults);
                 second.Configure(TransportationProgramType.SpecialEducation,100000m,false,ProgressPaymentCalculationConstants.Defaults);
                 var window=CreateEditorHarness();
                 foreach(var field in typeof(MainWindow).GetFields(BindingFlags.Instance|BindingFlags.NonPublic|BindingFlags.Public))
                     if(layout.FindName(field.Name) is {} control && field.FieldType.IsInstanceOfType(control)) field.SetValue(window,control);
-                var rows=Field<System.Collections.ObjectModel.ObservableCollection<MainWindow.MultiRoutePaymentDraftRow>>(window,"_multiRoutePaymentRows");
+                var rows=Field<System.Collections.ObjectModel.ObservableCollection<WorkspaceModels.MultiRoutePaymentDraftRow>>(window,"_multiRoutePaymentRows");
                 rows.Add(first);rows.Add(second);grid.ItemsSource=rows;
                 Invoke(window,"RefreshHybridTotals");
                 ((TextBlock)layout.FindName("HybridSelectionSummaryTextBlock")).Text="2 seçili hat · Her satır ayrı hesaplanır · Henüz kaydedilmedi";
@@ -981,7 +980,7 @@ public sealed partial class HakedisCreateHybridUiContractTests
                     Field<ComboBox>(window,"ProgressPeriodMonthComboBox").Items.Add(period);
                     Field<ComboBox>(window,"ProgressPeriodMonthComboBox").SelectedItem=period;
                     Invoke(window,"UpdateHybridRouteDraftRows");
-                    var rows=Field<System.Collections.ObjectModel.ObservableCollection<MainWindow.MultiRoutePaymentDraftRow>>(window,"_multiRoutePaymentRows");
+                    var rows=Field<System.Collections.ObjectModel.ObservableCollection<WorkspaceModels.MultiRoutePaymentDraftRow>>(window,"_multiRoutePaymentRows");
                     for(var index=0;index<count;index++)
                     {Assert.Equal(0m,rows[index].WorkDays);rows[index].WorkDays=16.5m+index;Assert.Equal(0m,rows[index].GuideWorkDays);rows[index].PriceDifference=100+index*50;rows[index].TaxDebt=3+index*4;}
                     foreach(var name in InvalidSharedInputNames)
@@ -1028,10 +1027,10 @@ public sealed partial class HakedisCreateHybridUiContractTests
                 SetField(window,"_calculationConstantsHistory",new System.Collections.Generic.List<ProgressPaymentCalculationConstantsChange>());
                 var contract=ArchiveProgressEditorContextTests.CreateArchive().Contract with { ProgramType=program };
                 Collection(window,"_contracts").Add(contract);
-                Collection(window,"_contractors").Add(Activator.CreateInstance(typeof(MainWindow).GetNestedType("ContractorDraft",BindingFlags.NonPublic)!,"Firma","12345678901","","","","","",program,false)!);
+                Collection(window,"_contractors").Add(Activator.CreateInstance(typeof(WorkspaceModels).GetNestedType("ContractorDraft",BindingFlags.NonPublic)!,"Firma","12345678901","","","","","",program,false)!);
                 var tender=Field<ComboBox>(window,"ProgressTenderListBox");tender.Items.Add(contract);tender.SelectedItem=contract;
                 var selector=Field<ListBox>(window,"ProgressRouteComboBox");
-                var routeType=typeof(MainWindow).GetNestedType("RouteDraft",BindingFlags.NonPublic)!;
+                var routeType=typeof(WorkspaceModels).GetNestedType("RouteDraft",BindingFlags.NonPublic)!;
                 for(var i=0;i<2;i++)
                 {
                     var route=Activator.CreateInstance(routeType,(i+1).ToString("00",CultureInfo.InvariantCulture),"Hat",1000m+i*500m,0m,20m,"IHALE-01","12345678901","Firma","SOZ-01",contract.ProgramType,100000m+i*50000m,new DateOnly(2026,1,1+i))!;
@@ -1095,7 +1094,7 @@ public sealed partial class HakedisCreateHybridUiContractTests
                     Field<ComboBox>(window,"ProgressPeriodMonthComboBox").Items.Add(period);
                     Field<ComboBox>(window,"ProgressPeriodMonthComboBox").SelectedItem=period;
                     Invoke(window,"UpdateHybridRouteDraftRows");
-                    var rows=Field<System.Collections.ObjectModel.ObservableCollection<MainWindow.MultiRoutePaymentDraftRow>>(window,"_multiRoutePaymentRows");
+                    var rows=Field<System.Collections.ObjectModel.ObservableCollection<WorkspaceModels.MultiRoutePaymentDraftRow>>(window,"_multiRoutePaymentRows");
                     for(var index=0;index<count;index++)
                     {rows[index].WorkDays=16+index;rows[index].PriceDifference=100+index*50;rows[index].TaxDebt=3+index*4;}
                     foreach(var name in InvalidSharedInputNames)
@@ -1126,18 +1125,18 @@ public sealed partial class HakedisCreateHybridUiContractTests
     [Fact]
     public void MonthlyDraft_ShouldResetWhenNewMonthFollowsTransientEmptySelection()
     {
-        var afterTemporaryClear = MainWindow.ResolveMonthlyDraftPeriodTransition("2026-10", null);
+        var afterTemporaryClear = WorkspaceIdentity.ResolveMonthlyDraftPeriodTransition("2026-10", null);
         Assert.Equal("2026-10", afterTemporaryClear.LastMonthKey);
         Assert.False(afterTemporaryClear.ResetMonthlyDraft);
 
-        var afterSelectingNovember = MainWindow.ResolveMonthlyDraftPeriodTransition(
+        var afterSelectingNovember = WorkspaceIdentity.ResolveMonthlyDraftPeriodTransition(
             afterTemporaryClear.LastMonthKey, "2026-11");
         Assert.Equal("2026-11", afterSelectingNovember.LastMonthKey);
         Assert.True(afterSelectingNovember.ResetMonthlyDraft);
 
-        var sameMonth = MainWindow.ResolveMonthlyDraftPeriodTransition("2026-11", "2026-11");
+        var sameMonth = WorkspaceIdentity.ResolveMonthlyDraftPeriodTransition("2026-11", "2026-11");
         Assert.False(sameMonth.ResetMonthlyDraft);
-        var firstMonth = MainWindow.ResolveMonthlyDraftPeriodTransition(null, "2026-11");
+        var firstMonth = WorkspaceIdentity.ResolveMonthlyDraftPeriodTransition(null, "2026-11");
         Assert.False(firstMonth.ResetMonthlyDraft);
     }
 
@@ -1175,7 +1174,7 @@ public sealed partial class HakedisCreateHybridUiContractTests
                 month.Items.Add(period);
                 month.SelectedItem = period;
                 Invoke(window, "UpdateHybridRouteDraftRows");
-                var rows = Field<System.Collections.ObjectModel.ObservableCollection<MainWindow.MultiRoutePaymentDraftRow>>(
+                var rows = Field<System.Collections.ObjectModel.ObservableCollection<WorkspaceModels.MultiRoutePaymentDraftRow>>(
                     window, "_multiRoutePaymentRows");
                 Assert.Single(rows).WorkDays = 19m; // Only 18 calendar days remain in October
                 Invoke(window, "CalculateProgressButton_Click", window, new RoutedEventArgs());
@@ -1201,8 +1200,8 @@ public sealed partial class HakedisCreateHybridUiContractTests
     [Fact]
     public void HybridPreview_ShouldNotifyAndCalculateEachRoutesOwnValues()
     {
-        var first=new MainWindow.MultiRoutePaymentDraftRow{WorkDays=22,DailyPrice=100,PriceDifference=50,TaxDebt=10};
-        var second=new MainWindow.MultiRoutePaymentDraftRow{WorkDays=18,DailyPrice=120,PriceDifference=0,TaxDebt=20};
+        var first=new WorkspaceModels.MultiRoutePaymentDraftRow{WorkDays=22,DailyPrice=100,PriceDifference=50,TaxDebt=10};
+        var second=new WorkspaceModels.MultiRoutePaymentDraftRow{WorkDays=18,DailyPrice=120,PriceDifference=0,TaxDebt=20};
         var configure=first.GetType().GetMethod("Configure");Assert.NotNull(configure);
         foreach(var row in new[]{first,second}) configure!.Invoke(row,new object[]{TransportationProgramType.BasicOrSecondary,100000m,true,ProgressPaymentCalculationConstants.Defaults});
         var net=first.GetType().GetProperty("NetPayableText");Assert.NotNull(net);
@@ -1244,7 +1243,7 @@ public sealed partial class HakedisCreateHybridUiContractTests
             routes.Items.Add(secondRoute);
             routes.SelectedItems.Add(firstRoute);
             Invoke(window, "UpdateHybridRouteDraftRows");
-            var rows = Field<System.Collections.ObjectModel.ObservableCollection<MainWindow.MultiRoutePaymentDraftRow>>(window, "_multiRoutePaymentRows");
+            var rows = Field<System.Collections.ObjectModel.ObservableCollection<WorkspaceModels.MultiRoutePaymentDraftRow>>(window, "_multiRoutePaymentRows");
             var first = Assert.Single(rows);
             Assert.Equal(0m, first.WorkDays);
             Assert.Equal(0m, first.GuideWorkDays);
@@ -1279,7 +1278,7 @@ public sealed partial class HakedisCreateHybridUiContractTests
             Field<TextBox>(window,"PriceDifferenceTextBox").Text="999";
             Invoke(window,"UpdateHybridRouteDraftRows");
             Assert.Equal(Visibility.Visible,Field<Border>(window,"MultiRouteEntryBorder").Visibility);
-            var rows=Field<System.Collections.ObjectModel.ObservableCollection<MainWindow.MultiRoutePaymentDraftRow>>(window,"_multiRoutePaymentRows");
+            var rows=Field<System.Collections.ObjectModel.ObservableCollection<WorkspaceModels.MultiRoutePaymentDraftRow>>(window,"_multiRoutePaymentRows");
             var first=Assert.Single(rows);Assert.Equal(0,first.WorkDays);Assert.Equal(0,first.PriceDifference);
             first.WorkDays=22;first.PriceDifference=150;first.TaxDebt=10;
             var grid=Field<DataGrid>(window,"MultiRoutePaymentGrid");
@@ -1307,7 +1306,7 @@ public sealed partial class HakedisCreateHybridUiContractTests
         var method=MethodBody(source,"CalculateProgressButton_Click");
         var early=method.IndexOf("TryCalculateHybridSelection(selectedContract)",StringComparison.Ordinal);
         Assert.True(early>=0);
-        Assert.True(early<method.IndexOf("TryParseWorkDays(WorkDaysTextBox.Text",StringComparison.Ordinal));
+        Assert.True(early<method.IndexOf("TryParseWorkDays(PaymentWorkspace.Form.WorkDaysText",StringComparison.Ordinal));
     }
 
     [Fact]
@@ -1578,6 +1577,63 @@ public sealed partial class HakedisCreateHybridUiContractTests
         });
     }
 
+    [Theory]
+    [InlineData(1024)]
+    [InlineData(1366)]
+    [InlineData(1920)]
+    public void InformationCards_ShouldKeepIconsOutsideTheDataRegion(double width)
+    {
+        RunOnSta(() =>
+        {
+            foreach (var page in new[]{"HomePanel","ProgressPanel","ContractPanel","ReportPanel"})
+            {
+                var source=LoadMainWindowXaml().Descendants().FirstOrDefault(e=>(string?)e.Attribute(XamlNamespace+"Name")==page);
+                if(source is null)continue;
+                var layout=LoadLayoutFragment(source);
+                ArrangeLayout(layout,width-240,900);
+                foreach(var card in VisualDescendants<InformationCard>(layout))
+                {
+                    card.ApplyTemplate();
+                    var data=(FrameworkElement)card.Template.FindName("CardDataRegion",card);
+                    var icon=(FrameworkElement)card.Template.FindName("CardIconPresenter",card);
+                    if(card.ActualWidth==0)continue;
+                    var dataBounds=data.TransformToAncestor(card).TransformBounds(new Rect(data.RenderSize));
+                    var iconBounds=icon.TransformToAncestor(card).TransformBounds(new Rect(icon.RenderSize));
+                    Assert.InRange(iconBounds.Top,0,24);
+                    Assert.InRange(iconBounds.Height,0,64.5);
+                    Assert.True(dataBounds.Right<=iconBounds.Left+0.5,$"{page}/{card.Header}: data overlaps its icon at {width}px");
+                }
+            }
+        });
+    }
+
+    [Fact]
+    public void InstitutionSignature_ShouldRetainBothAuthorsAndInstitutionWithoutClipping()
+    {
+        RunOnSta(()=>
+        {
+            var source=NamedElement(LoadMainWindowXaml(),"InstitutionSignatureCard");
+            var layout=LoadLayoutFragment(source);
+            layout.Background=(Brush)layout.FindResource("Navy900Brush");
+            layout.Measure(new Size(215,double.PositiveInfinity));
+            var previewHeight=Math.Ceiling(layout.DesiredSize.Height);
+            ArrangeLayout(layout,215,previewHeight);
+            var names=(TextBlock)layout.FindName("CreatorCreditsTextBlock");
+            var institution=(TextBlock)layout.FindName("SignatureInstitution");
+            Assert.Contains("Aşkın KESKİNBALTA",names.Text);
+            Assert.Contains("Murat ÇALIMLIER",names.Text);
+            Assert.Equal("Sivaslı İlçe Milli Eğitim Müdürlüğü",institution.Text);
+            Assert.Equal(TextWrapping.Wrap,names.TextWrapping);
+            var image=new System.Windows.Media.Imaging.RenderTargetBitmap(430,(int)Math.Ceiling(previewHeight*2),192,192,System.Windows.Media.PixelFormats.Pbgra32);
+            image.Render(layout);
+            var encoder=new System.Windows.Media.Imaging.PngBitmapEncoder();
+            encoder.Frames.Add(System.Windows.Media.Imaging.BitmapFrame.Create(image));
+            var directory=System.IO.Path.Combine(System.IO.Path.GetDirectoryName(LoadProjectFile("TEHYS.sln"))!,".superpowers","institution-signature-review");
+            System.IO.Directory.CreateDirectory(directory);
+            using var stream=System.IO.File.Create(System.IO.Path.Combine(directory,"signature-card.png"));encoder.Save(stream);
+        });
+    }
+
     // Parse the production layout and styles without MainWindow's startup/persistence.
     // Only code-behind event subscriptions are removed; controls, bindings and templates remain.
     private static Grid LoadLayoutFragment(XElement source)
@@ -1596,6 +1652,8 @@ public sealed partial class HakedisCreateHybridUiContractTests
         var resources = XDocument.Load(LoadProjectFile("src", "OzelEgitimHakedis.Wpf", "App.xaml"))
             .Root!.Element(presentation + "Application.Resources")!;
         XNamespace local = $"clr-namespace:OzelEgitimHakedis.Wpf;assembly={typeof(MainWindow).Assembly.GetName().Name}";
+        foreach (var element in fragment.DescendantsAndSelf().Where(e => e.Name.NamespaceName == "clr-namespace:OzelEgitimHakedis.Wpf"))
+            element.Name = local + element.Name.LocalName;
         var root = new XElement(presentation + "Grid",
             new XAttribute(XNamespace.Xmlns + "x", XamlNamespace),
             new XAttribute(XNamespace.Xmlns + "local", local.NamespaceName),
@@ -2028,6 +2086,7 @@ public sealed partial class HakedisCreateHybridUiContractTests
         // Exercise real handlers and selectors without running the constructor's
         // fresh-start migration, persistence loading, or visible window setup.
         var window = (MainWindow)RuntimeHelpers.GetUninitializedObject(typeof(MainWindow));
+        TestWorkspaceHarness.Attach(window);
         foreach (var field in typeof(MainWindow).GetFields(BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public))
         {
             if (typeof(FrameworkElement).IsAssignableFrom(field.FieldType)
@@ -2044,29 +2103,27 @@ public sealed partial class HakedisCreateHybridUiContractTests
     }
 
     private static object CreateFirm(string name, string identity, bool vatExempt = false) =>
-        Activator.CreateInstance(typeof(MainWindow).GetNestedType("ContractorDraft", BindingFlags.NonPublic)!,
+        Activator.CreateInstance(typeof(WorkspaceModels).GetNestedType("ContractorDraft", BindingFlags.NonPublic)!,
             name, identity, "", "", "", "", "", TransportationProgramType.SpecialEducation, vatExempt)!;
 
     private static object CreateRoute(string number, string name, string identity,
         TransportationProgramType program = TransportationProgramType.SpecialEducation, string tender = "IHALE-01",
         decimal transportDays = 20m, decimal dailyPrice = 1000m, decimal guidePrice = 0m) =>
-        Activator.CreateInstance(typeof(MainWindow).GetNestedType("RouteDraft", BindingFlags.NonPublic)!,
+        Activator.CreateInstance(typeof(WorkspaceModels).GetNestedType("RouteDraft", BindingFlags.NonPublic)!,
             number, name, dailyPrice, guidePrice, transportDays, tender, identity, "Same name", "SOZ-01",
             program, null, null)!;
 
-    private static T Field<T>(MainWindow window, string name) =>
-        (T)typeof(MainWindow).GetField(name, BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public)!.GetValue(window)!;
+    private static T Field<T>(MainWindow window, string name) => (T)TestWorkspaceHarness.Get(window,name)!;
 
     private static IList Collection(MainWindow window, string name) => Field<IList>(window, name);
 
-    private static void SetField(MainWindow window, string name, object value) =>
-        typeof(MainWindow).GetField(name, BindingFlags.Instance | BindingFlags.NonPublic)!.SetValue(window, value);
+    private static void SetField(MainWindow window, string name, object value) => TestWorkspaceHarness.Set(window,name,value);
 
     private static object? Invoke(MainWindow window, string name, params object[] arguments)
     {
         try
         {
-            return typeof(MainWindow).GetMethod(name, BindingFlags.Instance | BindingFlags.Static | BindingFlags.NonPublic)!.Invoke(window, arguments);
+            return TestWorkspaceHarness.Invoke(window,name,arguments);
         }
         catch (TargetInvocationException error) when (error.InnerException is not null)
         {
@@ -2134,7 +2191,7 @@ public sealed partial class HakedisCreateHybridUiContractTests
         var archiveCorrectionState = panelElements
             .Single(element => (string?)element.Attribute(XamlNamespace + "Name") == "ProgressArchiveCorrectionStateTextBlock");
         Assert.Contains("ARŞİV DÜZELTME", (string?)archiveCorrectionState.Attribute("Text"), StringComparison.Ordinal);
-        Assert.Equal("#F4C247", (string?)archiveCorrectionState.Attribute("Foreground"));
+        Assert.Equal("#D7AE61", (string?)archiveCorrectionState.Attribute("Foreground"));
         Assert.Contains("KİLİTLİ", (string?)archiveCorrectionState.Attribute("Text"), StringComparison.Ordinal);
         Assert.Null(archiveCorrectionState.Attribute("Visibility"));
         var archiveStateTrigger = Assert.Single(archiveCorrectionState.Descendants().Where(
@@ -2305,8 +2362,8 @@ public sealed partial class HakedisCreateHybridUiContractTests
         Assert.Contains("_multiRouteDraftCache.Clear();", contextLoader, StringComparison.Ordinal);
         Assert.Contains("UpdateProgressPeriodOptions(context.Contract, preserveSelection: false);", contextLoader, StringComparison.Ordinal);
         Assert.Contains("UpdateMultiRouteDraftRows();", contextLoader, StringComparison.Ordinal);
-        Assert.Contains("ProgressTenderListBox.IsEnabled = !(editing && archiveCorrection);", editorMode, StringComparison.Ordinal);
-        Assert.Contains("ProgressRouteComboBox.IsEnabled = !(editing && archiveCorrection);", editorMode, StringComparison.Ordinal);
+        Assert.Contains("ProgressTenderListBox.IsEnabled=state.CanChooseSource;", editorMode, StringComparison.Ordinal);
+        Assert.Contains("ProgressRouteComboBox.IsEnabled=state.CanChooseSource;", editorMode, StringComparison.Ordinal);
         Assert.Contains("MultiRouteEntryBorder.Visibility = Visibility.Collapsed;", multiRouteRows, StringComparison.Ordinal);
         Assert.Contains("SetGlobalMonetaryFieldsVisible(true);", multiRouteRows, StringComparison.Ordinal);
     }
@@ -2374,7 +2431,7 @@ public sealed partial class HakedisCreateHybridUiContractTests
         var resetIndex = calculate.IndexOf("ResetNewProgressDraftAfterCalculation(historyItem);", StringComparison.Ordinal);
 
         Assert.True(resetIndex >= 0, "A successful new single-route payment must reset its draft.");
-        var persistenceFailure = BlockAfter(calculate, "if (!SavePersistedData())");
+        var persistenceFailure = BlockAfter(calculate, "if (!PaymentCreationWorkflow.Commit(_progressHistory, new[]{historyItem}, () => SavePersistedData()))");
         Assert.Contains("return;", persistenceFailure, StringComparison.Ordinal);
         Assert.DoesNotContain("ResetNewProgressDraftAfterCalculation", persistenceFailure, StringComparison.Ordinal);
         Assert.True(resetIndex > calculate.IndexOf(persistenceFailure, StringComparison.Ordinal) + persistenceFailure.Length);
@@ -2395,7 +2452,7 @@ public sealed partial class HakedisCreateHybridUiContractTests
         var resetIndex = save.IndexOf("ResetNewProgressDraftAfterCalculation(batch[^1]);", StringComparison.Ordinal);
 
         Assert.True(resetIndex >= 0, "A successful new multi-route batch must reset its draft.");
-        var persistenceFailure = BlockAfter(save, "if (!SavePersistedData())");
+        var persistenceFailure = BlockAfter(save, "if (!PaymentCreationWorkflow.Commit(_progressHistory, batch, () => SavePersistedData()))");
         Assert.Contains("return;", persistenceFailure, StringComparison.Ordinal);
         Assert.DoesNotContain("ResetNewProgressDraftAfterCalculation", persistenceFailure, StringComparison.Ordinal);
         Assert.True(resetIndex > save.IndexOf(persistenceFailure, StringComparison.Ordinal) + persistenceFailure.Length);
@@ -2405,14 +2462,14 @@ public sealed partial class HakedisCreateHybridUiContractTests
     }
 
     private static string ReadMainWindowSource() => string.Join(Environment.NewLine,
-        Directory.GetFiles(Path.GetDirectoryName(LoadProjectFile("src", "OzelEgitimHakedis.Wpf", "MainWindow.xaml.cs"))!, "MainWindow*.cs")
-            .OrderBy(path => path, StringComparer.Ordinal).Select(File.ReadAllText));
+        Directory.GetFiles(Path.GetDirectoryName(LoadProjectFile("src", "OzelEgitimHakedis.Wpf", "MainWindow.xaml.cs"))!, "*.cs",SearchOption.AllDirectories).Where(path=>!path.Contains(Path.DirectorySeparatorChar+"obj"+Path.DirectorySeparatorChar)&&!path.Contains(Path.DirectorySeparatorChar+"bin"+Path.DirectorySeparatorChar))
+            .OrderBy(path=>path.Contains(Path.DirectorySeparatorChar+"Modules"+Path.DirectorySeparatorChar)?0:1).ThenBy(path=>path,StringComparer.Ordinal).Select(File.ReadAllText));
 
     private static string BlockAfter(string source, string marker)
     {
         var markerIndex = source.IndexOf(marker, StringComparison.Ordinal);
         Assert.True(markerIndex >= 0, $"Expected source to contain {marker}.");
-        var bodyStart = source.IndexOf('{', markerIndex);
+        var bodyStart = source.IndexOf('{', markerIndex + marker.Length);
         var depth = 0;
         for (var index = bodyStart; index < source.Length; index++)
         {
@@ -2444,7 +2501,7 @@ public sealed partial class HakedisCreateHybridUiContractTests
     {
         var methodMatch = Regex.Match(
             source,
-            $@"private\s+(?:static\s+)?[\w<>?,]+\s+{Regex.Escape(methodName)}\(");
+            $@"internal\s+(?:static\s+)?[\w<>?,]+\s+{Regex.Escape(methodName)}\(");
         Assert.True(methodMatch.Success, $"Expected MainWindow to define {methodName}.");
         var methodStart = methodMatch.Index;
 
