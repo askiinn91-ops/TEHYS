@@ -49,7 +49,9 @@ public static class PaymentOperationsService
         if (!p.PeriodDate.HasValue || p.ProgressPaymentNumber is null or <= 0)
             issues.Add(new("Hakediş dönemi ve numarasını tamamlayın.", "Progress"));
         var start = p.ContractStartDate ?? c?.StartDate;
-        var end = p.ContractEndDate ?? c?.EndDate;
+        var end = c is not null
+            ? ProgressPaymentMonthService.EffectivePaymentRangeEnd(c)
+            : p.ContractEndDate;
         if (start is null || end is null || end < start)
             issues.Add(new("Sözleşme başlangıç/bitiş tarihlerini kontrol edin.", "Contract"));
         else if (p.PeriodDate is DateOnly month && (end < new DateOnly(month.Year, month.Month, 1) ||
@@ -72,7 +74,7 @@ public static class PaymentOperationsService
             var c = contracts.FirstOrDefault(c => c.ProgramType == program &&
                 OehsIdentityService.BuildContractKey(c.TenderNumber, c.ContractNumber, program) ==
                 OehsIdentityService.BuildContractKey(route.TenderNumber, route.ContractNumber, program));
-            if (c is not null && (c.EndDate < first || c.StartDate > last)) continue;
+            if (c is not null && (ProgressPaymentMonthService.EffectivePaymentRangeEnd(c) < first || c.StartDate > last)) continue;
             var firm = data.Contractors.FirstOrDefault(f => f.ProgramType == program &&
                 OehsIdentityService.NormalizeIdentity(f.TaxOrIdentityNumber) == OehsIdentityService.NormalizeIdentity(route.ContractorTaxOrIdentityNumber));
             var payments = (data.ProgressPayments ?? Array.Empty<ProgressPaymentHistoryData>()).Where(p =>

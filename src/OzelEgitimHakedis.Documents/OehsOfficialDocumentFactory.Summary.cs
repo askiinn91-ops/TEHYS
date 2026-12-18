@@ -34,25 +34,28 @@ internal static partial class OehsOfficialDocumentFactory
         }
         y += 50;
 
-        var periods = ProgressPaymentIcmalService.BuildPeriods(c.PeriodDate ?? c.GeneratedDate);
+        var referenceDate = c.PeriodDate ?? c.GeneratedDate;
+        var periods = ProgressPaymentIcmalService.BuildPeriods(referenceDate).ToList();
+        var hasAugustActivity = referenceDate.Month == 8 ||
+            c.Payments.Any(p => p.PeriodDate.HasValue && p.PeriodDate.Value <= referenceDate && p.PeriodDate.Value.Month == 8);
+        if (hasAugustActivity && !periods.Any(p => p.Month == 8))
+            periods.Add(new DateOnly(periods[^1].Year, 8, 1));
         var icmalRows = new List<(DateOnly Month, decimal Service, decimal Difference)>();
         foreach (var month in periods)
         {
             var monthPayments = c.Payments
                 // Reprinting an older payment must not include later issued periods.
-                .Where(p => p.PeriodDate <= (c.PeriodDate ?? c.GeneratedDate))
+                .Where(p => p.PeriodDate <= referenceDate)
                 .Where(p => p.PeriodDate.HasValue &&
                             p.PeriodDate.Value.Year == month.Year &&
                             p.PeriodDate.Value.Month == month.Month)
                 .ToArray();
             // Unlike the source workbook's blank Special Education July placeholder,
-            // an entered July payment must appear in the generated icmal.
+            // an entered July/August payment must appear in the generated icmal.
             var isLookupMonth = ProgressPaymentIcmalService.IsMonthInWorkbookLookupRange(
                 month,
                 c.ProgramType)
-                || c.ProgramType == TransportationProgramType.SpecialEducation
-                && month.Month == 7
-                && month <= (c.PeriodDate ?? c.GeneratedDate);
+                || (month.Month is 7 or 8 && month <= referenceDate);
             // Reportable components can cancel in the monthly totals. Keep their
             // month visible, while excluding deductions and out-of-program guide inputs.
             var hasReportableAmount = isLookupMonth && monthPayments.Any(payment =>
@@ -83,6 +86,7 @@ internal static partial class OehsOfficialDocumentFactory
 
         var sumService = icmalRows.Sum(row => row.Service);
         var sumDifference = icmalRows.Sum(row => row.Difference);
+        var rowHeight = periods.Count > 11 ? 352d / periods.Count : 32d;
         for (var index = 0; index < periods.Count; index++)
         {
             var values = index < icmalRows.Count
@@ -99,11 +103,11 @@ internal static partial class OehsOfficialDocumentFactory
             xx = x;
             for (var col = 0; col < widths.Length; col++)
             {
-                AddCell(page, values[col], xx, y, widths[col], 32, 13.3, col == 0, col == 0 ? TextAlignment.Center : col == 1 ? TextAlignment.Left : TextAlignment.Center,
+                AddCell(page, values[col], xx, y, widths[col], rowHeight, 13.3, col == 0, col == 0 ? TextAlignment.Center : col == 1 ? TextAlignment.Left : TextAlignment.Center,
                     White, new Thickness(4, 2, 4, 2));
                 xx += widths[col];
             }
-            y += 32;
+            y += rowHeight;
         }
 
         var totalWidths = new[] { widths[0] + widths[1], widths[2], widths[3] };

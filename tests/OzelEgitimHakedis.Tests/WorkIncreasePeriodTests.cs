@@ -1,4 +1,4 @@
-﻿using OzelEgitimHakedis.Core.Models;
+using OzelEgitimHakedis.Core.Models;
 using OzelEgitimHakedis.Core.Services;
 using Xunit;
 
@@ -30,6 +30,38 @@ public sealed class WorkIncreasePeriodTests
         var other = Increase(10, 1200m) with { RouteNumber = "2" };
         Assert.Null(WorkIncreasePeriodService.Build(Route, new[] { other },
             new DateOnly(2026, 1, 1), new DateOnly(2026, 1, 31), 0m, 0m));
+    }
+
+    [Fact]
+    public void SavedPreviousPriceSurvivesRoutePriceChangeAndSupportsDaySplit()
+    {
+        var change = Increase(1, 1200m) with { PreviousDailyPrice = 1000m };
+        var plan = WorkIncreasePeriodService.Build(Route with { DailyPrice = 1200m }, new[] { change },
+            new DateOnly(2026, 1, 1), new DateOnly(2026, 1, 31), 13m, 0m)!;
+        Assert.False(plan.RequiresPreviousPrice);
+        Assert.Equal(new[] { 1000m, 1200m }, plan.Periods.Select(p => p.DailyPrice));
+        var split = new[] { plan.Periods[0] with { WorkDays = 5 }, plan.Periods[1] with { WorkDays = 8 } };
+        Assert.Equal(14600m, PaymentRatePeriodService.ServiceAmount(split, 13, 1200));
+    }
+
+    [Fact]
+    public void LegacyRouteWithoutContractNumber_MatchesItsRecordedIncrease()
+    {
+        var change = Increase(10, 1200m) with { PreviousDailyPrice = 1000m };
+        var plan = WorkIncreasePeriodService.Build(Route with { ContractNumber = "" }, new[] { change },
+            new DateOnly(2026, 1, 1), new DateOnly(2026, 1, 31), 13m, 0m);
+        Assert.NotNull(plan);
+        Assert.Equal(1000m, plan.Periods[0].DailyPrice);
+    }
+
+    [Fact]
+    public void LegacyIncreaseWithoutKnownPreviousPrice_RequiresUserEntry()
+    {
+        var change = Increase(10, 1200m);
+        var plan = WorkIncreasePeriodService.Build(Route with { DailyPrice = 1200m }, new[] { change },
+            new DateOnly(2026, 1, 1), new DateOnly(2026, 1, 31), 13m, 0m)!;
+        Assert.True(plan.RequiresPreviousPrice);
+        Assert.Equal(change.Id, plan.FirstIncreaseId);
     }
 
     [Fact]

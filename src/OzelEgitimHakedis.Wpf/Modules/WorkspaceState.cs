@@ -190,6 +190,8 @@ internal interface IPaymentState
 }
 internal interface IRecordsState
 {
+    RouteDraftCache<MultiRoutePaymentDraftRow> _multiRouteDraftCache { get; }
+    ApplicationSession<RouteDraft, ContractorDraft> Session { get; }
     ArchiveCorrectionSection _archiveCorrectionSection { get; set; }
     ObservableCollection<ArchiveRow> _archiveRows { get; }
     ProgressPaymentArchiveStore _archiveStore { get; }
@@ -487,6 +489,8 @@ internal sealed class WorkspaceState : IContractorsState, IContractsState, ICorr
     bool IPaymentState._suppressArchiveDirtyTracking { get=>_suppressArchiveDirtyTracking; set=>_suppressArchiveDirtyTracking=value; }
     bool IPaymentState._suppressMinimumWageSupportToggle { get=>_suppressMinimumWageSupportToggle; set=>_suppressMinimumWageSupportToggle=value; }
     bool IPaymentState._suppressSelectionEvents { get=>_suppressSelectionEvents; set=>_suppressSelectionEvents=value; }
+    RouteDraftCache<MultiRoutePaymentDraftRow> IRecordsState._multiRouteDraftCache => _multiRouteDraftCache;
+    ApplicationSession<RouteDraft, ContractorDraft> IRecordsState.Session => Session;
     ArchiveCorrectionSection IRecordsState._archiveCorrectionSection { get=>_archiveCorrectionSection; set=>_archiveCorrectionSection=value; }
     ObservableCollection<ArchiveRow> IRecordsState._archiveRows { get=>_archiveRows; }
     ProgressPaymentArchiveStore IRecordsState._archiveStore { get=>_archiveStore; }

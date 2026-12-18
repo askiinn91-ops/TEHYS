@@ -1,0 +1,1621 @@
+{
+  ".gemini/settings.json": {
+    "mtime": 1797587117.234314,
+    "seen": 1797587150.6702468,
+    "ast_hash": "69daf6a60569d35af6d9c830783e5820",
+    "semantic_hash": "69daf6a60569d35af6d9c830783e5820",
+    "ast_empty": true
+  },
+  ".github/workflows/tehys-windows-build.yml": {
+    "mtime": 1797585090.7036817,
+    "seen": 1797587150.670253,
+    "ast_hash": "4e0c05e742a56ea48d268427d832cffc",
+    "semantic_hash": "4e0c05e742a56ea48d268427d832cffc"
+  },
+  "TEHYS.sln": {
+    "mtime": 1797585090.7036817,
+    "seen": 1797587150.6704483,
+    "ast_hash": "23896baa072fd4b9ccb2b988e05672b2",
+    "semantic_hash": "23896baa072fd4b9ccb2b988e05672b2"
+  },
+  "docs/evidence/2026-10-25-final-pdf-comparison.json": {
+    "mtime": 1797585090.7209022,
+    "seen": 1797587150.6705394,
+    "ast_hash": "4515191fe41c98d881a305970c7f1ca9",
+    "semantic_hash": "4515191fe41c98d881a305970c7f1ca9",
+    "ast_empty": true
+  },
+  "docs/evidence/2026-10-25-native-dpi-120.json": {
+    "mtime": 1797585090.7209022,
+    "seen": 1797587150.670541,
+    "ast_hash": "8ed0abf3dd696fd02cc3e4be736e7669",
+    "semantic_hash": "8ed0abf3dd696fd02cc3e4be736e7669",
+    "ast_empty": true
+  },
+  "docs/evidence/2026-10-25-native-dpi-96.json": {
+    "mtime": 1797585090.7209022,
+    "seen": 1797587150.6705422,
+    "ast_hash": "65a9bc5715d279d6705c86c08a9c01ae",
+    "semantic_hash": "65a9bc5715d279d6705c86c08a9c01ae",
+    "ast_empty": true
+  },
+  "docs/evidence/2026-10-25-native-payment-comparison.json": {
+    "mtime": 1797585090.7209022,
+    "seen": 1797587150.6705437,
+    "ast_hash": "ff7bb7714128dcfd6cf0282c5505b59e",
+    "semantic_hash": "ff7bb7714128dcfd6cf0282c5505b59e",
+    "ast_empty": true
+  },
+  "docs/evidence/2026-10-25-restored-native-dpi-96.json": {
+    "mtime": 1797585090.7209022,
+    "seen": 1797587150.6705449,
+    "ast_hash": "65a9bc5715d279d6705c86c08a9c01ae",
+    "semantic_hash": "65a9bc5715d279d6705c86c08a9c01ae",
+    "ast_empty": true
+  },
+  "docs/evidence/2026-10-25-source-copy-corrections.json": {
+    "mtime": 1797585090.7209022,
+    "seen": 1797587150.6705458,
+    "ast_hash": "3868de042c44685dbf71dc5f45e3a444",
+    "semantic_hash": "3868de042c44685dbf71dc5f45e3a444",
+    "ast_empty": true
+  },
+  "docs/evidence/2026-10-25-source-july-rejection.json": {
+    "mtime": 1797585090.7209022,
+    "seen": 1797587150.670547,
+    "ast_hash": "a8931d59e7be94566bec268b6ef7d3d4",
+    "semantic_hash": "a8931d59e7be94566bec268b6ef7d3d4",
+    "ast_empty": true
+  },
+  "docs/evidence/2026-10-25-vba-module-integrity.json": {
+    "mtime": 1797585090.7209022,
+    "seen": 1797587150.6705482,
+    "ast_hash": "3c429e229e76b58d1fce2f267fd619d6",
+    "semantic_hash": "3c429e229e76b58d1fce2f267fd619d6",
+    "ast_empty": true
+  },
+  "docs/evidence/2026-10-25-vba-transfers.json": {
+    "mtime": 1797585090.7209022,
+    "seen": 1797587150.6705494,
+    "ast_hash": "e0ef2366a1f4df3cbcc6bf28a01d573c",
+    "semantic_hash": "e0ef2366a1f4df3cbcc6bf28a01d573c",
+    "ast_empty": true
+  },
+  "docs/official-document-settings.example.json": {
+    "mtime": 1797585090.7209022,
+    "seen": 1797587150.6705508,
+    "ast_hash": "67da9a93030e7f56bf88629f4eea7501",
+    "semantic_hash": "67da9a93030e7f56bf88629f4eea7501",
+    "ast_empty": true
+  },
+  "global.json": {
+    "mtime": 1797585090.7351146,
+    "seen": 1797587150.6705518,
+    "ast_hash": "dbb7d4d94bf71575905ff943c2fba06c",
+    "semantic_hash": "dbb7d4d94bf71575905ff943c2fba06c",
+    "ast_empty": true
+  },
+  "installer/Prepare-DesktopData.ps1": {
+    "mtime": 1797585090.7351146,
+    "seen": 1797587150.6705527,
+    "ast_hash": "9a30648b7ccbedc5cd912f5806241087",
+    "semantic_hash": "9a30648b7ccbedc5cd912f5806241087"
+  },
+  "scripts/Add-TehysNotices.ps1": {
+    "mtime": 1797585090.7351146,
+    "seen": 1797587150.670638,
+    "ast_hash": "17ddb16e133cbc8ee3950ef6e1bbd834",
+    "semantic_hash": "17ddb16e133cbc8ee3950ef6e1bbd834"
+  },
+  "scripts/Build-TehysInstaller.ps1": {
+    "mtime": 1797585090.7351146,
+    "seen": 1797587150.6707158,
+    "ast_hash": "f50d37f187b6bfea14bdba4dee5e327f",
+    "semantic_hash": "f50d37f187b6bfea14bdba4dee5e327f"
+  },
+  "scripts/Compare-UploadedXlsmWithOehs.ps1": {
+    "mtime": 1797585090.7351146,
+    "seen": 1797587150.6707928,
+    "ast_hash": "d6515dc036fd0c75c5af56ecc0e6b38e",
+    "semantic_hash": "d6515dc036fd0c75c5af56ecc0e6b38e"
+  },
+  "scripts/Export-SourceExcelAcceptancePdfs.ps1": {
+    "mtime": 1797585090.7351146,
+    "seen": 1797587150.6708684,
+    "ast_hash": "616abc68674558a3b24955b8985b840e",
+    "semantic_hash": "616abc68674558a3b24955b8985b840e"
+  },
+  "scripts/Extract-PayrollAcceptance.py": {
+    "mtime": 1797585090.7351146,
+    "seen": 1797587150.6709528,
+    "ast_hash": "a229278fe6bb5c587157dd37f80462d7",
+    "semantic_hash": "a229278fe6bb5c587157dd37f80462d7"
+  },
+  "scripts/Generate-OfficialPdfSmoke.ps1": {
+    "mtime": 1797585090.7351146,
+    "seen": 1797587150.6710281,
+    "ast_hash": "4e2ccf7e2d849550a0a17b388e569740",
+    "semantic_hash": "4e2ccf7e2d849550a0a17b388e569740"
+  },
+  "scripts/Publish-Tehys.ps1": {
+    "mtime": 1797585090.7351146,
+    "seen": 1797587150.6711042,
+    "ast_hash": "ec25d01310342ba5e4ec7a05f4272720",
+    "semantic_hash": "ec25d01310342ba5e4ec7a05f4272720"
+  },
+  "scripts/Run-PayrollNativeAcceptance.ps1": {
+    "mtime": 1797585090.7351146,
+    "seen": 1797587150.6711802,
+    "ast_hash": "a18d15677221e51963a9c50ac4d11f31",
+    "semantic_hash": "a18d15677221e51963a9c50ac4d11f31"
+  },
+  "scripts/Test-SpecialVbaMonthMapping.ps1": {
+    "mtime": 1797585090.7351146,
+    "seen": 1797587150.6712554,
+    "ast_hash": "a1169606264a9da6122b81119ea369d7",
+    "semantic_hash": "a1169606264a9da6122b81119ea369d7"
+  },
+  "scripts/Test-WorkspaceShell.ps1": {
+    "mtime": 1797585090.7351146,
+    "seen": 1797587150.6713288,
+    "ast_hash": "83548744c4ff88cfb6152542a9937233",
+    "semantic_hash": "83548744c4ff88cfb6152542a9937233"
+  },
+  "scripts/Verify-PaymentPanelExcelSources.ps1": {
+    "mtime": 1797585090.7351146,
+    "seen": 1797587150.6714041,
+    "ast_hash": "cb4bf390b7af4d752c9d5368a9db16f0",
+    "semantic_hash": "cb4bf390b7af4d752c9d5368a9db16f0"
+  },
+  "scripts/Verify-SourceVbaTransferAcceptance.ps1": {
+    "mtime": 1797585090.7351146,
+    "seen": 1797587150.6714787,
+    "ast_hash": "1027f8c697beeba9b3896bef8f7f8bee",
+    "semantic_hash": "1027f8c697beeba9b3896bef8f7f8bee"
+  },
+  "src/OzelEgitimHakedis.Core/Models/Contract.cs": {
+    "mtime": 1797585090.7351146,
+    "seen": 1797587150.6715536,
+    "ast_hash": "834a9bef97b34ec8ca46008b1f80ae55",
+    "semantic_hash": "834a9bef97b34ec8ca46008b1f80ae55"
+  },
+  "src/OzelEgitimHakedis.Core/Models/Contractor.cs": {
+    "mtime": 1797585090.7351146,
+    "seen": 1797587150.6716318,
+    "ast_hash": "1e47899f51d1f29692e998005e0d7c80",
+    "semantic_hash": "1e47899f51d1f29692e998005e0d7c80"
+  },
+  "src/OzelEgitimHakedis.Core/Models/DeductionBreakdown.cs": {
+    "mtime": 1797585090.7508752,
+    "seen": 1797587150.671723,
+    "ast_hash": "99058923e1cc73880091b68bc8d10053",
+    "semantic_hash": "99058923e1cc73880091b68bc8d10053"
+  },
+  "src/OzelEgitimHakedis.Core/Models/OehsApplicationData.cs": {
+    "mtime": 1797586298.5179305,
+    "seen": 1797587150.6718051,
+    "ast_hash": "13d83611bbfde23e15262e1f128fe064",
+    "semantic_hash": "13d83611bbfde23e15262e1f128fe064"
+  },
+  "src/OzelEgitimHakedis.Core/Models/ProgressPaymentArchive.cs": {
+    "mtime": 1797585090.7508752,
+    "seen": 1797587150.671886,
+    "ast_hash": "926130589dc7f37dd49f5ab47d5800a6",
+    "semantic_hash": "926130589dc7f37dd49f5ab47d5800a6"
+  },
+  "src/OzelEgitimHakedis.Core/Models/ProgressPaymentCalculation.cs": {
+    "mtime": 1797585090.7508752,
+    "seen": 1797587150.6719635,
+    "ast_hash": "e753210be2d984c3c4df88f032a65ff7",
+    "semantic_hash": "e753210be2d984c3c4df88f032a65ff7"
+  },
+  "src/OzelEgitimHakedis.Core/Models/ProgressPaymentCalculationConstants.cs": {
+    "mtime": 1797585090.7508752,
+    "seen": 1797587150.67204,
+    "ast_hash": "d9ea3f14a63161a8c74d0372079eadd8",
+    "semantic_hash": "d9ea3f14a63161a8c74d0372079eadd8"
+  },
+  "src/OzelEgitimHakedis.Core/Models/ProgressPaymentInput.cs": {
+    "mtime": 1797586298.3835456,
+    "seen": 1797587150.6721184,
+    "ast_hash": "78841ba128939ff652fc3d9abb716e82",
+    "semantic_hash": "78841ba128939ff652fc3d9abb716e82"
+  },
+  "src/OzelEgitimHakedis.Core/Models/ProgressPaymentPeriod.cs": {
+    "mtime": 1797586298.2471774,
+    "seen": 1797587150.6721961,
+    "ast_hash": "75a92ab3a64ce9565332c44f93511d75",
+    "semantic_hash": "75a92ab3a64ce9565332c44f93511d75"
+  },
+  "src/OzelEgitimHakedis.Core/Models/Route.cs": {
+    "mtime": 1797585090.7508752,
+    "seen": 1797587150.6722739,
+    "ast_hash": "31dd829291fe2891ebdca0d28a40adab",
+    "semantic_hash": "31dd829291fe2891ebdca0d28a40adab"
+  },
+  "src/OzelEgitimHakedis.Core/Models/TransportationProgramType.cs": {
+    "mtime": 1797585090.7508752,
+    "seen": 1797587150.672351,
+    "ast_hash": "8633646f6e4d9058cab0b1b378576692",
+    "semantic_hash": "8633646f6e4d9058cab0b1b378576692"
+  },
+  "src/OzelEgitimHakedis.Core/OzelEgitimHakedis.Core.csproj": {
+    "mtime": 1797585090.7508752,
+    "seen": 1797587150.6724288,
+    "ast_hash": "1af14077fe439a50799bcf73be7741a1",
+    "semantic_hash": "1af14077fe439a50799bcf73be7741a1"
+  },
+  "src/OzelEgitimHakedis.Core/Properties/AssemblyInfo.cs": {
+    "mtime": 1797585090.7508752,
+    "seen": 1797587150.672505,
+    "ast_hash": "7a5bae79904857b3daa21e1ec7834467",
+    "semantic_hash": "7a5bae79904857b3daa21e1ec7834467"
+  },
+  "src/OzelEgitimHakedis.Core/Services/ArchiveDisplayService.cs": {
+    "mtime": 1797585090.7508752,
+    "seen": 1797587150.6725845,
+    "ast_hash": "60377f9199dee02668fff0d9158738bc",
+    "semantic_hash": "60377f9199dee02668fff0d9158738bc"
+  },
+  "src/OzelEgitimHakedis.Core/Services/MonthlyProgressPaymentIdentityService.cs": {
+    "mtime": 1797585090.7508752,
+    "seen": 1797587150.672663,
+    "ast_hash": "ea2cc7e338b313f547d1a81767a3b1b7",
+    "semantic_hash": "ea2cc7e338b313f547d1a81767a3b1b7"
+  },
+  "src/OzelEgitimHakedis.Core/Services/OehsApplicationDataStore.cs": {
+    "mtime": 1797585090.7508752,
+    "seen": 1797587150.6727424,
+    "ast_hash": "443664026e1d0528f6fb3f0109476ba3",
+    "semantic_hash": "443664026e1d0528f6fb3f0109476ba3"
+  },
+  "src/OzelEgitimHakedis.Core/Services/OehsBackupService.cs": {
+    "mtime": 1797585090.7508752,
+    "seen": 1797587150.672835,
+    "ast_hash": "d24357563cacab0cfc9fb9382ed110c0",
+    "semantic_hash": "d24357563cacab0cfc9fb9382ed110c0"
+  },
+  "src/OzelEgitimHakedis.Core/Services/OehsCleanInstallService.cs": {
+    "mtime": 1797585090.7508752,
+    "seen": 1797587150.6729136,
+    "ast_hash": "c56231d5a948367863b789c919a5f08b",
+    "semantic_hash": "c56231d5a948367863b789c919a5f08b"
+  },
+  "src/OzelEgitimHakedis.Core/Services/OehsDesktopStorageMigration.cs": {
+    "mtime": 1797585090.7508752,
+    "seen": 1797587150.6729918,
+    "ast_hash": "9c7d8050224b167d8bf3741fbad8287e",
+    "semantic_hash": "9c7d8050224b167d8bf3741fbad8287e"
+  },
+  "src/OzelEgitimHakedis.Core/Services/OehsFileNameService.cs": {
+    "mtime": 1797585090.7508752,
+    "seen": 1797587150.6730697,
+    "ast_hash": "38a21d80af2f367190d5c053e285faad",
+    "semantic_hash": "38a21d80af2f367190d5c053e285faad"
+  },
+  "src/OzelEgitimHakedis.Core/Services/OehsFreshStartService.cs": {
+    "mtime": 1797585090.7508752,
+    "seen": 1797587150.6731458,
+    "ast_hash": "d5ce03170909f5cd0f770dd130f08fee",
+    "semantic_hash": "d5ce03170909f5cd0f770dd130f08fee"
+  },
+  "src/OzelEgitimHakedis.Core/Services/OehsIdentityService.cs": {
+    "mtime": 1797585090.7508752,
+    "seen": 1797587150.6732223,
+    "ast_hash": "7ad2fe90bc5d8599678dd000c7282fd0",
+    "semantic_hash": "7ad2fe90bc5d8599678dd000c7282fd0"
+  },
+  "src/OzelEgitimHakedis.Core/Services/OehsIsolatedArchiveMigration.cs": {
+    "mtime": 1797585090.7508752,
+    "seen": 1797587150.6732993,
+    "ast_hash": "225652730da64feeff46fa81f20ef0ff",
+    "semantic_hash": "225652730da64feeff46fa81f20ef0ff"
+  },
+  "src/OzelEgitimHakedis.Core/Services/OehsOutputPathService.cs": {
+    "mtime": 1797585090.7508752,
+    "seen": 1797587150.6733778,
+    "ast_hash": "4f6d93cd4054aace0d85d17e87e817e5",
+    "semantic_hash": "4f6d93cd4054aace0d85d17e87e817e5"
+  },
+  "src/OzelEgitimHakedis.Core/Services/OehsPeriodTransitionService.cs": {
+    "mtime": 1797585090.7508752,
+    "seen": 1797587150.6734595,
+    "ast_hash": "9d6fadf73352e720826a9eef338c7090",
+    "semantic_hash": "9d6fadf73352e720826a9eef338c7090"
+  },
+  "src/OzelEgitimHakedis.Core/Services/OehsProgramScopedApplicationDataStore.cs": {
+    "mtime": 1797586298.648846,
+    "seen": 1797587150.6735356,
+    "ast_hash": "509f807f4612d727045ae1d5073b5342",
+    "semantic_hash": "509f807f4612d727045ae1d5073b5342"
+  },
+  "src/OzelEgitimHakedis.Core/Services/OehsRuntimePaths.cs": {
+    "mtime": 1797585090.7508752,
+    "seen": 1797587150.6736135,
+    "ast_hash": "991701f74fc6eacb4d3fd1d05c9537c4",
+    "semantic_hash": "991701f74fc6eacb4d3fd1d05c9537c4"
+  },
+  "src/OzelEgitimHakedis.Core/Services/OutputEvidenceStore.cs": {
+    "mtime": 1797585090.7508752,
+    "seen": 1797587150.6736906,
+    "ast_hash": "cf291ef7e4c57af23465c7192bf14bb2",
+    "semantic_hash": "cf291ef7e4c57af23465c7192bf14bb2"
+  },
+  "src/OzelEgitimHakedis.Core/Services/PaymentCalculationDetailsService.cs": {
+    "mtime": 1797585090.7508752,
+    "seen": 1797587150.673781,
+    "ast_hash": "fcb5e9d1b274ba7bdd6961b3b7f0a737",
+    "semantic_hash": "fcb5e9d1b274ba7bdd6961b3b7f0a737"
+  },
+  "src/OzelEgitimHakedis.Core/Services/PaymentOperationsService.cs": {
+    "mtime": 1797586334.173315,
+    "seen": 1797587150.6738596,
+    "ast_hash": "f6a6ec0750c1cb940caddf39317953df",
+    "semantic_hash": "f6a6ec0750c1cb940caddf39317953df"
+  },
+  "src/OzelEgitimHakedis.Core/Services/PaymentRatePeriodService.cs": {
+    "mtime": 1797585090.7508752,
+    "seen": 1797587150.673937,
+    "ast_hash": "76c6bf252f48d3a48389374aecb8716b",
+    "semantic_hash": "76c6bf252f48d3a48389374aecb8716b"
+  },
+  "src/OzelEgitimHakedis.Core/Services/PdfLayoutService.cs": {
+    "mtime": 1797585090.7508752,
+    "seen": 1797587150.6740134,
+    "ast_hash": "132bb8dd731773d26f2f0a99a8c6bd32",
+    "semantic_hash": "132bb8dd731773d26f2f0a99a8c6bd32"
+  },
+  "src/OzelEgitimHakedis.Core/Services/ProgressCorrectionTargetService.cs": {
+    "mtime": 1797585090.7508752,
+    "seen": 1797587150.674091,
+    "ast_hash": "55bef5af9527b55342a567f32848b4b4",
+    "semantic_hash": "55bef5af9527b55342a567f32848b4b4"
+  },
+  "src/OzelEgitimHakedis.Core/Services/ProgressPaymentAcceptancePeriodService.cs": {
+    "mtime": 1797586325.1378672,
+    "seen": 1797587150.6741662,
+    "ast_hash": "d8725ed3852f94219c441c245fb72e4a",
+    "semantic_hash": "d8725ed3852f94219c441c245fb72e4a"
+  },
+  "src/OzelEgitimHakedis.Core/Services/ProgressPaymentArchiveBatchService.cs": {
+    "mtime": 1797585090.7508752,
+    "seen": 1797587150.6742442,
+    "ast_hash": "c0a065da8bdf9bc5c63b6f42acdea5e4",
+    "semantic_hash": "c0a065da8bdf9bc5c63b6f42acdea5e4"
+  },
+  "src/OzelEgitimHakedis.Core/Services/ProgressPaymentArchiveRestoreService.cs": {
+    "mtime": 1797585090.7508752,
+    "seen": 1797587150.6743205,
+    "ast_hash": "6e3b6b4455213c83fd0220968b0dd0e7",
+    "semantic_hash": "6e3b6b4455213c83fd0220968b0dd0e7"
+  },
+  "src/OzelEgitimHakedis.Core/Services/ProgressPaymentArchiveStore.cs": {
+    "mtime": 1797585090.7508752,
+    "seen": 1797587150.6743968,
+    "ast_hash": "d0723cd6e58214a7146a97a77dea50b0",
+    "semantic_hash": "d0723cd6e58214a7146a97a77dea50b0"
+  },
+  "src/OzelEgitimHakedis.Core/Services/ProgressPaymentBatchService.cs": {
+    "mtime": 1797585090.7508752,
+    "seen": 1797587150.6744735,
+    "ast_hash": "be3b90949db98cd79cf5f061401be859",
+    "semantic_hash": "be3b90949db98cd79cf5f061401be859"
+  },
+  "src/OzelEgitimHakedis.Core/Services/ProgressPaymentCalculator.cs": {
+    "mtime": 1797586324.852993,
+    "seen": 1797587150.674549,
+    "ast_hash": "c48b246d18d380d4ff562dc4dd22f9b9",
+    "semantic_hash": "c48b246d18d380d4ff562dc4dd22f9b9"
+  },
+  "src/OzelEgitimHakedis.Core/Services/ProgressPaymentIcmalService.cs": {
+    "mtime": 1797585090.7508752,
+    "seen": 1797587150.6746256,
+    "ast_hash": "048698dd9b9a9f5059f4f67826c40d34",
+    "semantic_hash": "048698dd9b9a9f5059f4f67826c40d34"
+  },
+  "src/OzelEgitimHakedis.Core/Services/ProgressPaymentMonthService.cs": {
+    "mtime": 1797586324.9944334,
+    "seen": 1797587150.6747012,
+    "ast_hash": "c607ef5ca552d24c93c25d712844fa7b",
+    "semantic_hash": "c607ef5ca552d24c93c25d712844fa7b"
+  },
+  "src/OzelEgitimHakedis.Core/Services/ProgressPaymentPropagationService.cs": {
+    "mtime": 1797585090.7508752,
+    "seen": 1797587150.6747777,
+    "ast_hash": "96e733649fb231655883f96ef7361e23",
+    "semantic_hash": "96e733649fb231655883f96ef7361e23"
+  },
+  "src/OzelEgitimHakedis.Core/Services/ProgressPaymentReportService.cs": {
+    "mtime": 1797586334.029776,
+    "seen": 1797587150.674857,
+    "ast_hash": "8f0a44b192c7aea9f5aca1747d728c0a",
+    "semantic_hash": "8f0a44b192c7aea9f5aca1747d728c0a"
+  },
+  "src/OzelEgitimHakedis.Core/Services/ProgressPaymentValidationService.cs": {
+    "mtime": 1797586325.263198,
+    "seen": 1797587150.6749334,
+    "ast_hash": "b2ca03f97126bb7e6c43ee6367785cf8",
+    "semantic_hash": "b2ca03f97126bb7e6c43ee6367785cf8"
+  },
+  "src/OzelEgitimHakedis.Core/Services/RouteAssignmentValidationService.cs": {
+    "mtime": 1797585090.7508752,
+    "seen": 1797587150.6750093,
+    "ast_hash": "ac7418512825c917327cb52add25a3fd",
+    "semantic_hash": "ac7418512825c917327cb52add25a3fd"
+  },
+  "src/OzelEgitimHakedis.Core/Services/RouteDraftCache.cs": {
+    "mtime": 1797585090.7508752,
+    "seen": 1797587150.6750958,
+    "ast_hash": "0b00c8f84f257fad1bf0ff08cf50487d",
+    "semantic_hash": "0b00c8f84f257fad1bf0ff08cf50487d"
+  },
+  "src/OzelEgitimHakedis.Core/Services/SelectedRouteDrafts.cs": {
+    "mtime": 1797585090.7508752,
+    "seen": 1797587150.675172,
+    "ast_hash": "4d6c077987c9b66d860c453ba67e1d4e",
+    "semantic_hash": "4d6c077987c9b66d860c453ba67e1d4e"
+  },
+  "src/OzelEgitimHakedis.Core/Services/TenderRoutePropagationService.cs": {
+    "mtime": 1797585090.7508752,
+    "seen": 1797587150.675251,
+    "ast_hash": "4037d7b337bc5b584d9104434c9a64ed",
+    "semantic_hash": "4037d7b337bc5b584d9104434c9a64ed"
+  },
+  "src/OzelEgitimHakedis.Documents/InternalsVisibleTo.cs": {
+    "mtime": 1797585090.7508752,
+    "seen": 1797587150.6753275,
+    "ast_hash": "dccf52afc995928e74de1b281e67fd37",
+    "semantic_hash": "dccf52afc995928e74de1b281e67fd37"
+  },
+  "src/OzelEgitimHakedis.Documents/OehsCombinedDocumentContext.cs": {
+    "mtime": 1797586482.3319192,
+    "seen": 1797587150.6754048,
+    "ast_hash": "c1a8835b5b4db024b8ce12f3a2460e2a",
+    "semantic_hash": "c1a8835b5b4db024b8ce12f3a2460e2a"
+  },
+  "src/OzelEgitimHakedis.Documents/OehsOfficialDocumentFactory.Acceptance.cs": {
+    "mtime": 1797586376.720109,
+    "seen": 1797587150.675482,
+    "ast_hash": "58d05e8403dfa42d580acacfd39fc1b3",
+    "semantic_hash": "58d05e8403dfa42d580acacfd39fc1b3"
+  },
+  "src/OzelEgitimHakedis.Documents/OehsOfficialDocumentFactory.PaymentReport.cs": {
+    "mtime": 1797586376.8706796,
+    "seen": 1797587150.6755598,
+    "ast_hash": "0e0fd1e92b55d98a158c8b57f5d74c87",
+    "semantic_hash": "0e0fd1e92b55d98a158c8b57f5d74c87"
+  },
+  "src/OzelEgitimHakedis.Documents/OehsOfficialDocumentFactory.ServiceReport.cs": {
+    "mtime": 1797586377.005111,
+    "seen": 1797587150.6756372,
+    "ast_hash": "95429171143fa8ed9df7bc17578c8fe9",
+    "semantic_hash": "95429171143fa8ed9df7bc17578c8fe9"
+  },
+  "src/OzelEgitimHakedis.Documents/OehsOfficialDocumentFactory.Summary.cs": {
+    "mtime": 1797586377.1384306,
+    "seen": 1797587150.6757212,
+    "ast_hash": "cdf375f8155eabad0d5dace5da77c1e2",
+    "semantic_hash": "cdf375f8155eabad0d5dace5da77c1e2"
+  },
+  "src/OzelEgitimHakedis.Documents/OehsOfficialDocumentFactory.cs": {
+    "mtime": 1797586376.582042,
+    "seen": 1797587150.6758003,
+    "ast_hash": "1293ee948a01c46ec2ae41cb71645f7e",
+    "semantic_hash": "1293ee948a01c46ec2ae41cb71645f7e"
+  },
+  "src/OzelEgitimHakedis.Documents/OfficialPageLayouts.cs": {
+    "mtime": 1797585090.7508752,
+    "seen": 1797587150.6758766,
+    "ast_hash": "e819352ccb326e24736d0700e805be28",
+    "semantic_hash": "e819352ccb326e24736d0700e805be28"
+  },
+  "src/OzelEgitimHakedis.Documents/OfficialTemplateProfile.cs": {
+    "mtime": 1797585090.7508752,
+    "seen": 1797587150.675951,
+    "ast_hash": "ec354c2d2e688c70e4a70a1c3d66ca7a",
+    "semantic_hash": "ec354c2d2e688c70e4a70a1c3d66ca7a"
+  },
+  "src/OzelEgitimHakedis.Documents/OzelEgitimHakedis.Documents.csproj": {
+    "mtime": 1797585090.7508752,
+    "seen": 1797587150.6760457,
+    "ast_hash": "33ae7a9bb5a5521d2fe1da6b4c0ffa82",
+    "semantic_hash": "33ae7a9bb5a5521d2fe1da6b4c0ffa82"
+  },
+  "src/OzelEgitimHakedis.Documents/PdfVectorWriter.cs": {
+    "mtime": 1797585090.7508752,
+    "seen": 1797587150.6761212,
+    "ast_hash": "516507ffb315bb3354303114142b50c3",
+    "semantic_hash": "516507ffb315bb3354303114142b50c3"
+  },
+  "src/OzelEgitimHakedis.Wpf/App.xaml": {
+    "mtime": 1797585090.7665224,
+    "seen": 1797587150.6761982,
+    "ast_hash": "55efd52c7e0bebecb51040d965c3fa39",
+    "semantic_hash": "55efd52c7e0bebecb51040d965c3fa39"
+  },
+  "src/OzelEgitimHakedis.Wpf/App.xaml.cs": {
+    "mtime": 1797585090.7665224,
+    "seen": 1797587150.6762779,
+    "ast_hash": "c24979cc8822c3b0730c70d9f6c5c986",
+    "semantic_hash": "c24979cc8822c3b0730c70d9f6c5c986"
+  },
+  "src/OzelEgitimHakedis.Wpf/ApplicationIdentity.cs": {
+    "mtime": 1797585090.7665224,
+    "seen": 1797587150.6763556,
+    "ast_hash": "440932d291d5b99fd6fe5081b4b9aeef",
+    "semantic_hash": "440932d291d5b99fd6fe5081b4b9aeef"
+  },
+  "src/OzelEgitimHakedis.Wpf/ApplicationSession.cs": {
+    "mtime": 1797585090.7665224,
+    "seen": 1797587150.6764317,
+    "ast_hash": "c3a8ffae7f1d0530eabaf9d8e612542a",
+    "semantic_hash": "c3a8ffae7f1d0530eabaf9d8e612542a"
+  },
+  "src/OzelEgitimHakedis.Wpf/ArchiveProgressEditorContext.cs": {
+    "mtime": 1797585090.7665224,
+    "seen": 1797587150.676506,
+    "ast_hash": "640c4008e27cd097384cca48d06c02d2",
+    "semantic_hash": "640c4008e27cd097384cca48d06c02d2"
+  },
+  "src/OzelEgitimHakedis.Wpf/ContractSelectionPolicy.cs": {
+    "mtime": 1797585090.7665224,
+    "seen": 1797587150.6765845,
+    "ast_hash": "df6e7324dacf41e4b07d6646466ee97f",
+    "semantic_hash": "df6e7324dacf41e4b07d6646466ee97f"
+  },
+  "src/OzelEgitimHakedis.Wpf/ContractWorkNameConverter.cs": {
+    "mtime": 1797585090.7665224,
+    "seen": 1797587150.6766593,
+    "ast_hash": "f30ab4b402b243dc91aaf16418a10864",
+    "semantic_hash": "f30ab4b402b243dc91aaf16418a10864"
+  },
+  "src/OzelEgitimHakedis.Wpf/ControlInputRules.cs": {
+    "mtime": 1797585090.7665224,
+    "seen": 1797587150.6767337,
+    "ast_hash": "d934494f3bd90b4ac3452757c50ea715",
+    "semantic_hash": "d934494f3bd90b4ac3452757c50ea715"
+  },
+  "src/OzelEgitimHakedis.Wpf/CorrectionComparison.cs": {
+    "mtime": 1797585090.7665224,
+    "seen": 1797587150.6768084,
+    "ast_hash": "dc3b6be28a349e84e59fd53ae5407a32",
+    "semantic_hash": "dc3b6be28a349e84e59fd53ae5407a32"
+  },
+  "src/OzelEgitimHakedis.Wpf/CorrectionInputSnapshot.cs": {
+    "mtime": 1797585090.7665224,
+    "seen": 1797587150.6768925,
+    "ast_hash": "192901f57746763afd6c949d94ce329c",
+    "semantic_hash": "192901f57746763afd6c949d94ce329c"
+  },
+  "src/OzelEgitimHakedis.Wpf/CorrectionPreviewWorkflow.cs": {
+    "mtime": 1797585090.7665224,
+    "seen": 1797587150.6769676,
+    "ast_hash": "9d4681ac3b3568c2a5511363e107d039",
+    "semantic_hash": "9d4681ac3b3568c2a5511363e107d039"
+  },
+  "src/OzelEgitimHakedis.Wpf/CorrectionSession.cs": {
+    "mtime": 1797585090.7665224,
+    "seen": 1797587150.677042,
+    "ast_hash": "64b1a5b2858abf1a80c2010ee6210c69",
+    "semantic_hash": "64b1a5b2858abf1a80c2010ee6210c69"
+  },
+  "src/OzelEgitimHakedis.Wpf/DocumentPreviewWindow.xaml": {
+    "mtime": 1797585090.7665224,
+    "seen": 1797587150.6771166,
+    "ast_hash": "8cc7e9ad7965cfaab20be00004a350b4",
+    "semantic_hash": "8cc7e9ad7965cfaab20be00004a350b4"
+  },
+  "src/OzelEgitimHakedis.Wpf/DocumentPreviewWindow.xaml.cs": {
+    "mtime": 1797585090.7665224,
+    "seen": 1797587150.6771913,
+    "ast_hash": "69aba86998d188e7cc7f479d981f4537",
+    "semantic_hash": "69aba86998d188e7cc7f479d981f4537"
+  },
+  "src/OzelEgitimHakedis.Wpf/ExcelDocumentExporter.cs": {
+    "mtime": 1797585090.7665224,
+    "seen": 1797587150.6772654,
+    "ast_hash": "d52814536c5cee9be043cfa678b47deb",
+    "semantic_hash": "d52814536c5cee9be043cfa678b47deb"
+  },
+  "src/OzelEgitimHakedis.Wpf/GlobalUsings.ScreenModels.cs": {
+    "mtime": 1797585090.7665224,
+    "seen": 1797587150.6773396,
+    "ast_hash": "ab3b93c1bb63f55f0ccb9f8d079daddd",
+    "semantic_hash": "ab3b93c1bb63f55f0ccb9f8d079daddd"
+  },
+  "src/OzelEgitimHakedis.Wpf/InformationCard.cs": {
+    "mtime": 1797585090.7665224,
+    "seen": 1797587150.677414,
+    "ast_hash": "914c6254c93db8b88db09de1576a27d8",
+    "semantic_hash": "914c6254c93db8b88db09de1576a27d8"
+  },
+  "src/OzelEgitimHakedis.Wpf/InternalsVisibleTo.cs": {
+    "mtime": 1797585090.7665224,
+    "seen": 1797587150.6774879,
+    "ast_hash": "2d4665c8873b91c4aa2b0206b8178159",
+    "semantic_hash": "2d4665c8873b91c4aa2b0206b8178159"
+  },
+  "src/OzelEgitimHakedis.Wpf/MainWindow.Events.cs": {
+    "mtime": 1797585090.7665224,
+    "seen": 1797587150.6775632,
+    "ast_hash": "478203a0d919e9799692e5de0bcdfe15",
+    "semantic_hash": "478203a0d919e9799692e5de0bcdfe15"
+  },
+  "src/OzelEgitimHakedis.Wpf/MainWindow.Navigation.cs": {
+    "mtime": 1797585090.7665224,
+    "seen": 1797587150.677639,
+    "ast_hash": "bf206317b040a3105dc9a056130a95b4",
+    "semantic_hash": "bf206317b040a3105dc9a056130a95b4"
+  },
+  "src/OzelEgitimHakedis.Wpf/MainWindow.WindowActions.cs": {
+    "mtime": 1797585090.7665224,
+    "seen": 1797587150.6777205,
+    "ast_hash": "8580c4982a809c1d72ff46e3cef9ad44",
+    "semantic_hash": "8580c4982a809c1d72ff46e3cef9ad44"
+  },
+  "src/OzelEgitimHakedis.Wpf/MainWindow.WindowShell.cs": {
+    "mtime": 1797585090.7665224,
+    "seen": 1797587150.6778002,
+    "ast_hash": "36427f89bcf55c4afc58bcb5866dae5f",
+    "semantic_hash": "36427f89bcf55c4afc58bcb5866dae5f"
+  },
+  "src/OzelEgitimHakedis.Wpf/MainWindow.xaml": {
+    "mtime": 1797585090.7665224,
+    "seen": 1797587150.6778753,
+    "ast_hash": "0699675d7dc86c0b7ebf7feb3cf85721",
+    "semantic_hash": "0699675d7dc86c0b7ebf7feb3cf85721"
+  },
+  "src/OzelEgitimHakedis.Wpf/MainWindow.xaml.cs": {
+    "mtime": 1797585090.7665224,
+    "seen": 1797587150.6779532,
+    "ast_hash": "75c2b2c2ca2cb37180f9c5bcb007fb39",
+    "semantic_hash": "75c2b2c2ca2cb37180f9c5bcb007fb39"
+  },
+  "src/OzelEgitimHakedis.Wpf/MaintenanceCoordinator.cs": {
+    "mtime": 1797585090.7665224,
+    "seen": 1797587150.6780374,
+    "ast_hash": "e77a1bb4c52059f46895cc6bb81db368",
+    "semantic_hash": "e77a1bb4c52059f46895cc6bb81db368"
+  },
+  "src/OzelEgitimHakedis.Wpf/MaintenanceLocations.cs": {
+    "mtime": 1797585090.7665224,
+    "seen": 1797587150.6781182,
+    "ast_hash": "b3cfd585b5baa5549d1c90aaeb69ad88",
+    "semantic_hash": "b3cfd585b5baa5549d1c90aaeb69ad88"
+  },
+  "src/OzelEgitimHakedis.Wpf/Modules/ArchiveActionsController.cs": {
+    "mtime": 1797585090.7665224,
+    "seen": 1797587150.6781979,
+    "ast_hash": "7b66b7f398745e3a8c2e4e642ea2a4cc",
+    "semantic_hash": "7b66b7f398745e3a8c2e4e642ea2a4cc"
+  },
+  "src/OzelEgitimHakedis.Wpf/Modules/ContractorsController.cs": {
+    "mtime": 1797585090.7665224,
+    "seen": 1797587150.6782806,
+    "ast_hash": "ebb02724acdfa083b438df041c80d091",
+    "semantic_hash": "ebb02724acdfa083b438df041c80d091"
+  },
+  "src/OzelEgitimHakedis.Wpf/Modules/ContractsController.cs": {
+    "mtime": 1797585090.7665224,
+    "seen": 1797587150.678361,
+    "ast_hash": "464681e69c44b5e6a7890d5ee947e4c2",
+    "semantic_hash": "464681e69c44b5e6a7890d5ee947e4c2"
+  },
+  "src/OzelEgitimHakedis.Wpf/Modules/CorrectionController.cs": {
+    "mtime": 1797585090.7665224,
+    "seen": 1797587150.678441,
+    "ast_hash": "bef4b9b38f0d34a6a9c6b901ea2acc79",
+    "semantic_hash": "bef4b9b38f0d34a6a9c6b901ea2acc79"
+  },
+  "src/OzelEgitimHakedis.Wpf/Modules/DataController.cs": {
+    "mtime": 1797585090.7665224,
+    "seen": 1797587150.6785185,
+    "ast_hash": "324f6c91f083f1cef950572a60272512",
+    "semantic_hash": "324f6c91f083f1cef950572a60272512"
+  },
+  "src/OzelEgitimHakedis.Wpf/Modules/EditorPresentationCoordinator.cs": {
+    "mtime": 1797585090.7665224,
+    "seen": 1797587150.6785955,
+    "ast_hash": "d9292a938b787651a92e7c7175f6a76c",
+    "semantic_hash": "d9292a938b787651a92e7c7175f6a76c"
+  },
+  "src/OzelEgitimHakedis.Wpf/Modules/HomeController.cs": {
+    "mtime": 1797585090.7665224,
+    "seen": 1797587150.678674,
+    "ast_hash": "79a7ffefb47b313cec1145a35759508a",
+    "semantic_hash": "79a7ffefb47b313cec1145a35759508a"
+  },
+  "src/OzelEgitimHakedis.Wpf/Modules/InputBehaviorInstaller.cs": {
+    "mtime": 1797585090.7665224,
+    "seen": 1797587150.6787498,
+    "ast_hash": "c47c6ede3db528b7769ddb5aa14af9d6",
+    "semantic_hash": "c47c6ede3db528b7769ddb5aa14af9d6"
+  },
+  "src/OzelEgitimHakedis.Wpf/Modules/MaintenanceController.cs": {
+    "mtime": 1797585090.7665224,
+    "seen": 1797587150.67883,
+    "ast_hash": "02e897a8b0ebdd7ee6c71a2e87122863",
+    "semantic_hash": "02e897a8b0ebdd7ee6c71a2e87122863"
+  },
+  "src/OzelEgitimHakedis.Wpf/Modules/ModuleCapabilities.cs": {
+    "mtime": 1797585090.7665224,
+    "seen": 1797587150.6789055,
+    "ast_hash": "3a4ae6fcf0a364a1a5c8351600800e8e",
+    "semantic_hash": "3a4ae6fcf0a364a1a5c8351600800e8e"
+  },
+  "src/OzelEgitimHakedis.Wpf/Modules/ModuleViews.cs": {
+    "mtime": 1797585090.7665224,
+    "seen": 1797587150.6789827,
+    "ast_hash": "a9f164ca7437081e5f763f43ab53f4cd",
+    "semantic_hash": "a9f164ca7437081e5f763f43ab53f4cd"
+  },
+  "src/OzelEgitimHakedis.Wpf/Modules/NavigationCoordinator.cs": {
+    "mtime": 1797585090.7665224,
+    "seen": 1797587150.6790595,
+    "ast_hash": "e9508d95980b64c944971086cc7bc851",
+    "semantic_hash": "e9508d95980b64c944971086cc7bc851"
+  },
+  "src/OzelEgitimHakedis.Wpf/Modules/OutputsController.cs": {
+    "mtime": 1797585090.7665224,
+    "seen": 1797587150.679137,
+    "ast_hash": "60e8884afac7c9356147a51911399f4a",
+    "semantic_hash": "60e8884afac7c9356147a51911399f4a"
+  },
+  "src/OzelEgitimHakedis.Wpf/Modules/PaymentController.cs": {
+    "mtime": 1797585090.7823167,
+    "seen": 1797587150.679212,
+    "ast_hash": "d6118f37cb8557e7aa243483dabdad37",
+    "semantic_hash": "d6118f37cb8557e7aa243483dabdad37"
+  },
+  "src/OzelEgitimHakedis.Wpf/Modules/RecordsController.cs": {
+    "mtime": 1797585090.7823167,
+    "seen": 1797587150.6792889,
+    "ast_hash": "f491359091c3c0c58f09696a8cff6add",
+    "semantic_hash": "f491359091c3c0c58f09696a8cff6add"
+  },
+  "src/OzelEgitimHakedis.Wpf/Modules/RoutesController.cs": {
+    "mtime": 1797585090.7823167,
+    "seen": 1797587150.6793637,
+    "ast_hash": "2797149fddb9a4b7e9ae588d55af3a11",
+    "semantic_hash": "2797149fddb9a4b7e9ae588d55af3a11"
+  },
+  "src/OzelEgitimHakedis.Wpf/Modules/SelectionCoordinator.cs": {
+    "mtime": 1797585090.7823167,
+    "seen": 1797587150.6794395,
+    "ast_hash": "af2649be131a6e0c33442293349ab43d",
+    "semantic_hash": "af2649be131a6e0c33442293349ab43d"
+  },
+  "src/OzelEgitimHakedis.Wpf/Modules/SettingsController.cs": {
+    "mtime": 1797585090.7823167,
+    "seen": 1797587150.6795156,
+    "ast_hash": "3654e6aae6ac19f525cab9926ceb6a97",
+    "semantic_hash": "3654e6aae6ac19f525cab9926ceb6a97"
+  },
+  "src/OzelEgitimHakedis.Wpf/Modules/WorkspaceInitializer.cs": {
+    "mtime": 1797585090.7823167,
+    "seen": 1797587150.67959,
+    "ast_hash": "e5e3966bbab7820a772999b1f9521dbc",
+    "semantic_hash": "e5e3966bbab7820a772999b1f9521dbc"
+  },
+  "src/OzelEgitimHakedis.Wpf/Modules/WorkspaceState.cs": {
+    "mtime": 1797585090.7823167,
+    "seen": 1797587150.679668,
+    "ast_hash": "84f49d584dd5c246bcf240fed0ae413d",
+    "semantic_hash": "84f49d584dd5c246bcf240fed0ae413d"
+  },
+  "src/OzelEgitimHakedis.Wpf/MoneyPrecisionValidation.cs": {
+    "mtime": 1797585090.7823167,
+    "seen": 1797587150.6797543,
+    "ast_hash": "7c8809c65329889c1de5fc32c9aa2a75",
+    "semantic_hash": "7c8809c65329889c1de5fc32c9aa2a75"
+  },
+  "src/OzelEgitimHakedis.Wpf/NightMessageBox.cs": {
+    "mtime": 1797585090.7823167,
+    "seen": 1797587150.6798308,
+    "ast_hash": "575e477d05395c3ee12727753365f0d3",
+    "semantic_hash": "575e477d05395c3ee12727753365f0d3"
+  },
+  "src/OzelEgitimHakedis.Wpf/NightTheme.cs": {
+    "mtime": 1797585090.7823167,
+    "seen": 1797587150.6799073,
+    "ast_hash": "862c5ff7d7368aa6056f8cdec1bae933",
+    "semantic_hash": "862c5ff7d7368aa6056f8cdec1bae933"
+  },
+  "src/OzelEgitimHakedis.Wpf/OehsOfficialDocumentSettingsStore.cs": {
+    "mtime": 1797585090.7823167,
+    "seen": 1797587150.679983,
+    "ast_hash": "95f71ee91877f2436a0412130693cf21",
+    "semantic_hash": "95f71ee91877f2436a0412130693cf21"
+  },
+  "src/OzelEgitimHakedis.Wpf/OfficialDocumentContextBuilder.cs": {
+    "mtime": 1797586390.349462,
+    "seen": 1797587150.6800587,
+    "ast_hash": "11a5ce0d5e28c47ef2e6c1ab569b2482",
+    "semantic_hash": "11a5ce0d5e28c47ef2e6c1ab569b2482"
+  },
+  "src/OzelEgitimHakedis.Wpf/OfficialPdfPublicationService.cs": {
+    "mtime": 1797585090.7823167,
+    "seen": 1797587150.6801343,
+    "ast_hash": "1622aa629a0ed94e5617b57931db7530",
+    "semantic_hash": "1622aa629a0ed94e5617b57931db7530"
+  },
+  "src/OzelEgitimHakedis.Wpf/OutputDocumentOperations.cs": {
+    "mtime": 1797585090.7823167,
+    "seen": 1797587150.6802096,
+    "ast_hash": "b5088c40a6c76f48a29ea24c5e4fa23a",
+    "semantic_hash": "b5088c40a6c76f48a29ea24c5e4fa23a"
+  },
+  "src/OzelEgitimHakedis.Wpf/OzelEgitimHakedis.Wpf.csproj": {
+    "mtime": 1797585090.7823167,
+    "seen": 1797587150.680302,
+    "ast_hash": "775f2ef1cd7b539f972b9e19f5c50473",
+    "semantic_hash": "775f2ef1cd7b539f972b9e19f5c50473"
+  },
+  "src/OzelEgitimHakedis.Wpf/PaymentCalculationDetailsWindow.cs": {
+    "mtime": 1797585090.7823167,
+    "seen": 1797587150.6803756,
+    "ast_hash": "e85ec10d6c8be619dedd9b2f70e6c7dd",
+    "semantic_hash": "e85ec10d6c8be619dedd9b2f70e6c7dd"
+  },
+  "src/OzelEgitimHakedis.Wpf/PaymentComparisonDialog.cs": {
+    "mtime": 1797585090.7823167,
+    "seen": 1797587150.6804507,
+    "ast_hash": "21968954b619e615495dfe1156fe6898",
+    "semantic_hash": "21968954b619e615495dfe1156fe6898"
+  },
+  "src/OzelEgitimHakedis.Wpf/PaymentCreationWorkflow.cs": {
+    "mtime": 1797586334.3088906,
+    "seen": 1797587150.680526,
+    "ast_hash": "1cab6a79deea2874558f53f5475a4667",
+    "semantic_hash": "1cab6a79deea2874558f53f5475a4667"
+  },
+  "src/OzelEgitimHakedis.Wpf/PaymentFormData.cs": {
+    "mtime": 1797585090.7823167,
+    "seen": 1797587150.680603,
+    "ast_hash": "40ba2299b720de88d1a922519d052ec3",
+    "semantic_hash": "40ba2299b720de88d1a922519d052ec3"
+  },
+  "src/OzelEgitimHakedis.Wpf/PaymentPeriodChangeWindow.cs": {
+    "mtime": 1797585090.7823167,
+    "seen": 1797587150.680679,
+    "ast_hash": "5b668422cb42ecd695eabcef7b2b6a85",
+    "semantic_hash": "5b668422cb42ecd695eabcef7b2b6a85"
+  },
+  "src/OzelEgitimHakedis.Wpf/PhoneInputFormatting.cs": {
+    "mtime": 1797585090.7823167,
+    "seen": 1797587150.6807563,
+    "ast_hash": "9504aea968fb2c84ec16bedaf9520a19",
+    "semantic_hash": "9504aea968fb2c84ec16bedaf9520a19"
+  },
+  "src/OzelEgitimHakedis.Wpf/Properties/AssemblyInfo.cs": {
+    "mtime": 1797585090.7823167,
+    "seen": 1797587150.6808321,
+    "ast_hash": "7a5bae79904857b3daa21e1ec7834467",
+    "semantic_hash": "7a5bae79904857b3daa21e1ec7834467"
+  },
+  "src/OzelEgitimHakedis.Wpf/RecordFormatting.cs": {
+    "mtime": 1797585090.7823167,
+    "seen": 1797587150.6809106,
+    "ast_hash": "6e1c9b6e109a5ddfcb671862480f50b9",
+    "semantic_hash": "6e1c9b6e109a5ddfcb671862480f50b9"
+  },
+  "src/OzelEgitimHakedis.Wpf/RecordListProjection.cs": {
+    "mtime": 1797585090.7823167,
+    "seen": 1797587150.6809855,
+    "ast_hash": "2d75297751619ab6751813c05f5139a3",
+    "semantic_hash": "2d75297751619ab6751813c05f5139a3"
+  },
+  "src/OzelEgitimHakedis.Wpf/ScreenModels/ContractScreenModel.cs": {
+    "mtime": 1797585090.7823167,
+    "seen": 1797587150.6810594,
+    "ast_hash": "dc3fd9756aa078a7451f1c98d32a42d5",
+    "semantic_hash": "dc3fd9756aa078a7451f1c98d32a42d5"
+  },
+  "src/OzelEgitimHakedis.Wpf/ScreenModels/OutputScreenModel.cs": {
+    "mtime": 1797585090.7823167,
+    "seen": 1797587150.681138,
+    "ast_hash": "667addbcece52a7a012f8062576e62e6",
+    "semantic_hash": "667addbcece52a7a012f8062576e62e6"
+  },
+  "src/OzelEgitimHakedis.Wpf/ScreenModels/PaymentScreenModel.cs": {
+    "mtime": 1797585090.7823167,
+    "seen": 1797587150.6812139,
+    "ast_hash": "3e694e9faecf362536ea5be5af69c965",
+    "semantic_hash": "3e694e9faecf362536ea5be5af69c965"
+  },
+  "src/OzelEgitimHakedis.Wpf/ScreenRefreshCoordinator.cs": {
+    "mtime": 1797585090.7823167,
+    "seen": 1797587150.6812901,
+    "ast_hash": "7491e507c8b791703d20c9e4d4eb78a8",
+    "semantic_hash": "7491e507c8b791703d20c9e4d4eb78a8"
+  },
+  "src/OzelEgitimHakedis.Wpf/TextSharpnessService.cs": {
+    "mtime": 1797585090.7823167,
+    "seen": 1797587150.6813643,
+    "ast_hash": "caa30bd489d68befa90eb2c043782028",
+    "semantic_hash": "caa30bd489d68befa90eb2c043782028"
+  },
+  "src/OzelEgitimHakedis.Wpf/TurkishMoneyConverter.cs": {
+    "mtime": 1797585090.7823167,
+    "seen": 1797587150.6814396,
+    "ast_hash": "23088cab001c255337f78eca37dbef37",
+    "semantic_hash": "23088cab001c255337f78eca37dbef37"
+  },
+  "src/OzelEgitimHakedis.Wpf/TurkishMoneyInput.cs": {
+    "mtime": 1797585090.7823167,
+    "seen": 1797587150.6815147,
+    "ast_hash": "b0c3038268f859f24fdd91aa5170f840",
+    "semantic_hash": "b0c3038268f859f24fdd91aa5170f840"
+  },
+  "src/OzelEgitimHakedis.Wpf/WindowLayoutPreference.cs": {
+    "mtime": 1797585090.7908568,
+    "seen": 1797587150.6815884,
+    "ast_hash": "9fc1fe605281bde412fa5e8e59fb3119",
+    "semantic_hash": "9fc1fe605281bde412fa5e8e59fb3119"
+  },
+  "src/OzelEgitimHakedis.Wpf/WorkspaceIdentity.cs": {
+    "mtime": 1797585090.7908568,
+    "seen": 1797587150.6816628,
+    "ast_hash": "16ffaa237d93c5c47a22672cbf7c7c02",
+    "semantic_hash": "16ffaa237d93c5c47a22672cbf7c7c02"
+  },
+  "src/OzelEgitimHakedis.Wpf/WorkspaceModels.cs": {
+    "mtime": 1797585090.7908568,
+    "seen": 1797587150.6817443,
+    "ast_hash": "fe2e84e4c86eeadb0c59e41d0c17e593",
+    "semantic_hash": "fe2e84e4c86eeadb0c59e41d0c17e593"
+  },
+  "src/OzelEgitimHakedis.Wpf/WorkspaceMoney.cs": {
+    "mtime": 1797585090.7908568,
+    "seen": 1797587150.6818209,
+    "ast_hash": "4f5a3f3d5e8213154903da9edd26ba4d",
+    "semantic_hash": "4f5a3f3d5e8213154903da9edd26ba4d"
+  },
+  "src/OzelEgitimHakedis.Wpf/WorkspaceNotifications.cs": {
+    "mtime": 1797585090.7908568,
+    "seen": 1797587150.681895,
+    "ast_hash": "3a2444566f80bd84265e7d2ec5e7783e",
+    "semantic_hash": "3a2444566f80bd84265e7d2ec5e7783e"
+  },
+  "src/OzelEgitimHakedis.Wpf/WorkspaceOpenFileDialog.cs": {
+    "mtime": 1797585090.7908568,
+    "seen": 1797587150.6819694,
+    "ast_hash": "9842a511bb8d4884eb0887f8dcf7c5dc",
+    "semantic_hash": "9842a511bb8d4884eb0887f8dcf7c5dc"
+  },
+  "src/OzelEgitimHakedis.Wpf/WorkspaceOutputPath.cs": {
+    "mtime": 1797585090.7908568,
+    "seen": 1797587150.682045,
+    "ast_hash": "0a2989a5113b592a4e1a78c1c68490bd",
+    "semantic_hash": "0a2989a5113b592a4e1a78c1c68490bd"
+  },
+  "src/OzelEgitimHakedis.Wpf/WorkspacePresenter.cs": {
+    "mtime": 1797585090.7908568,
+    "seen": 1797587150.68212,
+    "ast_hash": "94786255187dbd7676a3b49dce6a3ccb",
+    "semantic_hash": "94786255187dbd7676a3b49dce6a3ccb"
+  },
+  "src/OzelEgitimHakedis.Wpf/WorkspacePrinting.cs": {
+    "mtime": 1797585090.7908568,
+    "seen": 1797587150.6821964,
+    "ast_hash": "853564e7539c02816185b3b7bdab31e5",
+    "semantic_hash": "853564e7539c02816185b3b7bdab31e5"
+  },
+  "src/OzelEgitimHakedis.Wpf/WorkspaceSaveFileDialog.cs": {
+    "mtime": 1797585090.7908568,
+    "seen": 1797587150.6822712,
+    "ast_hash": "ca85aaa466f0ff8097bb691da57b4c59",
+    "semantic_hash": "ca85aaa466f0ff8097bb691da57b4c59"
+  },
+  "src/OzelEgitimHakedis.Wpf/WorkspaceViewModels.cs": {
+    "mtime": 1797585090.7908568,
+    "seen": 1797587150.6823447,
+    "ast_hash": "4aac875f2671f9ee6b2a3d5996672c80",
+    "semantic_hash": "4aac875f2671f9ee6b2a3d5996672c80"
+  },
+  "src/OzelEgitimHakedis.Wpf/WorkspaceWindowHandle.cs": {
+    "mtime": 1797585090.7908568,
+    "seen": 1797587150.6824186,
+    "ast_hash": "c2da04dda1e4456f19a6eef919eeae27",
+    "semantic_hash": "c2da04dda1e4456f19a6eef919eeae27"
+  },
+  "tests/OzelEgitimHakedis.NativeAcceptance/OzelEgitimHakedis.NativeAcceptance.csproj": {
+    "mtime": 1797585090.7908568,
+    "seen": 1797587150.6824925,
+    "ast_hash": "dc2d419cadfeadf06a36734cd06b1a13",
+    "semantic_hash": "dc2d419cadfeadf06a36734cd06b1a13"
+  },
+  "tests/OzelEgitimHakedis.NativeAcceptance/Program.cs": {
+    "mtime": 1797585090.7908568,
+    "seen": 1797587150.682573,
+    "ast_hash": "edf86f42b31b1e9e80357b091d81f759",
+    "semantic_hash": "edf86f42b31b1e9e80357b091d81f759"
+  },
+  "tests/OzelEgitimHakedis.Tests/ArchiveDisplayServiceTests.cs": {
+    "mtime": 1797585090.7908568,
+    "seen": 1797587150.6826487,
+    "ast_hash": "baaf37ab042ffd95829d2920cd6d57e3",
+    "semantic_hash": "baaf37ab042ffd95829d2920cd6d57e3"
+  },
+  "tests/OzelEgitimHakedis.Tests/CleanInstallationTests.cs": {
+    "mtime": 1797585090.7908568,
+    "seen": 1797587150.6827316,
+    "ast_hash": "7b721891a190b6a21a7dd6c019772a49",
+    "semantic_hash": "7b721891a190b6a21a7dd6c019772a49"
+  },
+  "tests/OzelEgitimHakedis.Tests/CurrentBasicWorkbookDiscrepancyTests.cs": {
+    "mtime": 1797585090.7908568,
+    "seen": 1797587150.682806,
+    "ast_hash": "e11408396bc223cf6b30742dc744f0f5",
+    "semantic_hash": "e11408396bc223cf6b30742dc744f0f5"
+  },
+  "tests/OzelEgitimHakedis.Tests/CurrentXlsmReportNetDiscrepancyTests.cs": {
+    "mtime": 1797585090.7908568,
+    "seen": 1797587150.6828814,
+    "ast_hash": "1011ef2420a53a0957a443815371e94a",
+    "semantic_hash": "1011ef2420a53a0957a443815371e94a"
+  },
+  "tests/OzelEgitimHakedis.Tests/CurrentXlsmSourceParityTests.cs": {
+    "mtime": 1797585090.7908568,
+    "seen": 1797587150.6829617,
+    "ast_hash": "6b95b3dd1d58bddf3c64115b393fedab",
+    "semantic_hash": "6b95b3dd1d58bddf3c64115b393fedab"
+  },
+  "tests/OzelEgitimHakedis.Tests/DesktopStorageMigrationTests.cs": {
+    "mtime": 1797585090.7908568,
+    "seen": 1797587150.683037,
+    "ast_hash": "8ecb1f5e17e4323e9fbd96f8892ce6ba",
+    "semantic_hash": "8ecb1f5e17e4323e9fbd96f8892ce6ba"
+  },
+  "tests/OzelEgitimHakedis.Tests/FirmVatExemptionTests.cs": {
+    "mtime": 1797585090.7908568,
+    "seen": 1797587150.68311,
+    "ast_hash": "29a05cdce1904c2cef94266e01eb4188",
+    "semantic_hash": "29a05cdce1904c2cef94266e01eb4188"
+  },
+  "tests/OzelEgitimHakedis.Tests/Fixtures/payroll-2026-10-26.json": {
+    "mtime": 1797585090.798075,
+    "seen": 1797587150.683184,
+    "ast_hash": "46ce4ba06ca62a76ad38714e3baeb9ab",
+    "semantic_hash": "46ce4ba06ca62a76ad38714e3baeb9ab",
+    "ast_empty": true
+  },
+  "tests/OzelEgitimHakedis.Tests/HistoricalWorkbookFormulaParityTests.cs": {
+    "mtime": 1797585090.798075,
+    "seen": 1797587150.6831853,
+    "ast_hash": "53e3f4f4580a118281fa2c6e33840d96",
+    "semantic_hash": "53e3f4f4580a118281fa2c6e33840d96"
+  },
+  "tests/OzelEgitimHakedis.Tests/IcmalDuplicatePriceDifferenceRegressionTests.cs": {
+    "mtime": 1797585090.7986884,
+    "seen": 1797587150.68326,
+    "ast_hash": "e0a95efdb6eb4cd898199b25082994f3",
+    "semantic_hash": "e0a95efdb6eb4cd898199b25082994f3"
+  },
+  "tests/OzelEgitimHakedis.Tests/IsolatedArchiveMigrationTests.cs": {
+    "mtime": 1797585090.7986884,
+    "seen": 1797587150.6833363,
+    "ast_hash": "aebbd965ebed7059308418963dacd350",
+    "semantic_hash": "aebbd965ebed7059308418963dacd350"
+  },
+  "tests/OzelEgitimHakedis.Tests/MonthlyProgressPaymentIdentityServiceTests.cs": {
+    "mtime": 1797585090.7986884,
+    "seen": 1797587150.6834273,
+    "ast_hash": "8b1e8b178d99b1235a1e8d7577356da8",
+    "semantic_hash": "8b1e8b178d99b1235a1e8d7577356da8"
+  },
+  "tests/OzelEgitimHakedis.Tests/OehsApplicationDataStoreTests.cs": {
+    "mtime": 1797585090.7986884,
+    "seen": 1797587150.6835034,
+    "ast_hash": "e3c71a5700c6072dcfd0fbbacff7fb69",
+    "semantic_hash": "e3c71a5700c6072dcfd0fbbacff7fb69"
+  },
+  "tests/OzelEgitimHakedis.Tests/OehsBackupTests.cs": {
+    "mtime": 1797585090.7986884,
+    "seen": 1797587150.6835773,
+    "ast_hash": "067acb2a635233061e2c724e5d8cec91",
+    "semantic_hash": "067acb2a635233061e2c724e5d8cec91"
+  },
+  "tests/OzelEgitimHakedis.Tests/OehsFreshStartServiceTests.cs": {
+    "mtime": 1797585090.7986884,
+    "seen": 1797587150.6836543,
+    "ast_hash": "13b37c4cf9dfd494f0a9199be9ea48bf",
+    "semantic_hash": "13b37c4cf9dfd494f0a9199be9ea48bf"
+  },
+  "tests/OzelEgitimHakedis.Tests/OehsOutputPathServiceTests.cs": {
+    "mtime": 1797585090.7986884,
+    "seen": 1797587150.6837375,
+    "ast_hash": "ead044b5888f55136f762811fea1b0df",
+    "semantic_hash": "ead044b5888f55136f762811fea1b0df"
+  },
+  "tests/OzelEgitimHakedis.Tests/OehsPeriodTransitionTests.cs": {
+    "mtime": 1797585090.7986884,
+    "seen": 1797587150.6838133,
+    "ast_hash": "9e08986e11196ba318c410bb634e75bc",
+    "semantic_hash": "9e08986e11196ba318c410bb634e75bc"
+  },
+  "tests/OzelEgitimHakedis.Tests/OehsProgramScopedApplicationDataStoreTests.cs": {
+    "mtime": 1797585090.7986884,
+    "seen": 1797587150.6838884,
+    "ast_hash": "cd7f93b4c411734ef16ebdee0f58bc70",
+    "semantic_hash": "cd7f93b4c411734ef16ebdee0f58bc70"
+  },
+  "tests/OzelEgitimHakedis.Tests/OehsRuntimePathsTests.cs": {
+    "mtime": 1797585090.7986884,
+    "seen": 1797587150.6839645,
+    "ast_hash": "bd3d08f4236dbc6e899bafc6d905b5dd",
+    "semantic_hash": "bd3d08f4236dbc6e899bafc6d905b5dd"
+  },
+  "tests/OzelEgitimHakedis.Tests/OfficialPdfPathTests.cs": {
+    "mtime": 1797585090.7986884,
+    "seen": 1797587150.6840389,
+    "ast_hash": "cfd3de312d5570fda0e4085a01c2b272",
+    "semantic_hash": "cfd3de312d5570fda0e4085a01c2b272"
+  },
+  "tests/OzelEgitimHakedis.Tests/OutputEvidenceTests.cs": {
+    "mtime": 1797585090.7986884,
+    "seen": 1797587150.6841128,
+    "ast_hash": "d8ac0e83bc98bdbdd7242c1efb852156",
+    "semantic_hash": "d8ac0e83bc98bdbdd7242c1efb852156"
+  },
+  "tests/OzelEgitimHakedis.Tests/OzelEgitimHakedis.Tests.csproj": {
+    "mtime": 1797585090.7986884,
+    "seen": 1797587150.6841881,
+    "ast_hash": "cf31b900dccb982ebae557d50ae0af81",
+    "semantic_hash": "cf31b900dccb982ebae557d50ae0af81"
+  },
+  "tests/OzelEgitimHakedis.Tests/PaymentOperationsTests.cs": {
+    "mtime": 1797585090.7986884,
+    "seen": 1797587150.6842628,
+    "ast_hash": "97b5d97896bf1973852f4c989872c078",
+    "semantic_hash": "97b5d97896bf1973852f4c989872c078"
+  },
+  "tests/OzelEgitimHakedis.Tests/PaymentRatePeriodTests.cs": {
+    "mtime": 1797585090.7986884,
+    "seen": 1797587150.684338,
+    "ast_hash": "e0786726a04913252d706dbe4f2d06fa",
+    "semantic_hash": "e0786726a04913252d706dbe4f2d06fa"
+  },
+  "tests/OzelEgitimHakedis.Tests/PayrollWorkbookAcceptanceTests.cs": {
+    "mtime": 1797585090.7986884,
+    "seen": 1797587150.6844172,
+    "ast_hash": "c509c3bb270573a52c12e06ae7e9993e",
+    "semantic_hash": "c509c3bb270573a52c12e06ae7e9993e"
+  },
+  "tests/OzelEgitimHakedis.Tests/PdfFileNameTests.cs": {
+    "mtime": 1797585090.7986884,
+    "seen": 1797587150.6844919,
+    "ast_hash": "dadc405c65f1e20f7e1961099828caae",
+    "semantic_hash": "dadc405c65f1e20f7e1961099828caae"
+  },
+  "tests/OzelEgitimHakedis.Tests/PdfLayoutServiceTests.cs": {
+    "mtime": 1797585090.7986884,
+    "seen": 1797587150.684572,
+    "ast_hash": "69a454d3cc2abfba30d32ecf27d05364",
+    "semantic_hash": "69a454d3cc2abfba30d32ecf27d05364"
+  },
+  "tests/OzelEgitimHakedis.Tests/ProgressCorrectionTargetServiceTests.cs": {
+    "mtime": 1797585090.7986884,
+    "seen": 1797587150.6846468,
+    "ast_hash": "537f088fa22487d0dcca7963537f9b1e",
+    "semantic_hash": "537f088fa22487d0dcca7963537f9b1e"
+  },
+  "tests/OzelEgitimHakedis.Tests/ProgressPaymentAcceptancePeriodServiceTests.cs": {
+    "mtime": 1797585090.7986884,
+    "seen": 1797587150.684722,
+    "ast_hash": "d6e9ae74558459192e90ee72a331a6ba",
+    "semantic_hash": "d6e9ae74558459192e90ee72a331a6ba"
+  },
+  "tests/OzelEgitimHakedis.Tests/ProgressPaymentArchiveBatchServiceTests.cs": {
+    "mtime": 1797585090.7986884,
+    "seen": 1797587150.6847982,
+    "ast_hash": "2631eee573af928908b82b8db1dd2c23",
+    "semantic_hash": "2631eee573af928908b82b8db1dd2c23"
+  },
+  "tests/OzelEgitimHakedis.Tests/ProgressPaymentArchiveRestoreServiceTests.cs": {
+    "mtime": 1797585090.7986884,
+    "seen": 1797587150.684874,
+    "ast_hash": "6ac8cbe71897e7c8abdde67e4db14b2a",
+    "semantic_hash": "6ac8cbe71897e7c8abdde67e4db14b2a"
+  },
+  "tests/OzelEgitimHakedis.Tests/ProgressPaymentArchiveStoreTests.cs": {
+    "mtime": 1797585090.7986884,
+    "seen": 1797587150.6849492,
+    "ast_hash": "4fc09fbdb73e0fa8025151254533f42f",
+    "semantic_hash": "4fc09fbdb73e0fa8025151254533f42f"
+  },
+  "tests/OzelEgitimHakedis.Tests/ProgressPaymentCalculatorTests.cs": {
+    "mtime": 1797585090.7986884,
+    "seen": 1797587150.6850245,
+    "ast_hash": "5f5c1d8aa55938eac0a89462a42f2fdd",
+    "semantic_hash": "5f5c1d8aa55938eac0a89462a42f2fdd"
+  },
+  "tests/OzelEgitimHakedis.Tests/ProgressPaymentIcmalIdentityCompletenessTests.cs": {
+    "mtime": 1797585090.7986884,
+    "seen": 1797587150.6851003,
+    "ast_hash": "32d59c406ef9252c11679db5e1f2923c",
+    "semantic_hash": "32d59c406ef9252c11679db5e1f2923c"
+  },
+  "tests/OzelEgitimHakedis.Tests/ProgressPaymentIcmalServiceTests.cs": {
+    "mtime": 1797585090.7986884,
+    "seen": 1797587150.6851785,
+    "ast_hash": "e8ed5d12f0b2aabcb898aa864cfdb03f",
+    "semantic_hash": "e8ed5d12f0b2aabcb898aa864cfdb03f"
+  },
+  "tests/OzelEgitimHakedis.Tests/ProgressPaymentInputBoundaryTests.cs": {
+    "mtime": 1797585090.7986884,
+    "seen": 1797587150.6852539,
+    "ast_hash": "53abb8c7e0d735155b81bb7c921462bb",
+    "semantic_hash": "53abb8c7e0d735155b81bb7c921462bb"
+  },
+  "tests/OzelEgitimHakedis.Tests/ProgressPaymentMonthServiceTests.cs": {
+    "mtime": 1797585090.7986884,
+    "seen": 1797587150.6853285,
+    "ast_hash": "c273c62fbf9f1f42fa75eb2b1d34c40c",
+    "semantic_hash": "c273c62fbf9f1f42fa75eb2b1d34c40c"
+  },
+  "tests/OzelEgitimHakedis.Tests/ProgressPaymentPropagationServiceTests.cs": {
+    "mtime": 1797585090.7986884,
+    "seen": 1797587150.6854026,
+    "ast_hash": "d69905fc4c9a9fe3feaa83e5a9af9cb1",
+    "semantic_hash": "d69905fc4c9a9fe3feaa83e5a9af9cb1"
+  },
+  "tests/OzelEgitimHakedis.Tests/ProgressPaymentPropagationTests.cs": {
+    "mtime": 1797585090.7986884,
+    "seen": 1797587150.685477,
+    "ast_hash": "a04b444931d32acfbe66023859c07771",
+    "semantic_hash": "a04b444931d32acfbe66023859c07771"
+  },
+  "tests/OzelEgitimHakedis.Tests/ProgressPaymentReportTests.cs": {
+    "mtime": 1797585090.7986884,
+    "seen": 1797587150.6855514,
+    "ast_hash": "9fc62857b82c4ee11f4a9523d5688455",
+    "semantic_hash": "9fc62857b82c4ee11f4a9523d5688455"
+  },
+  "tests/OzelEgitimHakedis.Tests/ProgressPaymentValidationTests.cs": {
+    "mtime": 1797585090.7986884,
+    "seen": 1797587150.6856265,
+    "ast_hash": "7fcea2e46879ba03b5a73edce390bd5c",
+    "semantic_hash": "7fcea2e46879ba03b5a73edce390bd5c"
+  },
+  "tests/OzelEgitimHakedis.Tests/ProgressPaymentWorkbookFormulaTests.cs": {
+    "mtime": 1797585090.7986884,
+    "seen": 1797587150.6857042,
+    "ast_hash": "0b5929ec9415a404eb7f80598129aec0",
+    "semantic_hash": "0b5929ec9415a404eb7f80598129aec0"
+  },
+  "tests/OzelEgitimHakedis.Tests/Properties/AssemblyInfo.cs": {
+    "mtime": 1797585090.7986884,
+    "seen": 1797587150.6857908,
+    "ast_hash": "7a5bae79904857b3daa21e1ec7834467",
+    "semantic_hash": "7a5bae79904857b3daa21e1ec7834467"
+  },
+  "tests/OzelEgitimHakedis.Tests/RouteAssignmentValidationServiceTests.cs": {
+    "mtime": 1797585090.7986884,
+    "seen": 1797587150.6858683,
+    "ast_hash": "deef7dd4f5f3cc60ff134782dadbc988",
+    "semantic_hash": "deef7dd4f5f3cc60ff134782dadbc988"
+  },
+  "tests/OzelEgitimHakedis.Tests/RouteDraftCacheTests.cs": {
+    "mtime": 1797585090.7986884,
+    "seen": 1797587150.685944,
+    "ast_hash": "69b9cc5cc0fe48d94a1484b37577814e",
+    "semantic_hash": "69b9cc5cc0fe48d94a1484b37577814e"
+  },
+  "tests/OzelEgitimHakedis.Tests/RouteGuideDayRemovalTests.cs": {
+    "mtime": 1797585090.7986884,
+    "seen": 1797587150.6860194,
+    "ast_hash": "44fed566490590d11341c3de2d42e7aa",
+    "semantic_hash": "44fed566490590d11341c3de2d42e7aa"
+  },
+  "tests/OzelEgitimHakedis.Tests/RouteIdentityIsolationTests.cs": {
+    "mtime": 1797585090.7986884,
+    "seen": 1797587150.6860938,
+    "ast_hash": "84d204fa67b7b9dec3cab2acee84aa78",
+    "semantic_hash": "84d204fa67b7b9dec3cab2acee84aa78"
+  },
+  "tests/OzelEgitimHakedis.Tests/TenderRoutePropagationServiceTests.cs": {
+    "mtime": 1797585090.7986884,
+    "seen": 1797587150.6861672,
+    "ast_hash": "a103d526fa672c1cb6df9e1866aadfbf",
+    "semantic_hash": "a103d526fa672c1cb6df9e1866aadfbf"
+  },
+  "tests/OzelEgitimHakedis.Wpf.Tests/ArchitectureBoundaryTests.cs": {
+    "mtime": 1797585090.7986884,
+    "seen": 1797587150.6862423,
+    "ast_hash": "76272b24cddae46928f5443feb88644f",
+    "semantic_hash": "76272b24cddae46928f5443feb88644f"
+  },
+  "tests/OzelEgitimHakedis.Wpf.Tests/ArchiveProgressEditorContextTests.cs": {
+    "mtime": 1797585090.7986884,
+    "seen": 1797587150.6863186,
+    "ast_hash": "1d14d924e1dc03a28c38eedb9322c9e5",
+    "semantic_hash": "1d14d924e1dc03a28c38eedb9322c9e5"
+  },
+  "tests/OzelEgitimHakedis.Wpf.Tests/CombinedContractorDocumentTests.cs": {
+    "mtime": 1797585090.7986884,
+    "seen": 1797587150.6863933,
+    "ast_hash": "beb11c0d3bcc245c39ee0e2a6ebf65ea",
+    "semantic_hash": "beb11c0d3bcc245c39ee0e2a6ebf65ea"
+  },
+  "tests/OzelEgitimHakedis.Wpf.Tests/ContractorPanelTests.cs": {
+    "mtime": 1797585090.7986884,
+    "seen": 1797587150.6864672,
+    "ast_hash": "1d61c2860d1d9ef289a12b484bb3e6f0",
+    "semantic_hash": "1d61c2860d1d9ef289a12b484bb3e6f0"
+  },
+  "tests/OzelEgitimHakedis.Wpf.Tests/CurrentPaymentReportTemplateTests.cs": {
+    "mtime": 1797585090.7986884,
+    "seen": 1797587150.6865437,
+    "ast_hash": "f9e6908ea8261e431ca38441964c9948",
+    "semantic_hash": "f9e6908ea8261e431ca38441964c9948"
+  },
+  "tests/OzelEgitimHakedis.Wpf.Tests/FinalExcelDocumentAcceptanceTests.cs": {
+    "mtime": 1797585090.7986884,
+    "seen": 1797587150.686625,
+    "ast_hash": "876a60484367623313699d4e40212a9b",
+    "semantic_hash": "876a60484367623313699d4e40212a9b"
+  },
+  "tests/OzelEgitimHakedis.Wpf.Tests/Fixtures/excel-final-document-fields-2026-10-25.json": {
+    "mtime": 1797585090.7986884,
+    "seen": 1797587150.6866984,
+    "ast_hash": "6831203c52c45f7b3c6ba6b896dee249",
+    "semantic_hash": "6831203c52c45f7b3c6ba6b896dee249",
+    "ast_empty": true
+  },
+  "tests/OzelEgitimHakedis.Wpf.Tests/Fixtures/excel-recalculated-2026-10-25.json": {
+    "mtime": 1797585090.7986884,
+    "seen": 1797587150.6866999,
+    "ast_hash": "8702c870d5d13c52f7561c5f82d6c3dd",
+    "semantic_hash": "8702c870d5d13c52f7561c5f82d6c3dd",
+    "ast_empty": true
+  },
+  "tests/OzelEgitimHakedis.Wpf.Tests/Fixtures/excel-source-totals-2026-10-25.json": {
+    "mtime": 1797585090.7986884,
+    "seen": 1797587150.6867013,
+    "ast_hash": "99e41d422568cf3cd89cf45b23f777b2",
+    "semantic_hash": "99e41d422568cf3cd89cf45b23f777b2",
+    "ast_empty": true
+  },
+  "tests/OzelEgitimHakedis.Wpf.Tests/Fixtures/excel-vba-periods-2026-10-25.json": {
+    "mtime": 1797585090.7986884,
+    "seen": 1797587150.686703,
+    "ast_hash": "505165b20fbc1ef76b408bdb07b81051",
+    "semantic_hash": "505165b20fbc1ef76b408bdb07b81051",
+    "ast_empty": true
+  },
+  "tests/OzelEgitimHakedis.Wpf.Tests/HakedisCreateHybridUiContractTests.ExcelCalculations.cs": {
+    "mtime": 1797585090.7986884,
+    "seen": 1797587150.686704,
+    "ast_hash": "99ee04adb2c7d35c1907a5287da22389",
+    "semantic_hash": "99ee04adb2c7d35c1907a5287da22389"
+  },
+  "tests/OzelEgitimHakedis.Wpf.Tests/HakedisCreateHybridUiContractTests.cs": {
+    "mtime": 1797585090.7986884,
+    "seen": 1797587150.68679,
+    "ast_hash": "7f36e397cf8c623d4cf5086c402761e7",
+    "semantic_hash": "7f36e397cf8c623d4cf5086c402761e7"
+  },
+  "tests/OzelEgitimHakedis.Wpf.Tests/HistoricalWorkbookPdfSourceComparisonTests.cs": {
+    "mtime": 1797585090.8137236,
+    "seen": 1797587150.6868658,
+    "ast_hash": "19c7f0ca77929cf2bf1da560021329fa",
+    "semantic_hash": "19c7f0ca77929cf2bf1da560021329fa"
+  },
+  "tests/OzelEgitimHakedis.Wpf.Tests/HybridTableExcelExportTests.cs": {
+    "mtime": 1797585090.8137236,
+    "seen": 1797587150.686942,
+    "ast_hash": "150b30d6ed5f2cadb24dbaa80810b2c8",
+    "semantic_hash": "150b30d6ed5f2cadb24dbaa80810b2c8"
+  },
+  "tests/OzelEgitimHakedis.Wpf.Tests/MidnightConfirmationTests.cs": {
+    "mtime": 1797585090.8137236,
+    "seen": 1797587150.6870186,
+    "ast_hash": "ade034e1d16f17ef1ef62b731c51e0f1",
+    "semantic_hash": "ade034e1d16f17ef1ef62b731c51e0f1"
+  },
+  "tests/OzelEgitimHakedis.Wpf.Tests/MidnightControlBehaviorTests.cs": {
+    "mtime": 1797585090.8137236,
+    "seen": 1797587150.6870925,
+    "ast_hash": "54eb0f9f14ebad02fa93d973a4945a1b",
+    "semantic_hash": "54eb0f9f14ebad02fa93d973a4945a1b"
+  },
+  "tests/OzelEgitimHakedis.Wpf.Tests/MidnightThemeTests.cs": {
+    "mtime": 1797585090.8137236,
+    "seen": 1797587150.687167,
+    "ast_hash": "c2972bac5f85744dafa9bebd9d48e066",
+    "semantic_hash": "c2972bac5f85744dafa9bebd9d48e066"
+  },
+  "tests/OzelEgitimHakedis.Wpf.Tests/ModuleBehaviorTests.cs": {
+    "mtime": 1797585090.8137236,
+    "seen": 1797587150.6872413,
+    "ast_hash": "73ac33af082377027d15254ea2f3c9d4",
+    "semantic_hash": "73ac33af082377027d15254ea2f3c9d4"
+  },
+  "tests/OzelEgitimHakedis.Wpf.Tests/ModuleBoundaryTests.cs": {
+    "mtime": 1797585090.8137236,
+    "seen": 1797587150.6873147,
+    "ast_hash": "17933e219102bdc540fc496f9478e6a8",
+    "semantic_hash": "17933e219102bdc540fc496f9478e6a8"
+  },
+  "tests/OzelEgitimHakedis.Wpf.Tests/NativeDpiAcceptanceTests.cs": {
+    "mtime": 1797585090.8137236,
+    "seen": 1797587150.6873884,
+    "ast_hash": "4ae6b806c1351ed4dec625d5e04655fd",
+    "semantic_hash": "4ae6b806c1351ed4dec625d5e04655fd"
+  },
+  "tests/OzelEgitimHakedis.Wpf.Tests/November3CorrectionsTests.cs": {
+    "mtime": 1797585090.8137236,
+    "seen": 1797587150.6874635,
+    "ast_hash": "3f020ba0d33ef1a2ad3869e8fc2eeb36",
+    "semantic_hash": "3f020ba0d33ef1a2ad3869e8fc2eeb36"
+  },
+  "tests/OzelEgitimHakedis.Wpf.Tests/October30RequestTests.cs": {
+    "mtime": 1797585090.8137236,
+    "seen": 1797587150.6875367,
+    "ast_hash": "5c228fbea48bae816a201a643df8a1b5",
+    "semantic_hash": "5c228fbea48bae816a201a643df8a1b5"
+  },
+  "tests/OzelEgitimHakedis.Wpf.Tests/OfficialDocumentOutputTests.cs": {
+    "mtime": 1797585090.8137236,
+    "seen": 1797587150.6876104,
+    "ast_hash": "1c63b7fec2b78f8aeecd1309e7da4058",
+    "semantic_hash": "1c63b7fec2b78f8aeecd1309e7da4058"
+  },
+  "tests/OzelEgitimHakedis.Wpf.Tests/OfficialTemplateProfileTests.cs": {
+    "mtime": 1797585090.8137236,
+    "seen": 1797587150.687684,
+    "ast_hash": "b0049e557b23a90f94756c3a0ec26b00",
+    "semantic_hash": "b0049e557b23a90f94756c3a0ec26b00"
+  },
+  "tests/OzelEgitimHakedis.Wpf.Tests/OriginalPdfTemplateTests.cs": {
+    "mtime": 1797585090.8137236,
+    "seen": 1797587150.6877673,
+    "ast_hash": "8a2ab726c3a7d7a1a59697de723827e5",
+    "semantic_hash": "8a2ab726c3a7d7a1a59697de723827e5"
+  },
+  "tests/OzelEgitimHakedis.Wpf.Tests/OutputPanelTests.cs": {
+    "mtime": 1797585090.8137236,
+    "seen": 1797587150.687848,
+    "ast_hash": "adfcaa892b52de33fa2d3e319f470324",
+    "semantic_hash": "adfcaa892b52de33fa2d3e319f470324"
+  },
+  "tests/OzelEgitimHakedis.Wpf.Tests/OzelEgitimHakedis.Wpf.Tests.csproj": {
+    "mtime": 1797585090.8137236,
+    "seen": 1797587150.6879227,
+    "ast_hash": "4435aea0d8be10dbd88df847900cb287",
+    "semantic_hash": "4435aea0d8be10dbd88df847900cb287"
+  },
+  "tests/OzelEgitimHakedis.Wpf.Tests/PaymentDetailsTests.cs": {
+    "mtime": 1797585090.8137236,
+    "seen": 1797587150.6879997,
+    "ast_hash": "f2c9ddd147d862ac9d3099aa73b3321f",
+    "semantic_hash": "f2c9ddd147d862ac9d3099aa73b3321f"
+  },
+  "tests/OzelEgitimHakedis.Wpf.Tests/PaymentDetailsUiTests.cs": {
+    "mtime": 1797585090.8137236,
+    "seen": 1797587150.6880734,
+    "ast_hash": "243bc4457b663eed21b0497a472e0566",
+    "semantic_hash": "243bc4457b663eed21b0497a472e0566"
+  },
+  "tests/OzelEgitimHakedis.Wpf.Tests/PaymentReleaseAuditTests.cs": {
+    "mtime": 1797585090.8137236,
+    "seen": 1797587150.6881473,
+    "ast_hash": "0853ab312b9262e8ee590c5728f5bc58",
+    "semantic_hash": "0853ab312b9262e8ee590c5728f5bc58"
+  },
+  "tests/OzelEgitimHakedis.Wpf.Tests/PeriodChangeDialogTests.cs": {
+    "mtime": 1797585090.8137236,
+    "seen": 1797587150.688228,
+    "ast_hash": "b936a7f914f7b16d5237143c74b5fe09",
+    "semantic_hash": "b936a7f914f7b16d5237143c74b5fe09"
+  },
+  "tests/OzelEgitimHakedis.Wpf.Tests/PeriodManagementUiTests.cs": {
+    "mtime": 1797585090.8137236,
+    "seen": 1797587150.688323,
+    "ast_hash": "bd9d72f307944fd52b1d9237c5eecaac",
+    "semantic_hash": "bd9d72f307944fd52b1d9237c5eecaac"
+  },
+  "tests/OzelEgitimHakedis.Wpf.Tests/PracticalHomeTests.cs": {
+    "mtime": 1797585090.8137236,
+    "seen": 1797587150.688399,
+    "ast_hash": "5d647325c0e77bbd9929c98750a7a5ec",
+    "semantic_hash": "5d647325c0e77bbd9929c98750a7a5ec"
+  },
+  "tests/OzelEgitimHakedis.Wpf.Tests/PreservedLayoutProposalTests.cs": {
+    "mtime": 1797585090.8137236,
+    "seen": 1797587150.6884758,
+    "ast_hash": "f6f6598736b34105b0722c7de850aeb4",
+    "semantic_hash": "f6f6598736b34105b0722c7de850aeb4"
+  },
+  "tests/OzelEgitimHakedis.Wpf.Tests/Properties/AssemblyInfo.cs": {
+    "mtime": 1797585090.8137236,
+    "seen": 1797587150.688557,
+    "ast_hash": "5ee1522529fa297dfa40d648e7ed98c0",
+    "semantic_hash": "5ee1522529fa297dfa40d648e7ed98c0"
+  },
+  "tests/OzelEgitimHakedis.Wpf.Tests/RecordsWorkspaceTests.cs": {
+    "mtime": 1797585090.8137236,
+    "seen": 1797587150.688641,
+    "ast_hash": "8ff4ddfd8f18914d1561147ab6b40e0b",
+    "semantic_hash": "8ff4ddfd8f18914d1561147ab6b40e0b"
+  },
+  "tests/OzelEgitimHakedis.Wpf.Tests/RoutePanelTests.cs": {
+    "mtime": 1797585090.8137236,
+    "seen": 1797587150.6887186,
+    "ast_hash": "40a9394df9193923aef8a0cb351d3d31",
+    "semantic_hash": "40a9394df9193923aef8a0cb351d3d31"
+  },
+  "tests/OzelEgitimHakedis.Wpf.Tests/ScreenModelBehaviorTests.cs": {
+    "mtime": 1797585090.8137236,
+    "seen": 1797587150.6888022,
+    "ast_hash": "24402f66eb814e0340bf838c0b559f63",
+    "semantic_hash": "24402f66eb814e0340bf838c0b559f63"
+  },
+  "tests/OzelEgitimHakedis.Wpf.Tests/SinglePaymentMoneyInputTests.cs": {
+    "mtime": 1797585090.8137236,
+    "seen": 1797587150.6888776,
+    "ast_hash": "cd04058a288eefbb6a548a99c3742c9b",
+    "semantic_hash": "cd04058a288eefbb6a548a99c3742c9b"
+  },
+  "tests/OzelEgitimHakedis.Wpf.Tests/SterileDistributionTests.cs": {
+    "mtime": 1797585090.8137236,
+    "seen": 1797587150.6889517,
+    "ast_hash": "443e6d8f4231bcdd50df95ca19c42866",
+    "semantic_hash": "443e6d8f4231bcdd50df95ca19c42866"
+  },
+  "tests/OzelEgitimHakedis.Wpf.Tests/TenderPanelTests.cs": {
+    "mtime": 1797585090.8137236,
+    "seen": 1797587150.6890264,
+    "ast_hash": "46e6b8baf3d51301e03ac29578bce6de",
+    "semantic_hash": "46e6b8baf3d51301e03ac29578bce6de"
+  },
+  "tests/OzelEgitimHakedis.Wpf.Tests/TestWorkspaceHarness.cs": {
+    "mtime": 1797585090.8137236,
+    "seen": 1797587150.6891012,
+    "ast_hash": "703410e8d1b1703d095c95607193d817",
+    "semantic_hash": "703410e8d1b1703d095c95607193d817"
+  },
+  "tests/OzelEgitimHakedis.Wpf.Tests/UserCorrectionTests.cs": {
+    "mtime": 1797585090.8137236,
+    "seen": 1797587150.6891775,
+    "ast_hash": "52b0304b7ba7424319012a4e646e6155",
+    "semantic_hash": "52b0304b7ba7424319012a4e646e6155"
+  },
+  "tests/OzelEgitimHakedis.Wpf.Tests/VbaTransferAcceptanceTests.cs": {
+    "mtime": 1797585090.8137236,
+    "seen": 1797587150.689253,
+    "ast_hash": "29f9c495e4bd29a55d6f2880dfb40257",
+    "semantic_hash": "29f9c495e4bd29a55d6f2880dfb40257"
+  },
+  "tests/OzelEgitimHakedis.Wpf.Tests/WindowLayoutPreferenceTests.cs": {
+    "mtime": 1797585090.8137236,
+    "seen": 1797587150.689328,
+    "ast_hash": "05a7552fb5552671e5632d74b2ae27b7",
+    "semantic_hash": "05a7552fb5552671e5632d74b2ae27b7"
+  },
+  "tests/OzelEgitimHakedis.Wpf.Tests/WorkflowExtractionTests.cs": {
+    "mtime": 1797585090.8137236,
+    "seen": 1797587150.6894073,
+    "ast_hash": "9ae20a831c6e64ccd8bae543d706f21a",
+    "semantic_hash": "9ae20a831c6e64ccd8bae543d706f21a"
+  },
+  "tests/OzelEgitimHakedis.Wpf.Tests/WorkspaceSeparationTests.cs": {
+    "mtime": 1797585090.8137236,
+    "seen": 1797587150.689485,
+    "ast_hash": "f4dd8e033d0840142ac63a0aa8eadd7c",
+    "semantic_hash": "f4dd8e033d0840142ac63a0aa8eadd7c"
+  },
+  "tools/Tehys.Performance/Program.cs": {
+    "mtime": 1797585090.8137236,
+    "seen": 1797587150.6895585,
+    "ast_hash": "0f7917b05d30fefe3f54f61cf976adfd",
+    "semantic_hash": "0f7917b05d30fefe3f54f61cf976adfd"
+  },
+  "tools/Tehys.Performance/Tehys.Performance.csproj": {
+    "mtime": 1797585090.8137236,
+    "seen": 1797587150.689636,
+    "ast_hash": "864391c20a8a269b9c8fba33a7f3d15f",
+    "semantic_hash": "864391c20a8a269b9c8fba33a7f3d15f"
+  }
+}

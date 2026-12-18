@@ -75,6 +75,20 @@ internal static class OfficialDocumentContextBuilder
         var contractorName = string.IsNullOrWhiteSpace(latest.ContractorName)
             ? (string.IsNullOrWhiteSpace(contract?.ContractorName) ? "-" : contract.ContractorName.Trim())
             : latest.ContractorName.Trim();
+        var workIncreases = (data.WorkIncreases ?? Array.Empty<WorkIncreaseRecord>())
+            .Where(x => string.Equals(
+                OehsIdentityService.BuildRouteKey(
+                    x.TenderNumber,
+                    x.RouteNumber,
+                    x.ContractorTaxOrIdentityNumber,
+                    x.ContractNumber,
+                    x.ProgramType),
+                routeKey,
+                StringComparison.Ordinal))
+            .Where(x => !latest.PeriodDate.HasValue || x.EffectiveDate <= latest.PeriodDate.Value)
+            .OrderBy(x => x.ApprovalDate)
+            .ThenBy(x => x.CreatedAt)
+            .ToArray();
 
         return new OehsOfficialDocumentContext(
             WorkName: OfficialTemplateProfile.DeriveWorkName(
@@ -105,6 +119,9 @@ internal static class OfficialDocumentContextBuilder
             ApproverName: signatories.ApproverName,
             ApproverRole: signatories.ApproverRole,
             ProgramType: latest.Input.ProgramType,
-            RouteName: string.IsNullOrWhiteSpace(latest.RouteName) ? route.Name : latest.RouteName.Trim());
+            RouteName: string.IsNullOrWhiteSpace(latest.RouteName) ? route.Name : latest.RouteName.Trim(),
+            ReportStampTax: latest.Input.ManualDeductions?.StampTax,
+            TimeExtension: contract?.TimeExtension,
+            WorkIncreases: workIncreases);
     }
 }

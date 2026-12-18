@@ -31,7 +31,10 @@ public sealed partial class HakedisCreateHybridUiContractTests
         var history = NamedElement(xaml, "HistoryItemsControl");
         Assert.Equal("Extended", (string?)history.Attribute("SelectionMode"));
         Assert.Equal("HistorySelection_Changed", (string?)history.Attribute("SelectionChanged"));
-        Assert.Equal("OpenTimeExtension_Click", (string?)NamedElement(xaml, "NavTimeExtension").Attribute("Click"));
-        Assert.Equal("OpenWorkIncrease_Click", (string?)NamedElement(xaml, "NavWorkIncrease").Attribute("Click"));
+        Assert.Equal("NavigationButton_Click", (string?)NamedElement(xaml, "NavTimeExtension").Attribute("Click"));
+        Assert.Equal("TimeExtension", (string?)NamedElement(xaml, "NavTimeExtension").Attribute("Tag"));
+        Assert.Equal("NavigationButton_Click", (string?)NamedElement(xaml, "NavWorkIncrease").Attribute("Click"));
+        Assert.Equal("WorkIncrease", (string?)NamedElement(xaml, "NavWorkIncrease").Attribute("Tag"));
+        Assert.NotNull(NamedElement(xaml, "ContractChangeHost"));
     }
 }

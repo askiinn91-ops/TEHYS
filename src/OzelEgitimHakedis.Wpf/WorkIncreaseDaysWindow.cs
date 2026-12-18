@@ -1,4 +1,4 @@
-﻿using System.Globalization;
+using System.Globalization;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
@@ -16,6 +16,8 @@ internal sealed class WorkIncreaseDaysWindow : Window
     private readonly List<TextBox> _days = new();
     private readonly TextBlock _error = new() { Foreground = Brushes.Orange, TextWrapping = TextWrapping.Wrap };
     private readonly TextBlock _summary = new() { Foreground = Brushes.LightSteelBlue, TextWrapping = TextWrapping.Wrap };
+    private TextBox? _previousPrice;
+    public decimal? EnteredPreviousPrice { get; private set; }
     public ProgressPaymentInput? ResultInput { get; private set; }
 
     public WorkIncreaseDaysWindow(ProgressPaymentInput input, WorkIncreasePeriodPlan plan,
@@ -45,6 +47,17 @@ internal sealed class WorkIncreaseDaysWindow : Window
         var tr = CultureInfo.GetCultureInfo("tr-TR");
         foreach (var part in parts)
         {
+            if (plan.RequiresPreviousPrice && _days.Count == 0)
+            {
+                panel.Children.Add(new TextBlock
+                {
+                    Text = "Önceki günlük bedel kayıtlardan belirlenemedi. Lütfen önceki bedeli girin.",
+                    Foreground = Brushes.Orange, TextWrapping = TextWrapping.Wrap
+                });
+                _previousPrice = new TextBox { Padding = new Thickness(5), Margin = new Thickness(0, 4, 0, 4) };
+                _previousPrice.TextChanged += (_, _) => Refresh();
+                panel.Children.Add(_previousPrice);
+            }
             panel.Children.Add(new TextBlock
             {
                 Text = $"{part.Description}  ·  {part.DailyPrice.ToString("0.####", tr)} TL/gün",
@@ -65,6 +78,9 @@ internal sealed class WorkIncreaseDaysWindow : Window
                 var error = ProgressPaymentMonthService.GetCalendarCapacityError(_period, result.WorkDays, result.GuideWorkDays);
                 if (error is not null) { _error.Text = error; return; }
                 _ = ProgressPaymentCalculator.Calculate(result, _constants);
+                if (_previousPrice is not null &&
+                    TurkishMoneyInput.TryParseCalculationAmount(_previousPrice.Text, out var previous))
+                    EnteredPreviousPrice = previous;
                 ResultInput = result; DialogResult = true;
             }
             catch (Exception ex) when (ex is ArgumentException or OverflowException) { _error.Text = ex.Message; }
@@ -77,11 +93,19 @@ internal sealed class WorkIncreaseDaysWindow : Window
     private ProgressPaymentInput ReadInput()
     {
         var parts = new List<PaymentRatePeriod>();
+        decimal? previousPrice = null;
+        if (_previousPrice is not null)
+        {
+            if (!TurkishMoneyInput.TryParseCalculationAmount(_previousPrice.Text, out var previous) || previous < 0)
+                throw new ArgumentException("Önceki günlük bedeli sıfır veya pozitif olarak girin.");
+            previousPrice = previous;
+        }
         for (var i = 0; i < _days.Count; i++)
         {
             if (!TurkishMoneyInput.TryParseWorkDays(_days[i].Text.Trim(), out var days) || days < 0)
                 throw new ArgumentException("Çalışma günlerini sıfır veya pozitif olarak girin.");
             var part = _plan.Periods[i];
+            if (i == 0 && previousPrice.HasValue) part = part with { DailyPrice = previousPrice.Value };
             parts.Add(part with { WorkDays = days });
         }
         return PaymentRatePeriodService.Apply(_input, parts, null);

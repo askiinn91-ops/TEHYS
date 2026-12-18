@@ -138,10 +138,14 @@ internal static partial class WorkspaceModels
         public string? ConfirmedWorkIncreaseKey => _confirmedWorkIncreaseKey;
         public WorkIncreasePeriodPlan? WorkIncreasePlan { get; private set; }
         public bool HasWorkIncreasePlan => WorkIncreasePlan is not null;
-        public bool HasPendingWorkIncrease => WorkIncreasePlan is { } plan && plan.Key != _confirmedWorkIncreaseKey;
+        public bool HasPendingWorkIncrease => WorkIncreasePlan is { } plan &&
+            (plan.Key != _confirmedWorkIncreaseKey || _transportPeriods is null ||
+             !_transportPeriods.Select(p => p.DailyPrice).SequenceEqual(plan.Periods.Select(p => p.DailyPrice)));
         public void SetWorkIncreasePlan(WorkIncreasePeriodPlan? plan)
         {
-            if (WorkIncreasePlan?.Key == plan?.Key) return;
+            if (WorkIncreasePlan?.Key == plan?.Key &&
+                WorkIncreasePlan?.RequiresPreviousPrice == plan?.RequiresPreviousPrice &&
+                (WorkIncreasePlan?.Periods ?? Array.Empty<PaymentRatePeriod>()).SequenceEqual(plan?.Periods ?? Array.Empty<PaymentRatePeriod>())) return;
             WorkIncreasePlan = plan;
             Changed(nameof(HasWorkIncreasePlan));
             Changed(nameof(HasPendingWorkIncrease));
@@ -312,6 +316,7 @@ internal static partial class WorkspaceModels
         {
             get
             {
+                if (HasPendingWorkIncrease) return null;
                 try { return PaymentScreenModel.Calculate(CreateInput(),_constants); }
                 catch(Exception ex) when(ex is ArgumentException or OverflowException) { return null; }
             }

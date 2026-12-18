@@ -1,4 +1,5 @@
 using System.Globalization;
+using OzelEgitimHakedis.Core.Models;
 
 namespace OzelEgitimHakedis.Core.Services;
 
@@ -39,6 +40,54 @@ public static class ProgressPaymentMonthService
         }
 
         return result;
+    }
+
+    public static DateOnly EffectivePaymentRangeEnd(ContractDraftData contract)
+    {
+        ArgumentNullException.ThrowIfNull(contract);
+        var baseEnd = contract.TimeExtension?.ExtendedEndDate is DateOnly extended && extended > contract.EndDate
+            ? extended
+            : contract.EndDate;
+        var academicEndYear = baseEnd.Month >= 9 ? baseEnd.Year + 1 : baseEnd.Year;
+        var augustEnd = new DateOnly(academicEndYear, 8, 31);
+        return augustEnd > baseEnd ? augustEnd : baseEnd;
+    }
+
+    /// <summary>End of the actual contract and its recorded time extension.</summary>
+    public static DateOnly EffectiveContractEnd(ContractDraftData contract)
+    {
+        ArgumentNullException.ThrowIfNull(contract);
+        return contract.TimeExtension?.ExtendedEndDate is DateOnly extended && extended > contract.EndDate
+            ? extended : contract.EndDate;
+    }
+
+    public static IReadOnlyList<ProgressPaymentMonthOption> BuildContractPeriodOptions(ContractDraftData contract)
+    {
+        ArgumentNullException.ThrowIfNull(contract);
+        return BuildOptions(contract.StartDate, EffectiveContractEnd(contract));
+    }
+
+    public static IReadOnlyList<ProgressPaymentMonthOption> BuildPaymentPeriodOptions(ContractDraftData contract)
+    {
+        ArgumentNullException.ThrowIfNull(contract);
+        var baseEnd = contract.TimeExtension?.ExtendedEndDate is DateOnly extended && extended > contract.EndDate
+            ? extended
+            : contract.EndDate;
+        var options = BuildOptions(contract.StartDate, baseEnd).ToList();
+        var academicEndYear = baseEnd.Month >= 9 ? baseEnd.Year + 1 : baseEnd.Year;
+        foreach (var summerMonth in new[] { 7, 8 })
+        {
+            if (options.Any(o => o.StartDate.Year == academicEndYear && o.StartDate.Month == summerMonth))
+                continue;
+            var start = new DateOnly(academicEndYear, summerMonth, 1);
+            var end = start.AddMonths(1).AddDays(-1);
+            if (end >= contract.StartDate)
+                options.Add(new ProgressPaymentMonthOption(start, end));
+        }
+
+        return options
+            .OrderBy(o => o.StartDate)
+            .ToArray();
     }
 
     /// <summary>

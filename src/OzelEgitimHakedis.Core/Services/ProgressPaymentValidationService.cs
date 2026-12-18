@@ -103,8 +103,9 @@ public static class ProgressPaymentValidationService
         if (candidate.PeriodDate is null)
             errors.Add("Hakediş dönemi (ay/yıl) seçilmelidir.");
 
+        var effectiveRangeEnd = ProgressPaymentMonthService.EffectivePaymentRangeEnd(contract);
         if (candidate.PeriodDate is not null &&
-            (candidate.PeriodDate.Value < contract.StartDate || candidate.PeriodDate.Value > contract.EndDate))
+            (candidate.PeriodDate.Value < contract.StartDate || candidate.PeriodDate.Value > effectiveRangeEnd))
         {
             errors.Add("Hakediş dönemi sözleşme tarih aralığı içinde olmalıdır.");
         }

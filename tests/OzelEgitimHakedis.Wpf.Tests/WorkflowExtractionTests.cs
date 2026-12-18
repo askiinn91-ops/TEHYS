@@ -62,6 +62,29 @@ public sealed class WorkflowExtractionTests
     }
 
     [Fact]
+    public void PaymentPreparation_AcceptsRecordedJulyExtension()
+    {
+        var archive = ArchiveProgressEditorContextTests.CreateArchive();
+        var contract = archive.Contract with
+        {
+            StartDate = new DateOnly(2026, 9, 1), EndDate = new DateOnly(2027, 6, 30),
+            TimeExtension = new ContractTimeExtension(new DateOnly(2027, 6, 20), "42", 3, new DateOnly(2027, 7, 3))
+        };
+        var route = archive.Route with { ProgramType = contract.ProgramType, TenderNumber = contract.TenderNumber,
+            ContractNumber = contract.ContractNumber, ContractorTaxOrIdentityNumber = archive.Contractor.TaxOrIdentityNumber };
+        var firm = archive.Contractor with { ProgramType = contract.ProgramType };
+        var input = archive.ProgressPayment.Input with { ProgramType = contract.ProgramType, WorkDays = 3,
+            GuideWorkDays = 0, GuideDailyPrice = 0 };
+        var data = new OehsApplicationData(contract, new[] { route }, new[] { firm },
+            Array.Empty<ProgressPaymentHistoryData>(), new[] { contract });
+        var prepared = PaymentCreationWorkflow.PrepareBatch(data, contract,
+            new[] { new PaymentRouteRequest(route, firm.Name, input) }, new DateOnly(2027, 7, 3),
+            ProgressPaymentCalculationConstants.Defaults, new DateTime(2027, 7, 3));
+        Assert.Empty(prepared.Errors);
+        Assert.Equal(new DateOnly(2027, 7, 3), Assert.Single(prepared.Payments).PeriodDate);
+    }
+
+    [Fact]
     public void HistoryCommit_RestoresOriginalOrderAndValueWhenSaveFails()
     {
         var original = ArchiveProgressEditorContextTests.CreateArchive().ProgressPayment;

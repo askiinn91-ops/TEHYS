@@ -12,5 +12,6 @@ public enum ProgressPaymentPeriod
     April = 8,
     May = 9,
     June = 10,
-    July = 11
+    July = 11,
+    August = 12
 }

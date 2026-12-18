@@ -20,7 +20,9 @@ public static class ProgressPaymentAcceptancePeriodService
         var start = contractStartDate.HasValue && contractStartDate.Value > monthStart
             ? contractStartDate.Value
             : monthStart;
-        var end = contractEndDate.HasValue && contractEndDate.Value < monthEnd
+        // Extension months (e.g. July/August after the original contract end date)
+        // must remain valid for acceptance documents without clamping end before start.
+        var end = contractEndDate.HasValue && contractEndDate.Value >= monthStart && contractEndDate.Value < monthEnd
             ? contractEndDate.Value
             : monthEnd;
 

@@ -318,7 +318,7 @@ internal sealed class DataController
 
         var savedDraftsBeforeSave = SavedHybridPaymentDrafts.ToArray();
         ReconcileSavedHybridSources();
-        var activeContract = GetSelectedContract() ?? _contracts.FirstOrDefault();
+        var activeContract = GetSelectedContract() is { } selected && _contracts.Contains(selected) ? selected : _contracts.FirstOrDefault();
         try
         {
             Session.Save(activeContract, ToRouteData, ToContractorData);

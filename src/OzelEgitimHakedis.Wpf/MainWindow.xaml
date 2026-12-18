@@ -145,10 +145,10 @@
                             </StackPanel>
                         </Button>
 <Button x:Name="NavSignatories" Style="{StaticResource NavButton}" Tag="Signatories" Click="NavigationButton_Click"><StackPanel Orientation="Horizontal"><Viewbox Width="20" Height="20" Margin="5,0,17,0" VerticalAlignment="Center"><Path Width="24" Height="24" Data="M4,16 L4,21 L9,21 L21,9 L16,4 Z M14,6 L19,11" Stroke="{StaticResource MetricGold}" StrokeThickness="1.7" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/></Viewbox><TextBlock Text="RESMÎ BELGE İMZACILARI" Width="120" TextWrapping="Wrap" FontSize="10.5" FontWeight="SemiBold"/></StackPanel></Button>
-                        <Button x:Name="NavTimeExtension" Style="{StaticResource NavButton}" Click="OpenTimeExtension_Click">
+                        <Button x:Name="NavTimeExtension" Style="{StaticResource NavButton}" Tag="TimeExtension" Click="NavigationButton_Click">
                             <StackPanel Orientation="Horizontal"><TextBlock Text="◷" Width="30" Margin="5,0,7,0" Foreground="{StaticResource MetricGold}" FontSize="18"/><TextBlock Text="SÜRE UZATIMI" FontSize="11.5" FontWeight="SemiBold" VerticalAlignment="Center"/></StackPanel>
                         </Button>
-                        <Button x:Name="NavWorkIncrease" Style="{StaticResource NavButton}" Click="OpenWorkIncrease_Click">
+                        <Button x:Name="NavWorkIncrease" Style="{StaticResource NavButton}" Tag="WorkIncrease" Click="NavigationButton_Click">
                             <StackPanel Orientation="Horizontal"><TextBlock Text="+" Width="30" Margin="5,0,7,0" Foreground="{StaticResource MetricGold}" FontSize="18"/><TextBlock Text="İŞ ARTIŞI" FontSize="11.5" FontWeight="SemiBold" VerticalAlignment="Center"/></StackPanel>
                         </Button>
                         <Button x:Name="NavContractors" Style="{StaticResource NavButton}" Tag="Contractors" Click="NavigationButton_Click">
@@ -318,6 +318,7 @@
   </StackPanel>
  </ScrollViewer>
 </Grid>
+<Grid x:Name="ContractChangePanel" Visibility="Collapsed"><ContentControl x:Name="ContractChangeHost" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"/></Grid>
 <!-- İhale / Sözleşme -->
                         <Grid x:Name="ContractPanel" Visibility="Collapsed">
     <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="0,0,4,0">
@@ -552,10 +553,22 @@
                                                             <Setter Property="Margin" Value="0"/>
                                                             <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
                                                             <Setter Property="VerticalContentAlignment" Value="Center"/>
+                                                            <Setter Property="Template">
+                                                                <Setter.Value>
+                                                                    <ControlTemplate TargetType="ListBoxItem">
+                                                                        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                                                                            <ContentPresenter HorizontalAlignment="Stretch" VerticalAlignment="Center"/>
+                                                                        </Border>
+                                                                    </ControlTemplate>
+                                                                </Setter.Value>
+                                                            </Setter>
                                                             <Style.Triggers>
+                                                                <Trigger Property="IsMouseOver" Value="True">
+                                                                    <Setter Property="Background" Value="#173C56"/>
+                                                                </Trigger>
                                                                 <Trigger Property="IsSelected" Value="True">
-                                                                    <Setter Property="Background" Value="#A8D8F2"/>
-                                                                    <Setter Property="Foreground" Value="#08223A"/>
+                                                                    <Setter Property="Background" Value="#245675"/>
+                                                                    <Setter Property="Foreground" Value="#FFFFFF"/>
                                                                 </Trigger>
                                                             </Style.Triggers>
                                                         </Style>
@@ -585,7 +598,7 @@
                                                                                     <Setter Property="Text" Value="FİYAT EKSİK"/>
                                                                                     <Setter Property="Foreground" Value="#FF9B9B"/>
                                                                                 </DataTrigger>
-                                                                            <DataTrigger Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True"><Setter Property="Foreground" Value="#08223A"/></DataTrigger></Style.Triggers>
+                                                                            <DataTrigger Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True"><Setter Property="Foreground" Value="#FFFFFF"/></DataTrigger></Style.Triggers>
                                                                         </Style>
                                                                     </TextBlock.Style>
                                                                 </TextBlock>
@@ -767,7 +780,7 @@
                                                             <DataGrid.Columns>
 
                                                                 
-                                                                <DataGridTemplateColumn Header="İş artışı" Width="235"><DataGridTemplateColumn.CellTemplate><DataTemplate><Button Content="{Binding PeriodChangeButtonText}" ToolTip="{Binding PeriodSummary}" Tag="{Binding}" Click="HybridPeriodChange_Click" Padding="5,2">
+                                                                <DataGridTemplateColumn Header="İş artışı" SortMemberPath="WorkIncreasePlan" Width="235"><DataGridTemplateColumn.CellTemplate><DataTemplate><Button Content="{Binding PeriodChangeButtonText}" ToolTip="{Binding PeriodSummary}" Tag="{Binding}" Click="HybridPeriodChange_Click" Padding="5,2">
                                     <Button.Style><Style TargetType="Button" BasedOn="{StaticResource SecondaryButton}"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers>
                                         <DataTrigger Binding="{Binding HasWorkIncreasePlan}" Value="True"><Setter Property="Visibility" Value="Visible"/></DataTrigger>
                                         <DataTrigger Binding="{Binding HasPendingWorkIncrease}" Value="True"><Setter Property="Background" Value="#815400"/><Setter Property="Foreground" Value="White"/><Setter Property="FontWeight" Value="Bold"/></DataTrigger>
@@ -1143,6 +1156,7 @@
                         </Style>
                     </WrapPanel.Resources>
                     <Button x:Name="HistoryEditButton" Content="Düzenle" Click="EditHistoryButton_Click" Style="{StaticResource HistorySelectionAction}" MinWidth="85"/>
+                    <Button Content="Tümünü sil" Click="DeleteTenderData_Click" Style="{StaticResource SecondaryButton}" Height="36" Margin="0,0,8,6" MinWidth="100" ToolTip="Seçilen ihalenin yalnızca hesaplanmış hakedişlerini siler."/>
                     <Button x:Name="HistoryDeleteButton" Content="Seçilenleri sil" Click="DeleteHistoryButton_Click" Style="{StaticResource HistorySelectionAction}" MinWidth="60"/>
                     <Button x:Name="HistoryCalculationButton" Content="Hesaplamayı Görüntüle" Click="ViewHistoryCalculationButton_Click" Style="{StaticResource HistorySelectionAction}" MinWidth="180"/>
                     <Button x:Name="HistoryFolderButton" Content="Klasör" Click="OpenHistoryFolderButton_Click" Style="{StaticResource HistorySelectionAction}" MinWidth="85"/>
@@ -1182,6 +1196,7 @@
     <Border Grid.Row="2" Style="{StaticResource CardCompact}" Margin="0,8,0,0"><StackPanel>
         <WrapPanel x:Name="ArchiveActionsPanel">
             <WrapPanel.Resources><Style x:Key="ArchiveSelectionAction" TargetType="Button" BasedOn="{StaticResource SecondaryButton}"><Setter Property="Height" Value="36"/><Setter Property="Margin" Value="0,0,8,6"/><Setter Property="Tag" Value="{Binding SelectedItem, ElementName=ArchiveItemsControl}"/><Style.Triggers><DataTrigger Binding="{Binding SelectedItem, ElementName=ArchiveItemsControl}" Value="{x:Null}"><Setter Property="IsEnabled" Value="False"/></DataTrigger></Style.Triggers></Style><Style x:Key="ArchiveReadableSelectionAction" TargetType="Button" BasedOn="{StaticResource ArchiveSelectionAction}"><Style.Triggers><DataTrigger Binding="{Binding SelectedItem.IsReadable, ElementName=ArchiveItemsControl}" Value="False"><Setter Property="IsEnabled" Value="False"/></DataTrigger></Style.Triggers></Style></WrapPanel.Resources>
+            <Button Content="Tümünü sil" Click="DeleteTenderData_Click" Style="{StaticResource SecondaryButton}" Height="36" Margin="0,0,8,6" MinWidth="100" ToolTip="Seçilen ihalenin yalnızca hesaplanmış hakedişlerini siler."/>
             <Button x:Name="ArchiveLoadButton" Content="ÇAĞIR" Click="LoadArchiveButton_Click" Style="{StaticResource ArchiveReadableSelectionAction}" MinWidth="105"/>
             <Button x:Name="ArchiveEditButton" Content="DÜZENLE" Click="EditArchiveButton_Click" Style="{StaticResource ArchiveReadableSelectionAction}" MinWidth="105"/>
             <Button x:Name="ArchiveFolderButton" Content="KLASÖRÜ AÇ" Click="OpenArchiveFolderButton_Click" Style="{StaticResource ArchiveSelectionAction}" MinWidth="140"/>

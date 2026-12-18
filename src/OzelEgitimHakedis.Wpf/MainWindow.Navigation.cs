@@ -28,6 +28,20 @@ public partial class MainWindow
 
         HomePanel.Visibility = page == "Home" ? Visibility.Visible : Visibility.Collapsed;
         CalculationTracePanel.Visibility = page == "Trace" ? Visibility.Visible : Visibility.Collapsed;
+        ContractChangePanel.Visibility = page is "TimeExtension" or "WorkIncrease" ? Visibility.Visible : Visibility.Collapsed;
+        if (page is "TimeExtension" or "WorkIncrease")
+        {
+            if (!Equals(ContractChangeHost.Tag, page))
+            {
+                ContractChangeHost.Content = Workspace.CreateContractChangePage(page == "WorkIncrease");
+                ContractChangeHost.Tag = page;
+            }
+        }
+        else
+        {
+            ContractChangeHost.Content = null;
+            ContractChangeHost.Tag = null;
+        }
         ContractPanel.Visibility = page == "Contract" ? Visibility.Visible : Visibility.Collapsed;
         ProgressPanel.Visibility = page == "Progress" ? Visibility.Visible : Visibility.Collapsed;
         LinesPanel.Visibility = page == "Lines" ? Visibility.Visible : Visibility.Collapsed;
@@ -43,12 +57,14 @@ public partial class MainWindow
         SignatoriesPanel.Visibility = page == "Signatories" ? Visibility.Visible : Visibility.Collapsed;
         CalculationConstantsPanel.Visibility = page == "Constants" ? Visibility.Visible : Visibility.Collapsed;
         PlaceholderPanel.Visibility = page is "Home" or "Contract" or "Progress" or "Lines" or "Contractors"
-            or "History" or "Archives" or "Summary" or "Reports" or "Acceptance" or "Settings" or "Signatories" or "Constants" or "Trace"
+            or "History" or "Archives" or "Summary" or "Reports" or "Acceptance" or "Settings" or "Signatories" or "Constants" or "Trace" or "TimeExtension" or "WorkIncrease"
             ? Visibility.Collapsed
             : Visibility.Visible;
 
         var module = page switch
         {
+            "TimeExtension" => "Süre Uzatımı",
+            "WorkIncrease" => "İş Artışı",
             "Contract" => "İhale / Sözleşme",
             "Progress" => "Hakediş Oluştur",
             "Lines" => "Hatlar",
@@ -83,7 +99,7 @@ public partial class MainWindow
         foreach (var button in new[]
         {
             NavHome, NavContract, NavSignatories, NavContractors, NavLines,
-            NavProgress, NavReports, NavHistory, NavSettings
+            NavProgress, NavReports, NavHistory, NavSettings, NavTimeExtension, NavWorkIncrease
         })
         {
             var buttonPage = button.Tag?.ToString();

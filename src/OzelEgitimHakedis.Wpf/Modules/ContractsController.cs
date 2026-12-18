@@ -197,7 +197,8 @@ internal sealed class ContractsController
             archivePaymentPeriods.Add(currentPaymentPeriod);
 
         if (startDate.HasValue && endDate.HasValue && archivePaymentPeriods.Any(paymentPeriod =>
-                paymentPeriod < startDate || paymentPeriod > endDate))
+                paymentPeriod < startDate || paymentPeriod > ProgressPaymentMonthService.EffectiveContractEnd(
+                    archive.Contract with { EndDate = endDate.Value })))
         {
             errors.Add(StartDatePicker);
             errors.Add(EndDatePicker);
@@ -674,7 +675,7 @@ internal sealed class ContractsController
                 .ToArray();
 
             if (affectedPaymentPeriods.Any(period =>
-                    period < proposedContract.StartDate || period > proposedContract.EndDate))
+                    period < proposedContract.StartDate || period > ProgressPaymentMonthService.EffectiveContractEnd(proposedContract)))
             {
                 ShowContractValidation(
                     "Sözleşme tarih aralığı bu sözleşmeye bağlı mevcut hakediş dönemlerini kapsamalıdır. " +

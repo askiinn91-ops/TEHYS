@@ -8,7 +8,8 @@ public sealed record OehsApplicationData(
     IReadOnlyList<ContractDraftData>? Contracts = null,
     ProgressPaymentCalculationConstants? CalculationConstants = null,
     IReadOnlyList<ProgressPaymentCalculationConstantsChange>? CalculationConstantsHistory = null,
-    IReadOnlyList<HybridPaymentDraftData>? HybridPaymentDrafts = null)
+    IReadOnlyList<HybridPaymentDraftData>? HybridPaymentDrafts = null,
+    IReadOnlyList<WorkIncreaseRecord>? WorkIncreases = null)
 {
     public static OehsApplicationData Empty =>
         new(
@@ -18,8 +19,31 @@ public sealed record OehsApplicationData(
             Array.Empty<ProgressPaymentHistoryData>(),
             Array.Empty<ContractDraftData>(),
             CalculationConstants: null,
-            CalculationConstantsHistory: Array.Empty<ProgressPaymentCalculationConstantsChange>());
+            CalculationConstantsHistory: Array.Empty<ProgressPaymentCalculationConstantsChange>(),
+            WorkIncreases: Array.Empty<WorkIncreaseRecord>());
 }
+
+public sealed record ContractTimeExtension(
+    DateOnly ApprovalDate,
+    string ApprovalNumber,
+    int DurationDays,
+    DateOnly? ExtendedEndDate = null);
+
+public sealed record WorkIncreaseRecord(
+    Guid Id,
+    TransportationProgramType ProgramType,
+    string TenderNumber,
+    string ContractNumber,
+    string ContractorTaxOrIdentityNumber,
+    string RouteNumber,
+    string RouteName,
+    DateOnly ApprovalDate,
+    string ApprovalNumber,
+    decimal NewDailyPrice,
+    decimal AnnualIncreaseAmount,
+    DateOnly EffectiveDate,
+    DateTime CreatedAt = default,
+    decimal? PreviousDailyPrice = null);
 
 public sealed record ContractDraftData(
     string TenderNumber,
@@ -36,7 +60,8 @@ public sealed record ContractDraftData(
     string BankAccountNumber = "",
     int ContractWorkDays = 0,
     decimal TransportDailyPrice = 0m,
-    TransportationProgramType ProgramType = TransportationProgramType.SpecialEducation)
+    TransportationProgramType ProgramType = TransportationProgramType.SpecialEducation,
+    ContractTimeExtension? TimeExtension = null)
 {
     public string ProgramDisplayText => ProgramType == TransportationProgramType.BasicOrSecondary
         ? "Temel Eğitim/Ortaöğretim Taşıma" : "Özel Eğitim Taşıma";

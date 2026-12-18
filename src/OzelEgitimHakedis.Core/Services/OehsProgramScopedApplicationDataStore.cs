@@ -103,7 +103,9 @@ public sealed class OehsProgramScopedApplicationDataStore
             source.CalculationConstants,
             source.CalculationConstantsHistory ?? Array.Empty<ProgressPaymentCalculationConstantsChange>(),
             (source.HybridPaymentDrafts ?? Array.Empty<HybridPaymentDraftData>())
-                .Where(x => x.Input.ProgramType == programType).ToArray());
+                .Where(x => x.Input.ProgramType == programType).ToArray(),
+            (source.WorkIncreases ?? Array.Empty<WorkIncreaseRecord>())
+                .Where(x => x.ProgramType == programType).ToArray());
     }
 
     private void CommitPair(string stagedSpecial, string stagedBasic)
@@ -184,7 +186,10 @@ public sealed class OehsProgramScopedApplicationDataStore
                 : basic.CalculationConstantsHistory,
             (special.HybridPaymentDrafts ?? Array.Empty<HybridPaymentDraftData>())
                 .Concat(basic.HybridPaymentDrafts ?? Array.Empty<HybridPaymentDraftData>())
-                .DistinctBy(x => (x.RouteKey, x.PeriodMonth, x.Input.ProgramType)).ToArray());
+                .DistinctBy(x => (x.RouteKey, x.PeriodMonth, x.Input.ProgramType)).ToArray(),
+            (special.WorkIncreases ?? Array.Empty<WorkIncreaseRecord>())
+                .Concat(basic.WorkIncreases ?? Array.Empty<WorkIncreaseRecord>())
+                .DistinctBy(x => $"{x.Id:N}|{x.ProgramType}").ToArray());
     }
 
     private static bool ExistsOrBackup(string path) =>

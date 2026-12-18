@@ -1219,7 +1219,9 @@ public sealed partial class HakedisCreateHybridUiContractTests
         var menu=NamedElement(doc,"NavContract").Parent!;
         var names=menu.Elements().Where(e=>e.Name.LocalName=="Button").Select(e=>(string?)e.Attribute(XamlNamespace+"Name")).ToArray();
         Assert.Equal(Array.IndexOf(names,"NavContract")+1,Array.IndexOf(names,"NavSignatories"));
-        Assert.Equal(Array.IndexOf(names,"NavSignatories")+1,Array.IndexOf(names,"NavContractors"));
+        Assert.Equal(Array.IndexOf(names,"NavSignatories")+1,Array.IndexOf(names,"NavTimeExtension"));
+        Assert.Equal(Array.IndexOf(names,"NavTimeExtension")+1,Array.IndexOf(names,"NavWorkIncrease"));
+        Assert.Equal(Array.IndexOf(names,"NavWorkIncrease")+1,Array.IndexOf(names,"NavContractors"));
         Assert.Equal(Array.IndexOf(names,"NavProgress")+1,Array.IndexOf(names,"NavReports"));
         Assert.DoesNotContain("NavSummary",names);Assert.DoesNotContain("NavAcceptance",names);
         Assert.Equal("NavReports",(string?)NamedElement(doc,"NavProgress").ElementsAfterSelf().First().Attribute(XamlNamespace+"Name"));

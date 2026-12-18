@@ -1,45 +1,47 @@
 using System.Windows;
 using System.Windows.Controls;
 using OzelEgitimHakedis.Core.Models;
+using OzelEgitimHakedis.Core.Services;
 using static OzelEgitimHakedis.Wpf.WorkspaceModels;
 
 namespace OzelEgitimHakedis.Wpf;
 
 internal sealed partial class WorkspacePresenter
 {
-    internal void OpenContractChange(bool increase)
+    internal void DeleteTenderData() => _records.DeleteTenderData();
+
+    internal ContractChangePage CreateContractChangePage(bool increase)
+        => new(increase, State._contracts,
+            contract => State._routes.Where(r => ContractSelectionPolicy.IsRouteForContract(
+                State._contracts, WorkspaceIdentity.ToCoreRoute(r), contract)).ToArray(),
+            State.Session.WorkIncreases, SaveContractChange);
+
+    private bool SaveContractChange(ContractDraftData contract, WorkIncreaseRecord? increase, ContractTimeExtension? extension)
     {
-        if (State.IsArchiveEditing)
+        if (State.IsArchiveEditing) return false;
+        if (increase is not null)
         {
-            NightMessageBox.Show("Önce arşiv düzeltmesini tamamlayın veya iptal edin.", "TEHYS", MessageBoxButton.OK, MessageBoxImage.Information);
-            return;
-        }
-        if (State._contracts.Count == 0)
-        {
-            NightMessageBox.Show("Önce bir ihale kaydı oluşturun.", "TEHYS", MessageBoxButton.OK, MessageBoxImage.Information);
-            return;
-        }
-        var picker = new ContractChangeSelectionWindow(State._contracts, increase) { Owner = _view };
-        if (picker.ShowDialog() != true || picker.SelectedContract is not { } contract) return;
-        var routes = State._routes.Where(r => ContractSelectionPolicy.IsRouteForContract(
-            State._contracts, WorkspaceIdentity.ToCoreRoute(r), contract)).ToArray();
-        if (increase && routes.Length == 0)
-        {
-            NightMessageBox.Show("Bu ihaleye bağlı hat bulunamadı.", "TEHYS", MessageBoxButton.OK, MessageBoxImage.Information);
-            return;
-        }
-        var dialog = new ContractChangeWindow(contract, increase ? routes : null, State.Session.WorkIncreases) { Owner = _view };
-        if (dialog.ShowDialog() != true) return;
-        if (increase && dialog.Increase is { } item)
-        {
-            State.Session.WorkIncreases.Add(item);
-            if (!_data.SavePersistedData()) State.Session.WorkIncreases.Remove(item);
-            return;
+            var route = State._routes.Select(WorkspaceIdentity.ToCoreRoute)
+                .Where(r => ContractSelectionPolicy.IsRouteForContract(State._contracts, r, contract))
+                .FirstOrDefault(r => WorkIncreasePeriodService.Matches(r, increase));
+            if (route is null) return false;
+            increase = increase with { PreviousDailyPrice = WorkIncreasePeriodService.PreviousPrice(
+                route, increase, State.Session.WorkIncreases, State._progressHistory, State.Session.SavedDrafts) };
+            State.Session.WorkIncreases.Add(increase);
+            if (_data.SavePersistedData(false)) return true;
+            State.Session.WorkIncreases.Remove(increase);
+            return false;
         }
         var index = State._contracts.IndexOf(contract);
-        if (index < 0) return;
-        State._contracts[index] = contract with { TimeExtension = dialog.Extension };
-        if (!_data.SavePersistedData()) State._contracts[index] = contract;
+        if (index < 0) return false;
+        State._contracts[index] = contract with { TimeExtension = extension };
+        if (_data.SavePersistedData(false))
+        {
+            _notifications.Publish(WorkspaceChange.ContractCommitted);
+            return true;
+        }
+        State._contracts[index] = contract;
+        return false;
     }
 
     internal void TotalPaymentAdjustment_Click() => _payment.EditTotalPaymentAdjustment();
