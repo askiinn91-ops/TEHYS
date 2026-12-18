@@ -136,7 +136,7 @@ internal sealed class DataController
     internal OehsApplicationData SnapshotData() => new(GetSelectedContract(),
         _routes.Select(ToCoreRoute).ToArray(),_contractors.Select(c=>new Contractor(c.Name,c.TaxOrIdentityNumber,
             c.Address,c.Phone,c.Email,c.BankAccountNumber,c.ContactPerson,c.ProgramType,c.VatExempt)).ToArray(),
-        _progressHistory.ToArray(),_contracts.ToArray(),_calculationConstants,_calculationConstantsHistory.ToArray(),SavedHybridPaymentDrafts.ToArray());
+        _progressHistory.ToArray(),_contracts.ToArray(),_calculationConstants,_calculationConstantsHistory.ToArray(),SavedHybridPaymentDrafts.ToArray(),Session.WorkIncreases.ToArray());
 
 
     internal IReadOnlyList<PaymentIssue> PaymentIssues(ProgressPaymentHistoryData payment)

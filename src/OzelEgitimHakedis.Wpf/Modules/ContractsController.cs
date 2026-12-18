@@ -1,4 +1,4 @@
-﻿using Microsoft.Win32;
+using Microsoft.Win32;
 using OzelEgitimHakedis.Core.Models;
 using OzelEgitimHakedis.Core.Services;
 using OzelEgitimHakedis.Wpf.Modules;
@@ -636,7 +636,8 @@ internal sealed class ContractsController
             oldContract?.ProgramType ??
                 (TryGetSelectedTransportationProgramType(out var selectedProgramType)
                     ? selectedProgramType
-                    : throw new InvalidOperationException("Yeni sözleşme için taşıma programı seçilmelidir.")));
+                    : throw new InvalidOperationException("Yeni sözleşme için taşıma programı seçilmelidir.")),
+            oldContract?.TimeExtension);
 
         var duplicateTarget = _contracts.FirstOrDefault(x =>
             string.Equals(

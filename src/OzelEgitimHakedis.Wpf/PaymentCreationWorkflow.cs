@@ -21,7 +21,7 @@ internal static class PaymentCreationWorkflow
         var routes = requests.Select(x => x.Route).ToArray();
         var history = data.ProgressPayments ?? Array.Empty<ProgressPaymentHistoryData>();
         var selectedPeriod = ProgressPaymentMonthService.FindForPeriod(
-            ProgressPaymentMonthService.BuildOptions(contract.StartDate, contract.EndDate), periodDate);
+            ProgressPaymentMonthService.BuildPaymentPeriodOptions(contract), periodDate);
         if (selectedPeriod is null)
             return new(Array.Empty<ProgressPaymentHistoryData>(), new[]{"SeÃ§ilen ay sÃ¶zleÅŸme tarih aralÄ±ÄŸÄ±nda deÄŸil; hakediÅŸ kaydÄ± oluÅŸturulmadÄ±."});
         var requestNames = requests.ToDictionary(x => RouteKey(x.Route), x => x.ContractorName, StringComparer.Ordinal);
@@ -111,7 +111,7 @@ internal static class PaymentCreationWorkflow
                 hasGuide ? row.GuideDailyPrice : 0m,
                 hasGuide ? row.GuideDiscountAmount : 0m,
                 hasGuide ? row.GuidePriceDifference : 0m,
-                contract.ProgramType, row.TransportPeriods, hasGuide ? row.GuidePeriods : null, row.HasPeriodChanges);
+                contract.ProgramType, row.TransportPeriods, hasGuide ? row.GuidePeriods : null, row.HasPeriodChanges, row.ManualDeductions, row.ConfirmedWorkIncreaseKey);
 
             // Period arrays are supplied by the editor adapter unchanged.
             var calculation = ProgressPaymentCalculator.Calculate(input, constants);

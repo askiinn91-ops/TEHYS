@@ -1,4 +1,4 @@
-﻿using Microsoft.Win32;
+using Microsoft.Win32;
 using OzelEgitimHakedis.Core.Models;
 using OzelEgitimHakedis.Core.Services;
 using OzelEgitimHakedis.Wpf.Modules;
@@ -548,37 +548,43 @@ internal sealed class RecordsController
 
     internal void DeleteHistoryButton_Click(object sender, RoutedEventArgs e)
     {
-        if (sender is not Button { Tag: HistoryRow row }) return;
-        var item = ChooseHistoryMember(row);
-        if (item is null) return;
+        var rows = HistoryItemsControl.SelectedItems.OfType<HistoryRow>().ToArray();
+        var candidates = rows.Select(GetHistoryItemFromRow).Where(p => p is not null)
+            .SelectMany(p => GetOutputBatchPayments(p!))
+            .DistinctBy(p => (p.Id, p.Input.ProgramType))
+            .OrderBy(p => p.PeriodDate).ThenBy(p => p.RouteName, StringComparer.CurrentCulture)
+            .ToArray();
+        if (candidates.Length == 0) return;
 
-        var title = item.ProgressPaymentNumber.HasValue
-            ? $"Hakediş No {item.ProgressPaymentNumber.Value}"
-            : "Hakediş Hesaplama";
+        var selection = new HistoryDeleteSelectionWindow(candidates) { Owner = View };
+        if (selection.ShowDialog() != true) return;
+        var selected = selection.SelectedPayments;
+        if (selected.Count == 0) return;
         var result = NightMessageBox.Show(
-            $"{title} kaydı silinsin mi? Bu işlem geri alınamaz.",
-            "Hakediş Kaydını Sil", MessageBoxButton.YesNo, MessageBoxImage.Warning);
+            $"{selected.Count} hakediş kaydı silinsin mi? Bu işlem geri alınamaz. Arşiv revizyonları korunur.",
+            "Hakediş Kayıtlarını Sil", MessageBoxButton.YesNo, MessageBoxImage.Warning);
         if (result != MessageBoxResult.Yes) return;
 
-        var index = _progressHistory.IndexOf(item);
+        var before = _progressHistory.ToArray();
         var previousEditingHistoryId = _editingHistoryId;
-        if (index < 0) return;
-
-        _progressHistory.RemoveAt(index);
-        if (_editingHistoryId == item.Id) _editingHistoryId = null;
+        var keys = selected.Select(p => (p.Id, p.Input.ProgramType)).ToHashSet();
+        foreach (var item in before.Where(p => keys.Contains((p.Id, p.Input.ProgramType))))
+            _progressHistory.Remove(item);
+        if (_editingHistoryId is Guid editingId && selected.Any(p => p.Id == editingId))
+            _editingHistoryId = null;
 
         if (!SavePersistedData())
         {
-            _progressHistory.Insert(index, item);
+            _progressHistory.Clear();
+            foreach (var item in before) _progressHistory.Add(item);
             _editingHistoryId = previousEditingHistoryId;
             RefreshViewsAfterPersistenceRollback();
-            CalculationStatusTextBlock.Text =
-                "Hakediş silinmedi: disk kaydı başarısız oldu; kayıt tekrar listeye alındı.";
+            CalculationStatusTextBlock.Text = "Kayıtlar silinmedi. Veriler eski durumuna döndürüldü.";
             return;
         }
 
         RefreshViews(ScreenRegion.History, ScreenRegion.Summary, ScreenRegion.Reports, ScreenRegion.HomeSummary, ScreenRegion.Acceptance);
-        CalculationStatusTextBlock.Text = $"{title} kaydı silindi.";
+        CalculationStatusTextBlock.Text = $"{selected.Count} hakediş kaydı silindi.";
     }
 
 

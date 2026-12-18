@@ -1,4 +1,4 @@
-﻿using System.Collections.ObjectModel;
+using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Globalization;
 using System.Windows;
@@ -36,6 +36,7 @@ internal sealed class PaymentPeriodEntry : INotifyPropertyChanged
 internal sealed class PaymentPeriodChangeWindow : Window
 {
     private readonly ProgressPaymentInput _original;
+    private readonly IReadOnlyList<PaymentRatePeriod>? _expectedTransport;
     private readonly ProgressPaymentMonthOption _period;
     private readonly ProgressPaymentCalculationConstants _constants;
     private readonly TextBlock _error = new() { Foreground=Brushes.OrangeRed,TextWrapping=TextWrapping.Wrap, Margin=new Thickness(0,8,0,8) };
@@ -46,9 +47,9 @@ internal sealed class PaymentPeriodChangeWindow : Window
     public ProgressPaymentInput? ResultInput { get; private set; }
 
     public PaymentPeriodChangeWindow(ProgressPaymentInput input, ProgressPaymentMonthOption period, string routeTitle,
-        ProgressPaymentCalculationConstants? constants = null)
+        ProgressPaymentCalculationConstants? constants = null, IReadOnlyList<PaymentRatePeriod>? expectedTransport = null)
     {
-        _original=input; _period=period; _constants=constants??ProgressPaymentCalculationConstants.Defaults;
+        _expectedTransport=expectedTransport; _original=input; _period=period; _constants=constants??ProgressPaymentCalculationConstants.Defaults;
         Title="Dönem içi değişiklik — "+routeTitle; Width=920; Height=710; MinWidth=650; MinHeight=480;
         MaxHeight=Math.Max(480,SystemParameters.WorkArea.Height-40); MaxWidth=Math.Max(650,SystemParameters.WorkArea.Width-40);
         WindowStartupLocation=WindowStartupLocation.CenterOwner; Background=new SolidColorBrush(Color.FromRgb(8,35,59));
@@ -144,6 +145,8 @@ internal sealed class PaymentPeriodChangeWindow : Window
             if(!grid.CommitEdit(DataGridEditingUnit.Cell,true)||!grid.CommitEdit(DataGridEditingUnit.Row,true))return false;
         if(!Read(TransportRows,out var transport)||(_original.ProgramType==TransportationProgramType.SpecialEducation&&!Read(GuideRows,out _)))
         {_error.Text="Gün, günlük fiyat ve fiyat farkını kontrol edin. Gün ve günlük fiyat negatif olamaz.";return false;}
+        if (_expectedTransport is not null && !transport.Select(p => p.DailyPrice).SequenceEqual(_expectedTransport.Select(p => p.DailyPrice)))
+        { _error.Text="İş artışı fiyatlarını ve bölüm sırasını koruyun. Her bölümün çalışma gününü girin."; return false; }
         Read(GuideRows,out var guide);
         try
         {

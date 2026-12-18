@@ -24,7 +24,7 @@ using static OzelEgitimHakedis.Wpf.WorkspaceIdentity;
 using static OzelEgitimHakedis.Wpf.WorkspaceModels;
 using static OzelEgitimHakedis.Wpf.WorkspaceMoney;
 namespace OzelEgitimHakedis.Wpf;
-internal sealed class WorkspacePresenter
+internal sealed partial class WorkspacePresenter
 {
     private readonly ArchiveActionsController _archives;
     private readonly MainWindow _view;

@@ -1,4 +1,4 @@
-﻿using Microsoft.Win32;
+using Microsoft.Win32;
 using OzelEgitimHakedis.Core.Models;
 using OzelEgitimHakedis.Core.Services;
 using OzelEgitimHakedis.Wpf.Modules;
@@ -355,7 +355,10 @@ internal sealed class RoutesController
         ClearRouteValidationVisuals();
         var contract = RouteTenderListBox.SelectedItem as ContractDraftData;
         var contractor = RouteContractorListBox.SelectedItem as ContractorDraft;
-        var routeNumber = RouteNumberTextBox.Text.Trim();
+        // Keep the existing identity for edits and allocate an internal number for new routes.
+        var routeNumber = _editingRoute?.RouteNumber ??
+            (!string.IsNullOrWhiteSpace(RouteNumberTextBox.Text) ? RouteNumberTextBox.Text.Trim() : NextInternalRouteNumber(contract));
+        RouteNumberTextBox.Text = routeNumber;
         var routeName = RouteNameTextBox.Text.Trim();
         var errors = new List<string>();
 
@@ -876,4 +879,14 @@ internal void ResetRoutePresentation()
     internal void ClearArchivedRouteInputs() { _editingRoute=null;RouteNumberTextBox.Clear();RouteNameTextBox.Clear();RouteGuideDailyPriceTextBox.Clear();ClearRouteValidationVisuals();
 RouteStatusTextBlock.Text="Arşiv hattı güncellendi; giriş alanları temizlendi."; }
     internal IEnumerable<string?> ReadOpenDefinitionFields()=>new[]{RouteNumberTextBox.Text,RouteNameTextBox.Text};
+    private string NextInternalRouteNumber(ContractDraftData? contract)
+    {
+        var used = _routes.Where(r => contract is null ||
+            (r.ProgramType == contract.ProgramType && string.Equals(r.TenderNumber, contract.TenderNumber, StringComparison.OrdinalIgnoreCase)))
+            .Select(r => r.RouteNumber).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var number = 1;
+        while (used.Contains(number.ToString(CultureInfo.InvariantCulture))) number++;
+        return number.ToString(CultureInfo.InvariantCulture);
+    }
+
 }

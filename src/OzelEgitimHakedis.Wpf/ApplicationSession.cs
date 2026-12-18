@@ -14,6 +14,7 @@ internal sealed class ApplicationSession<TRoute, TContractor>
     public ObservableCollection<ProgressPaymentHistoryData> Payments { get; } = new();
     public ProgressPaymentCalculationConstants Constants { get; set; } = ProgressPaymentCalculationConstants.Defaults;
     public List<ProgressPaymentCalculationConstantsChange> ConstantsHistory { get; set; } = new();
+    public List<WorkIncreaseRecord> WorkIncreases { get; set; } = new();
     public List<HybridPaymentDraftData> SavedDrafts { get; set; } = new();
     public OehsProgramScopedApplicationDataStore Store { get; set; } = new();
     public bool LoadFailed { get; set; }
@@ -28,6 +29,7 @@ internal sealed class ApplicationSession<TRoute, TContractor>
                 throw new OehsApplicationDataStoreException(
                     "Kaydedilmiş hesaplama sabitleri geçersiz. Güvenlik nedeniyle kayıt ve hesaplama durduruldu: " + error,
                     new InvalidDataException(error));
+            WorkIncreases = (data.WorkIncreases ?? Array.Empty<WorkIncreaseRecord>()).ToList();
             Constants = constants;
             ConstantsHistory = (data.CalculationConstantsHistory ?? Array.Empty<ProgressPaymentCalculationConstantsChange>()).ToList();
             SavedDrafts = (data.HybridPaymentDrafts ?? Array.Empty<HybridPaymentDraftData>()).ToList();
@@ -40,7 +42,7 @@ internal sealed class ApplicationSession<TRoute, TContractor>
     public OehsApplicationData Capture(ContractDraftData? activeContract,
         Func<TRoute, RouteData> route, Func<TContractor, Contractor> contractor) => new(
             activeContract, Routes.Select(route).ToArray(), Contractors.Select(contractor).ToArray(),
-            Payments.ToArray(), Contracts.ToArray(), Constants, ConstantsHistory.ToArray(), SavedDrafts.ToArray());
+            Payments.ToArray(), Contracts.ToArray(), Constants, ConstantsHistory.ToArray(), SavedDrafts.ToArray(), WorkIncreases.ToArray());
 
     public void Save(ContractDraftData? activeContract,
         Func<TRoute, RouteData> route, Func<TContractor, Contractor> contractor)

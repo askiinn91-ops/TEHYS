@@ -145,6 +145,12 @@
                             </StackPanel>
                         </Button>
 <Button x:Name="NavSignatories" Style="{StaticResource NavButton}" Tag="Signatories" Click="NavigationButton_Click"><StackPanel Orientation="Horizontal"><Viewbox Width="20" Height="20" Margin="5,0,17,0" VerticalAlignment="Center"><Path Width="24" Height="24" Data="M4,16 L4,21 L9,21 L21,9 L16,4 Z M14,6 L19,11" Stroke="{StaticResource MetricGold}" StrokeThickness="1.7" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/></Viewbox><TextBlock Text="RESMÎ BELGE İMZACILARI" Width="120" TextWrapping="Wrap" FontSize="10.5" FontWeight="SemiBold"/></StackPanel></Button>
+                        <Button x:Name="NavTimeExtension" Style="{StaticResource NavButton}" Click="OpenTimeExtension_Click">
+                            <StackPanel Orientation="Horizontal"><TextBlock Text="◷" Width="30" Margin="5,0,7,0" Foreground="{StaticResource MetricGold}" FontSize="18"/><TextBlock Text="SÜRE UZATIMI" FontSize="11.5" FontWeight="SemiBold" VerticalAlignment="Center"/></StackPanel>
+                        </Button>
+                        <Button x:Name="NavWorkIncrease" Style="{StaticResource NavButton}" Click="OpenWorkIncrease_Click">
+                            <StackPanel Orientation="Horizontal"><TextBlock Text="+" Width="30" Margin="5,0,7,0" Foreground="{StaticResource MetricGold}" FontSize="18"/><TextBlock Text="İŞ ARTIŞI" FontSize="11.5" FontWeight="SemiBold" VerticalAlignment="Center"/></StackPanel>
+                        </Button>
                         <Button x:Name="NavContractors" Style="{StaticResource NavButton}" Tag="Contractors" Click="NavigationButton_Click">
                             <StackPanel Orientation="Horizontal"><Viewbox Width="20" Height="20" Margin="5,0,17,0" VerticalAlignment="Center"><Path Width="24" Height="24" Data="M9,4 A3.5,3.5 0 1 1 8.99,4 M3,20 V18 Q3,13 9,13 Q15,13 15,18 V20 M17,5 A3,3 0 0 1 17,11 M18,14 Q22,15 22,20" Stroke="{StaticResource MetricGold}" StrokeThickness="1.7" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/></Viewbox>
                                 <TextBlock Text="YÜKLENİCİ FİRMALAR" FontSize="11.5" FontWeight="SemiBold"/>
@@ -760,8 +766,13 @@
                                                             </DataGrid.CellStyle>
                                                             <DataGrid.Columns>
 
-                                                                <DataGridTextColumn Header="Hat No" Binding="{Binding RouteNumber}" IsReadOnly="True" Width="65"/>
-                                                                <DataGridTemplateColumn Header="Dönem içi değişiklik" Width="170"><DataGridTemplateColumn.CellTemplate><DataTemplate><Button Content="{Binding PeriodChangeButtonText}" ToolTip="{Binding PeriodSummary}" Tag="{Binding}" Click="HybridPeriodChange_Click" Padding="5,2"/></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+                                                                
+                                                                <DataGridTemplateColumn Header="İş artışı" Width="235"><DataGridTemplateColumn.CellTemplate><DataTemplate><Button Content="{Binding PeriodChangeButtonText}" ToolTip="{Binding PeriodSummary}" Tag="{Binding}" Click="HybridPeriodChange_Click" Padding="5,2">
+                                    <Button.Style><Style TargetType="Button" BasedOn="{StaticResource SecondaryButton}"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers>
+                                        <DataTrigger Binding="{Binding HasWorkIncreasePlan}" Value="True"><Setter Property="Visibility" Value="Visible"/></DataTrigger>
+                                        <DataTrigger Binding="{Binding HasPendingWorkIncrease}" Value="True"><Setter Property="Background" Value="#815400"/><Setter Property="Foreground" Value="White"/><Setter Property="FontWeight" Value="Bold"/></DataTrigger>
+                                    </Style.Triggers></Style></Button.Style>
+                                </Button></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
                                                                 <DataGridTextColumn Header="Hattın Adı" Binding="{Binding RouteName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="170"/>
 <DataGridTextColumn Header="Ele Geçen" Binding="{Binding NetPayableText}" IsReadOnly="True" Width="125"/>
                                                                 <DataGridTextColumn Header="Hakediş Gün Sayısı" Binding="{Binding WorkDays, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ValidatesOnExceptions=True, NotifyOnValidationError=True}" Width="110"/>
@@ -778,7 +789,10 @@
                                                                 <DataGridTextColumn Header="Denetim Cezası" Binding="{Binding InspectionPenalty, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource TurkishMoneyConverter}, ValidatesOnExceptions=True, NotifyOnValidationError=True}" Width="105"/>
                                                             </DataGrid.Columns>
                                                         </DataGrid>
+                                                        <WrapPanel>
+                                                        <Button Content="TOPLAM KURUŞ DÜZELT" Click="TotalPaymentAdjustment_Click" Style="{StaticResource SecondaryButton}" Margin="0,8,8,0" Padding="16,6"/>
                                                         <Button x:Name="UpdateHybridRoutesButton" Content="TABLO DEĞİŞİKLİKLERİNİ KAYDET" Click="UpdateHybridRoutesButton_Click" IsEnabled="False" Style="{StaticResource ModernButton}" HorizontalAlignment="Left" Margin="0,8,0,0" Padding="16,6" ToolTip="Onayla: hat kaynak bilgilerini ve bu aya ait tablo girdilerini kaydet. Önceki resmî hakedişler değişmez."/>
+                                                        </WrapPanel>
                                                         <TextBlock x:Name="HybridSelectionSummaryTextBlock" Text="Her satır ayrı hesaplanır." Foreground="#D7AE61" TextWrapping="Wrap" FontWeight="SemiBold" Margin="0,8,0,0"/>
                                                     </StackPanel>
                                                 </Border>
@@ -856,7 +870,7 @@
                                             <TextBlock Text="İŞLEMLER" Foreground="{StaticResource Gold500Brush}" FontSize="11.5" FontWeight="Bold"/>
                                             <TextBlock Text="Girdi ve hesap özetini kontrol ettikten sonra işlemi seçin." Style="{StaticResource CardSubtitle}" Margin="0,3,0,6"/>
                                             <WrapPanel>
-                                                <Button Content="Dönem içi değişiklik" Click="HybridPeriodChange_Click" Style="{StaticResource SecondaryButton}" Margin="0,0,8,6" ToolTip="Seçili hattın taşıma ve rehber gün, fiyat ve fiyat farkı bölümlerini düzenleyin."/>
+
                                                 <Button x:Name="CalculateProgressButton" Content="HAKEDİŞ HESAPLA/KAYDET" ToolTip="Hesaplama ile seçili hatların hakedişleri doğrulanır ve başarılıysa kayıt oluşturulur. Önizleme için canlı taslak netlerini inceleyin." Click="CalculateProgressButton_Click" Style="{StaticResource ModernButton}" MinWidth="245" Margin="0,0,8,6"/>
                                                 <Button x:Name="CancelProgressEditButton" Content="DÜZENLEME İPTAL" Click="CancelProgressEditButton_Click" Style="{StaticResource SecondaryButton}" MinWidth="170" Margin="0,0,8,6" Visibility="Collapsed"/>
                                                 <Button x:Name="LiveCalculationTraceButton" Content="CANLI HESAP DÖKÜMÜ" Click="TemporaryCalculationTraceButton_Click" Style="{StaticResource SecondaryButton}" Height="33" MinWidth="185" Margin="0,0,8,6"/>
@@ -901,8 +915,8 @@
             <Grid>
                 <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
                 <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-                <StackPanel Margin="0,0,10,12"><TextBlock Text="Hat no *" Style="{StaticResource FieldLabel}" Margin="0,0,0,5"/><TextBox x:Name="RouteNumberTextBox" Height="34" Style="{StaticResource FieldTextBox}" TabIndex="2"/></StackPanel>
-                <StackPanel Grid.Column="1" Grid.ColumnSpan="2" Margin="0,0,0,12"><TextBlock x:Name="RouteNameLabel" Text="Hattın adı *" Style="{StaticResource FieldLabel}" Margin="0,0,0,5"/><TextBox x:Name="RouteNameTextBox" Height="34" Style="{StaticResource FieldTextBox}" TabIndex="3"/></StackPanel>
+                <StackPanel Visibility="Collapsed" Margin="0,0,10,12"><TextBlock Text="Hat no *" Style="{StaticResource FieldLabel}" Margin="0,0,0,5"/><TextBox x:Name="RouteNumberTextBox" Height="34" Style="{StaticResource FieldTextBox}" TabIndex="2"/></StackPanel>
+                <StackPanel Grid.Column="0" Grid.ColumnSpan="3" Margin="0,0,0,12"><TextBlock x:Name="RouteNameLabel" Text="Hattın adı *" Style="{StaticResource FieldLabel}" Margin="0,0,0,5"/><TextBox x:Name="RouteNameTextBox" Height="34" Style="{StaticResource FieldTextBox}" TabIndex="3"/></StackPanel>
                 <StackPanel Grid.Row="1" Margin="0,0,10,12"><TextBlock Text="Taşıma günlük fiyatı *" Height="34" Style="{StaticResource FieldLabel}" Margin="0,0,0,5"/><TextBox x:Name="RouteDailyPriceTextBox" Height="34" Style="{StaticResource FieldTextBox}" TabIndex="4"/></StackPanel>
                 <StackPanel x:Name="RouteGuideFieldPanel" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Margin="0,0,0,12"><TextBlock x:Name="RouteGuideDailyPriceLabel" Text="Rehber Personel Günlük Fiyat" Height="34" Style="{StaticResource FieldLabel}" Margin="0,0,0,5"/><TextBox x:Name="RouteGuideDailyPriceTextBox" Height="34" Style="{StaticResource FieldTextBox}" TabIndex="6"/></StackPanel>
                 <StackPanel Grid.Row="2" Margin="0,0,10,0"><TextBlock Text="Sözleşme bedeli *" Style="{StaticResource FieldLabel}" Margin="0,0,0,5"/><TextBox x:Name="RouteContractAmountTextBox" Height="34" Style="{StaticResource FieldTextBox}" TabIndex="7"/></StackPanel>
@@ -1052,20 +1066,55 @@
             <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center"><TextBlock Text="NET TOPLAM  " Foreground="#C5D7E7" VerticalAlignment="Center"/><TextBlock x:Name="HistoryNetTotalTextBlock" Text="0,00 ₺" Foreground="{StaticResource Gold500Brush}" FontSize="18" FontWeight="Bold"/></StackPanel>
         </Grid></Border>
     </StackPanel></ScrollViewer>
-    <Border Grid.Row="1" Style="{StaticResource Card}" Padding="8"><Grid><DataGrid x:Name="HistoryItemsControl" SizeChanged="RecordsGrid_SizeChanged" IsVisibleChanged="RecordsGrid_IsVisibleChanged" AutoGenerateColumns="False" IsReadOnly="True"
+    <Border Grid.Row="1" Style="{StaticResource Card}" Padding="8"><Grid><DataGrid x:Name="HistoryItemsControl" SizeChanged="RecordsGrid_SizeChanged" IsVisibleChanged="RecordsGrid_IsVisibleChanged" SelectionChanged="HistorySelection_Changed" AutoGenerateColumns="False" IsReadOnly="True"
                           CanUserAddRows="False" CanUserDeleteRows="False"
                           MinHeight="110" MinRowHeight="44" FontSize="12"
                           HeadersVisibility="Column" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"
                           Background="{StaticResource NightTableBrush}" Foreground="{StaticResource NightTextBrush}" RowBackground="{StaticResource NightTableBrush}" AlternatingRowBackground="{StaticResource NightTableBrush}"
-                          EnableRowVirtualization="True" SelectionMode="Single" SelectionUnit="FullRow">
+                          EnableRowVirtualization="True" SelectionMode="Extended" SelectionUnit="FullRow">
                     <DataGrid.Resources>
                         <Style x:Key="HistoryCellText" TargetType="TextBlock">
+                            <Setter Property="Foreground" Value="#F0F6FC"/>
                             <Setter Property="TextWrapping" Value="Wrap"/>
                             <Setter Property="TextTrimming" Value="None"/>
                             <Setter Property="Margin" Value="7,6"/>
                             <Setter Property="VerticalAlignment" Value="Center"/>
                         </Style>
                     </DataGrid.Resources>
+                    <DataGrid.RowStyle>
+                        <Style TargetType="DataGridRow">
+                            <Setter Property="Background" Value="#111F36"/>
+                            <Setter Property="Foreground" Value="#F0F6FC"/>
+                            <Style.Triggers>
+                                <Trigger Property="IsSelected" Value="True">
+                                    <Setter Property="Background" Value="#245675"/>
+                                    <Setter Property="Foreground" Value="#FFFFFF"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </DataGrid.RowStyle>
+                    <DataGrid.CellStyle>
+                        <Style TargetType="DataGridCell">
+                            <Setter Property="Foreground" Value="#F0F6FC"/>
+                            <Setter Property="Background" Value="Transparent"/>
+                            <Setter Property="BorderThickness" Value="0"/>
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="DataGridCell">
+                                        <Border Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+                                            <ContentPresenter VerticalAlignment="Center"/>
+                                        </Border>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                            <Style.Triggers>
+                                <Trigger Property="IsSelected" Value="True">
+                                    <Setter Property="Background" Value="#245675"/>
+                                    <Setter Property="Foreground" Value="#FFFFFF"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </DataGrid.CellStyle>
                     <DataGrid.ColumnHeaderStyle><Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource ModernDataGridHeader}">
                         <Setter Property="ContentTemplate"><Setter.Value><DataTemplate><TextBlock Text="{Binding}" TextWrapping="Wrap" Margin="5"/></DataTemplate></Setter.Value></Setter>
                     </Style></DataGrid.ColumnHeaderStyle>
@@ -1094,7 +1143,7 @@
                         </Style>
                     </WrapPanel.Resources>
                     <Button x:Name="HistoryEditButton" Content="Düzenle" Click="EditHistoryButton_Click" Style="{StaticResource HistorySelectionAction}" MinWidth="85"/>
-                    <Button x:Name="HistoryDeleteButton" Content="Sil" Click="DeleteHistoryButton_Click" Style="{StaticResource HistorySelectionAction}" MinWidth="60"/>
+                    <Button x:Name="HistoryDeleteButton" Content="Seçilenleri sil" Click="DeleteHistoryButton_Click" Style="{StaticResource HistorySelectionAction}" MinWidth="60"/>
                     <Button x:Name="HistoryCalculationButton" Content="Hesaplamayı Görüntüle" Click="ViewHistoryCalculationButton_Click" Style="{StaticResource HistorySelectionAction}" MinWidth="180"/>
                     <Button x:Name="HistoryFolderButton" Content="Klasör" Click="OpenHistoryFolderButton_Click" Style="{StaticResource HistorySelectionAction}" MinWidth="85"/>
                 </WrapPanel><TextBlock x:Name="HistoryOperationStatusTextBlock" Visibility="Collapsed" Text="İşlemler tabloda seçili hakedişe uygulanır." Foreground="#C5D7E7" FontSize="11"/></StackPanel></Border>

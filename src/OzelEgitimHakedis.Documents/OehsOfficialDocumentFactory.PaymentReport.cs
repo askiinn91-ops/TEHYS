@@ -26,7 +26,7 @@ internal static partial class OehsOfficialDocumentFactory
         var date = FormatDate(c.PeriodDate);
 
         AddText(page, "HAK EDİŞ RAPORU", x, layout.TitleTop, w, 23, 16, true, TextAlignment.Center);
-        AddCell(page, BuildWorkTitle(c, includeRouteNumber: true, includeStudentSuffix: false), x, 58, 411, 91, 16, true, TextAlignment.Left, White, new Thickness(3, 5, 3, 3));
+        AddCell(page, BuildWorkTitle(c, includeRouteNumber: false, includeStudentSuffix: false), x, 58, 411, 91, 16, true, TextAlignment.Left, White, new Thickness(3, 5, 3, 3));
         AddCell(page, $"Hakediş No : {paymentNo}", x + 411, 58, w - 411, 91, 13.3, true, TextAlignment.Center);
 
         AddCell(page, $"{date} TARİHİNE KADAR YAPILAN İŞİN", x, 149, w, 26, 13.3, true, TextAlignment.Center, White);
@@ -67,20 +67,22 @@ internal static partial class OehsOfficialDocumentFactory
             y += row.Height;
         }
 
+        static decimal Round2(decimal value) => decimal.Round(value, 2, MidpointRounding.AwayFromZero);
+        var stampTax = Round2(c.ReportStampTax ?? ProgressPaymentReportService.CalculateReportStampTax(c.Calculation, c.ProgramType, rawTransportPriceDifference));
         var deductions = new (string Key, string Label, decimal Value, double Height)[]
         {
-            ("a)", "Gelir / Kurumlar Vergisi ( E x % .. )", 0m, 28),
-            ("b)", BuildStampTaxLabel(c.Calculation), c.ReportStampTax ?? ProgressPaymentReportService.CalculateReportStampTax(c.Calculation, c.ProgramType, rawTransportPriceDifference), 28),
-            ("c)", BuildWithholdingLabel(c.Calculation, c.ProgramType), c.Calculation.Withholding, 28),
-            ("d)", "Sosyal Sigortalar Kurumu Kesintisi", c.Calculation.Deductions.SocialSecurityDebt, 28),
-            ("e)", "İdare Makinesi Kiraları", 0m, 28),
-            ("f)", "Gecikme Cezası", 0m, 28),
-            ("g)", "Avans Mahsubu", 0m, 28),
-            ("h)", "Bu Hakedişle Ödenen Fiyat Farkı\nTeminat Kesintisi", c.Calculation.AdditionalGuarantee, 32),
-            ("ı)", "Vergi Borcu", c.Calculation.Deductions.TaxDebt, 28),
-            ("j)", "İcra Borcu", 0m, 28),
-            ("k)", "Ceza ve Diğer Kesintiler", c.Calculation.Deductions.InspectionPenalty, 28),
-            ("l)", "Asgari Ücret Destek Tutarı Kesintisi", c.Calculation.Deductions.MinimumWageSupport, 28)
+            ("a)", "Gelir / Kurumlar Vergisi ( E x % .. )", Round2(c.Calculation.Deductions.IncomeTax), 28),
+            ("b)", BuildStampTaxLabel(c.Calculation), stampTax, 28),
+            ("c)", BuildWithholdingLabel(c.Calculation, c.ProgramType), Round2(c.Calculation.Withholding), 28),
+            ("d)", "Sosyal Sigortalar Kurumu Kesintisi", Round2(c.Calculation.Deductions.SocialSecurityDebt), 28),
+            ("e)", "İdare Makinesi Kiraları", Round2(c.Calculation.Deductions.EquipmentRent), 28),
+            ("f)", "Gecikme Cezası", Round2(c.Calculation.Deductions.DelayPenalty), 28),
+            ("g)", "Avans Mahsubu", Round2(c.Calculation.Deductions.AdvanceOffset), 28),
+            ("h)", "Bu Hakedişle Ödenen Fiyat Farkı\nTeminat Kesintisi", Round2(c.Calculation.AdditionalGuarantee), 32),
+            ("ı)", "Vergi Borcu", Round2(c.Calculation.Deductions.TaxDebt), 28),
+            ("j)", "İcra Borcu", Round2(c.Calculation.Deductions.EnforcementDebt), 28),
+            ("k)", "Ceza ve Diğer Kesintiler", Round2(c.Calculation.Deductions.InspectionPenalty) + Round2(c.Calculation.Deductions.Adjustment), 28),
+            ("l)", "Asgari Ücret Destek Tutarı Kesintisi", Round2(c.Calculation.Deductions.MinimumWageSupport), 28)
         };
         var deductionsHeight = deductions.Sum(d => d.Height);
         // Keep the section title vertically oriented and centered in the merged left cell.
@@ -94,13 +96,19 @@ internal static partial class OehsOfficialDocumentFactory
             y += row.Height;
         }
 
+        var reportGross = Round2(c.ReportTotals.CurrentTotal + c.Calculation.Vat);
+        var reportDeductions = c.ReportDeductions.HasValue
+            ? Round2(c.ReportDeductions.Value)
+            : deductions.Sum(d => d.Value);
+        var reportNetPayable = reportGross - reportDeductions;
+
         AddCell(page, "H", x, y, 53, 28, 13.3, true, TextAlignment.Center, ReportTotalGray);
         AddCell(page, "Kesintiler ve Mahsuplar Toplamı", x + 53, y, 358, 28, 13.3, true, TextAlignment.Left, ReportTotalGray);
-        AddCell(page, FormatMoney(c.ReportDeductions ?? ProgressPaymentReportService.CalculateReportTotalDeductions(c.Calculation, c.ProgramType, rawTransportPriceDifference)), x + 411, y, w - 411, 28, 13.3, true, TextAlignment.Right, ReportTotalGray, new Thickness(3, 2, 8, 2));
+        AddCell(page, FormatMoney(reportDeductions), x + 411, y, w - 411, 28, 13.3, true, TextAlignment.Right, ReportTotalGray, new Thickness(3, 2, 8, 2));
         y += 28;
         AddCell(page, "I", x, y, 53, 28, 13.3, true, TextAlignment.Center, ReportTotalGray);
         AddCell(page, "Yükleniciye Ödenecek Tutar  ( G - H )", x + 53, y, 358, 28, 13.3, true, TextAlignment.Left, ReportTotalGray);
-        AddCell(page, FormatMoney(c.ReportNetPayable), x + 411, y, w - 411, 28, 13.3, true, TextAlignment.Right, ReportTotalGray, new Thickness(3, 2, 8, 2));
+        AddCell(page, FormatMoney(reportNetPayable), x + 411, y, w - 411, 28, 13.3, true, TextAlignment.Right, ReportTotalGray, new Thickness(3, 2, 8, 2));
 
         // The original form includes the contractor and all signatures inside its frame.
         AddText(page, "Yüklenici", x + 12, 830, 140, 23, 13.3, true, TextAlignment.Center);

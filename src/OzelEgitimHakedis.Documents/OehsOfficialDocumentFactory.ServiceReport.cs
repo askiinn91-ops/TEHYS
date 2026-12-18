@@ -40,7 +40,8 @@ internal static partial class OehsOfficialDocumentFactory
         if (!string.IsNullOrWhiteSpace(c.WorkName)
             && !string.Equals(c.WorkName.Trim(), serviceName, StringComparison.OrdinalIgnoreCase)
             && !string.Equals(c.WorkName.Trim(), c.RouteName.Trim(), StringComparison.OrdinalIgnoreCase))
-            serviceName += "\n" + c.WorkName.Trim();
+            serviceName += "\n" + System.Text.RegularExpressions.Regex.Replace(
+                c.WorkName.Trim(), @"^\d+\s+Numaralı\s+", "", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
         AddText(page, serviceName, x + 303, 139, w - 307, 79, 9.12, false, TextAlignment.Left);
 
         var info = new (string Label, string Value)[]
@@ -87,11 +88,42 @@ internal static partial class OehsOfficialDocumentFactory
             tx += colWidths[i];
         }
         y += 42;
+        var groupedIncreases = (c.WorkIncreases ?? Array.Empty<WorkIncreaseRecord>())
+            .GroupBy(i => (i.ApprovalDate, Number: i.ApprovalNumber.Trim()))
+            .OrderBy(g => g.Key.ApprovalDate)
+            .ThenBy(g => g.Key.Number, StringComparer.Ordinal)
+            .Select(g => (
+                g.Key.ApprovalDate,
+                g.Key.Number,
+                AnnualIncreaseAmount: g.Sum(x => x.AnnualIncreaseAmount)))
+            .ToArray();
+        var runningTotal = c.ContractAmount;
         for (var row = 0; row < 6; row++)
         {
-            var values = row == 0
-                ? new[] { FormatMoney(c.ContractAmount, false), "....................", "....................", FormatMoney(c.ContractAmount, false) }
-                : new[] { "....................", "....................", "....................", "...................." };
+            string[] values;
+            if (groupedIncreases.Length == 0)
+            {
+                values = row == 0
+                    ? new[] { FormatMoney(c.ContractAmount, false), "....................", "....................", FormatMoney(c.ContractAmount, false) }
+                    : new[] { "....................", "....................", "....................", "...................." };
+            }
+            else if (row < groupedIncreases.Length)
+            {
+                var inc = groupedIncreases[row];
+                var baseAmount = row == 0 ? c.ContractAmount : runningTotal;
+                runningTotal += inc.AnnualIncreaseAmount;
+                values = new[]
+                {
+                    FormatMoney(baseAmount, false),
+                    $"{FormatDate(inc.ApprovalDate)}-{inc.Number}",
+                    FormatMoney(inc.AnnualIncreaseAmount, false),
+                    FormatMoney(runningTotal, false)
+                };
+            }
+            else
+            {
+                values = new[] { "....................", "....................", "....................", "...................." };
+            }
             tx = x;
             for (var col = 0; col < colWidths.Length; col++)
             {
@@ -119,10 +151,19 @@ internal static partial class OehsOfficialDocumentFactory
         y += 28;
         for (var row = 0; row < 4; row++)
         {
+            var extValues = row == 0 && c.TimeExtension is { } ext
+                ? new[]
+                {
+                    FormatDate(ext.ApprovalDate),
+                    ext.ApprovalNumber,
+                    $"{ext.DurationDays} ({FormatTurkishNumberWords(ext.DurationDays)}) İş Günü",
+                    FormatDate(ext.ExtendedEndDate ?? c.ContractEndDate)
+                }
+                : new[] { ".................", ".................", ".................", "................." };
             tx = x;
             for (var col = 0; col < extensionWidths.Length; col++)
             {
-                AddText(page, ".................", tx, y, extensionWidths[col], 24, 11.4, false, TextAlignment.Center);
+                AddText(page, extValues[col], tx, y, extensionWidths[col], 24, 11.4, false, TextAlignment.Center);
                 tx += extensionWidths[col];
             }
             y += 24;

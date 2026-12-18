@@ -134,12 +134,30 @@ internal static partial class WorkspaceModels
     {
         private PaymentRatePeriod[]? _transportPeriods, _guidePeriods, _acceptedTransportPeriods, _acceptedGuidePeriods;
         private bool _hasPeriodChanges, _acceptedPeriodChanges;
+        private string? _confirmedWorkIncreaseKey, _acceptedConfirmedWorkIncreaseKey;
+        public string? ConfirmedWorkIncreaseKey => _confirmedWorkIncreaseKey;
+        public WorkIncreasePeriodPlan? WorkIncreasePlan { get; private set; }
+        public bool HasWorkIncreasePlan => WorkIncreasePlan is not null;
+        public bool HasPendingWorkIncrease => WorkIncreasePlan is { } plan && plan.Key != _confirmedWorkIncreaseKey;
+        public void SetWorkIncreasePlan(WorkIncreasePeriodPlan? plan)
+        {
+            if (WorkIncreasePlan?.Key == plan?.Key) return;
+            WorkIncreasePlan = plan;
+            Changed(nameof(HasWorkIncreasePlan));
+            Changed(nameof(HasPendingWorkIncrease));
+            PropertyChanged?.Invoke(this, new(nameof(PeriodChangeButtonText)));
+        }
+        public void ConfirmWorkIncrease(ProgressPaymentInput input)
+        {
+            var key = WorkIncreasePlan?.Key;
+            ApplyPeriodInput(input with { ConfirmedWorkIncreaseKey = key });
+        }
         public IReadOnlyList<PaymentRatePeriod>? TransportPeriods => _transportPeriods;
         public IReadOnlyList<PaymentRatePeriod>? GuidePeriods => _guidePeriods;
         public bool HasTransportPeriods => _transportPeriods is { Length: > 1 };
         public bool HasGuidePeriods => _guidePeriods is { Length: > 1 };
         public bool HasPeriodChanges => _hasPeriodChanges || HasTransportPeriods || HasGuidePeriods;
-        public string PeriodChangeButtonText => HasPeriodChanges ? "Değişiklikleri göster" : "Dönem içi değişiklik";
+        public string PeriodChangeButtonText => HasPendingWorkIncrease ? "İş Artışı Hesaplandı-Kontrol Et" : "İş Artışı Günlerini Düzenle";
         public string PeriodCalculationText => $"Taşıma: {PaymentRatePeriodService.Formula(_transportPeriods,WorkDays,DailyPrice)} · Fiyat farkı: {PriceDifference:N2} TL" +
             (_program==TransportationProgramType.SpecialEducation?$" | Rehber: {PaymentRatePeriodService.Formula(_guidePeriods,GuideWorkDays,GuideDailyPrice)} · Fiyat farkı: {GuidePriceDifference:N2} TL":"");
         public string PeriodSummary => HasTransportPeriods || HasGuidePeriods
@@ -161,6 +179,7 @@ internal static partial class WorkspaceModels
     internal sealed partial class MultiRoutePaymentDraftRow : INotifyPropertyChanged
     {
         private readonly decimal[] _amounts = new decimal[11];
+        private DeductionOverrides? _manualDeductions, _acceptedManualDeductions;
         private bool _minimumWageSupportEnabled = true;
         private decimal _minimumWageSupport;
         private TransportationProgramType _program = TransportationProgramType.SpecialEducation;
@@ -174,7 +193,7 @@ internal static partial class WorkspaceModels
         private string _routeName = string.Empty;
         public bool HasChanges => _acceptedAmounts is not null &&
             (!_amounts.SequenceEqual(_acceptedAmounts) || _minimumWageSupport != _acceptedSupport ||
-             _minimumWageSupportEnabled != _acceptedSupportEnabled || RouteName != _acceptedName || PeriodChangesDiffer());
+             _minimumWageSupportEnabled != _acceptedSupportEnabled || RouteName != _acceptedName || _manualDeductions != _acceptedManualDeductions || _confirmedWorkIncreaseKey != _acceptedConfirmedWorkIncreaseKey || PeriodChangesDiffer());
         private bool _hasSource;
         private string _sourceName = string.Empty;
         private decimal _sourcePrice, _sourceGuidePrice;
@@ -208,11 +227,15 @@ internal static partial class WorkspaceModels
             _acceptedSupport = _minimumWageSupport;
             _acceptedSupportEnabled = _minimumWageSupportEnabled;
             _acceptedName = RouteName;
+            _acceptedManualDeductions = _manualDeductions;
+            _acceptedConfirmedWorkIncreaseKey = _confirmedWorkIncreaseKey;
             AcceptPeriodChanges();
             Changed(nameof(HasChanges));
         }
         public void LoadInput(ProgressPaymentInput input, bool minimumWageSupportEnabled)
         {
+            _manualDeductions = input.ManualDeductions;
+            _confirmedWorkIncreaseKey = input.ConfirmedWorkIncreaseKey;
             _transportPeriods = null; _guidePeriods = null;
             WorkDays = input.WorkDays; DailyPrice = input.DailyPrice;
             DiscountAmount = input.DiscountAmount; PriceDifference = input.PriceDifference;
@@ -276,7 +299,15 @@ internal static partial class WorkspaceModels
             _program==TransportationProgramType.SpecialEducation?GuideDailyPrice:0m,
             _program==TransportationProgramType.SpecialEducation?GuideDiscountAmount:0m,
             _program==TransportationProgramType.SpecialEducation?GuidePriceDifference:0m,_program,
-            _transportPeriods, _program==TransportationProgramType.SpecialEducation?_guidePeriods:null, HasPeriodChanges);
+            _transportPeriods, _program==TransportationProgramType.SpecialEducation?_guidePeriods:null, HasPeriodChanges, _manualDeductions, _confirmedWorkIncreaseKey);
+        public DeductionOverrides? ManualDeductions => _manualDeductions;
+        public void SetBatchAdjustment(decimal amount)
+        {
+            if ((_manualDeductions?.BatchAdjustment ?? 0m) == amount) return;
+            _manualDeductions = (_manualDeductions ?? new DeductionOverrides()) with { BatchAdjustment = amount };
+            Changed(string.Empty);
+        }
+        public void SetManualDeductions(DeductionOverrides? value) { _manualDeductions=value; Changed(string.Empty); }
         public ProgressPaymentCalculation? Preview
         {
             get

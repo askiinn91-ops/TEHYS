@@ -2286,11 +2286,7 @@ public sealed partial class HakedisCreateHybridUiContractTests
                 (string?)columns[editableHeader].Attribute("Binding") ?? string.Empty, StringComparison.Ordinal);
         }
 
-        foreach (var readOnlyHeader in new[] { "Hat No" })
-        {
-            Assert.Contains(readOnlyHeader, columns.Keys);
-            Assert.Equal("True", (string?)columns[readOnlyHeader].Attribute("IsReadOnly"));
-        }
+        Assert.DoesNotContain("Hat No", columns.Keys);
 
         Assert.Equal("ProgressContractorComboBox_SelectionChanged",
             EventName(named["ProgressContractorComboBox"], "SelectionChanged"));

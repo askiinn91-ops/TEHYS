@@ -7,7 +7,13 @@ public sealed record DeductionBreakdown(
     decimal InspectionPenalty,
     decimal SocialSecurityDebt,
     decimal MinimumWageSupport,
-    decimal AdditionalGuarantee)
+    decimal AdditionalGuarantee,
+    decimal Adjustment = 0m,
+    decimal IncomeTax = 0m,
+    decimal EquipmentRent = 0m,
+    decimal DelayPenalty = 0m,
+    decimal AdvanceOffset = 0m,
+    decimal EnforcementDebt = 0m)
 {
     public decimal Total =>
         Withholding
@@ -16,5 +22,6 @@ public sealed record DeductionBreakdown(
         + InspectionPenalty
         + SocialSecurityDebt
         + MinimumWageSupport
-        + AdditionalGuarantee;
+        + AdditionalGuarantee
+        + Adjustment + IncomeTax + EquipmentRent + DelayPenalty + AdvanceOffset + EnforcementDebt;
 }

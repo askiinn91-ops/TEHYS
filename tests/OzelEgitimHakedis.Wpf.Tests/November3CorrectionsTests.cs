@@ -92,8 +92,8 @@ public sealed partial class HakedisCreateHybridUiContractTests
     public void November3_HybridColumns_ShouldSeparateNumberAndAllowManualSupport()
     {
         var grid=NamedElement(LoadMainWindowXaml(),"MultiRoutePaymentGrid");
-        Assert.Single(grid.Descendants().Where(e=>(string?)e.Attribute("Header")=="Hat No"));
-        Assert.Contains("Binding RouteNumber",(string?)grid.Descendants().Single(e=>(string?)e.Attribute("Header")=="Hat No").Attribute("Binding"),StringComparison.Ordinal);
+        Assert.DoesNotContain(grid.Descendants(),e=>(string?)e.Attribute("Header")=="Hat No");
+        Assert.Single(grid.Descendants().Where(e=>(string?)e.Attribute("Header")=="Kesintiler"));
         Assert.DoesNotContain(grid.Descendants(),e=>(string?)e.Attribute("Header")=="Asgari Ücret Desteği Kullan");
         Assert.Contains(grid.Descendants(),e=>(string?)e.Attribute("Header")=="Hakediş Gün Sayısı");
         var support=Assert.Single(grid.Descendants().Where(e=>(string?)e.Attribute("Header")=="Asgari Ücret Desteği"));

@@ -196,14 +196,29 @@ public static class ProgressPaymentReportService
         ArgumentNullException.ThrowIfNull(current);
         ArgumentNullException.ThrowIfNull(reportTotals);
 
-        // Both report templates calculate D28 from report totals and separately
-        // round gross and deductions. This can differ from raw W4/AG4 by one kuruş.
-        var reportGross = reportTotals.CurrentTotal + current.Calculation.Vat;
-        var reportDeductions = CalculateReportTotalDeductions(
-            current.Calculation,
-            current.Input.ProgramType);
-        return decimal.Round(reportGross, 2, MidpointRounding.AwayFromZero)
-               - decimal.Round(reportDeductions, 2, MidpointRounding.AwayFromZero);
+        // MYS payment orders round gross and each deduction line individually to kuruş.
+        var reportGross = decimal.Round(
+            reportTotals.CurrentTotal + current.Calculation.Vat,
+            2,
+            MidpointRounding.AwayFromZero);
+        var stampTax = current.Input.ManualDeductions?.StampTax
+            ?? CalculateReportStampTax(current.Calculation, current.Input.ProgramType);
+        var d = current.Calculation.Deductions;
+        var reportDeductions =
+            decimal.Round(d.Withholding, 2, MidpointRounding.AwayFromZero) +
+            decimal.Round(stampTax, 2, MidpointRounding.AwayFromZero) +
+            decimal.Round(d.TaxDebt, 2, MidpointRounding.AwayFromZero) +
+            decimal.Round(d.InspectionPenalty, 2, MidpointRounding.AwayFromZero) +
+            decimal.Round(d.SocialSecurityDebt, 2, MidpointRounding.AwayFromZero) +
+            decimal.Round(d.MinimumWageSupport, 2, MidpointRounding.AwayFromZero) +
+            decimal.Round(d.AdditionalGuarantee, 2, MidpointRounding.AwayFromZero) +
+            decimal.Round(d.Adjustment, 2, MidpointRounding.AwayFromZero) +
+            decimal.Round(d.IncomeTax, 2, MidpointRounding.AwayFromZero) +
+            decimal.Round(d.EquipmentRent, 2, MidpointRounding.AwayFromZero) +
+            decimal.Round(d.DelayPenalty, 2, MidpointRounding.AwayFromZero) +
+            decimal.Round(d.AdvanceOffset, 2, MidpointRounding.AwayFromZero) +
+            decimal.Round(d.EnforcementDebt, 2, MidpointRounding.AwayFromZero);
+        return reportGross - reportDeductions;
     }
 
     private static bool IsWithinCurrentFiscalYear(

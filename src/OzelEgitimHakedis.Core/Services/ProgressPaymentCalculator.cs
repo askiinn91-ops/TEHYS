@@ -164,6 +164,44 @@ public sealed class ProgressPaymentCalculator
         var guideGrossAmount = guideNetAmount + guideVat;
         var grossAmount = transportGrossAmount + guideGrossAmount;
 
+        var finalTaxDebt = input.TaxDebt;
+        var finalInspectionPenalty = input.InspectionPenalty;
+        var finalSocialSecurityDebt = input.SocialSecurityDebt;
+        var finalMinimumWageSupport = input.MinimumWageSupport;
+
+        if (input.ManualDeductions is { } manual)
+        {
+            if (manual.Withholding < 0m || manual.StampTax < 0m || manual.TaxDebt < 0m ||
+                manual.InspectionPenalty < 0m || manual.SocialSecurityDebt < 0m ||
+                manual.MinimumWageSupport < 0m || manual.AdditionalGuarantee < 0m ||
+                manual.IncomeTax < 0m || manual.EquipmentRent < 0m || manual.DelayPenalty < 0m ||
+                manual.AdvanceOffset < 0m || manual.EnforcementDebt < 0m)
+            {
+                throw new ArgumentOutOfRangeException(
+                    nameof(input),
+                    "Elle girilen kesinti tutarları negatif olamaz.");
+            }
+
+            withholding = manual.Withholding ?? withholding;
+            stampTax = manual.StampTax ?? stampTax;
+            finalTaxDebt = manual.TaxDebt ?? finalTaxDebt;
+            finalInspectionPenalty = manual.InspectionPenalty ?? finalInspectionPenalty;
+            finalSocialSecurityDebt = manual.SocialSecurityDebt ?? finalSocialSecurityDebt;
+            finalMinimumWageSupport = manual.MinimumWageSupport ?? finalMinimumWageSupport;
+            additionalGuarantee = manual.AdditionalGuarantee ?? additionalGuarantee;
+            invoiceAmountAfterWithholding = totalAmount + withholding;
+            totalDeductions =
+                withholding
+                + finalTaxDebt
+                + finalInspectionPenalty
+                + finalSocialSecurityDebt
+                + finalMinimumWageSupport
+                + additionalGuarantee
+                + stampTax
+                + manual.Adjustment + manual.BatchAdjustment + (manual.IncomeTax ?? 0m) + (manual.EquipmentRent ?? 0m)
+                + (manual.DelayPenalty ?? 0m) + (manual.AdvanceOffset ?? 0m) + (manual.EnforcementDebt ?? 0m);
+        }
+
         // Hesaplama sayfası neti: W = O - V / AG = AF - AE.
         // Hakediş Raporu D28 ayrı bir hücre zinciridir ve rapor servisinde hesaplanır.
         var netPayable = grossAmount - totalDeductions;
@@ -171,11 +209,15 @@ public sealed class ProgressPaymentCalculator
         var deductions = new DeductionBreakdown(
             withholding,
             stampTax,
-            input.TaxDebt,
-            input.InspectionPenalty,
-            input.SocialSecurityDebt,
-            input.MinimumWageSupport,
-            additionalGuarantee);
+            finalTaxDebt,
+            finalInspectionPenalty,
+            finalSocialSecurityDebt,
+            finalMinimumWageSupport,
+            additionalGuarantee,
+            (input.ManualDeductions?.Adjustment ?? 0m) + (input.ManualDeductions?.BatchAdjustment ?? 0m),
+            input.ManualDeductions?.IncomeTax ?? 0m, input.ManualDeductions?.EquipmentRent ?? 0m,
+            input.ManualDeductions?.DelayPenalty ?? 0m, input.ManualDeductions?.AdvanceOffset ?? 0m,
+            input.ManualDeductions?.EnforcementDebt ?? 0m);
 
         return new ProgressPaymentCalculation(
             transportServiceAmount,

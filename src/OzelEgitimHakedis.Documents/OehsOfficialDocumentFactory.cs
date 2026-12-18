@@ -40,7 +40,9 @@ internal sealed record OehsOfficialDocumentContext(
     bool IsCombined = false,
     decimal? RawTransportPriceDifference = null,
     decimal? ReportStampTax = null,
-    decimal? ReportDeductions = null);
+    decimal? ReportDeductions = null,
+    ContractTimeExtension? TimeExtension = null,
+    IReadOnlyList<WorkIncreaseRecord>? WorkIncreases = null);
 
 internal enum OehsOfficialDocumentKind
 {
@@ -243,6 +245,7 @@ internal static partial class OehsOfficialDocumentFactory
         if (work.Length == 0)
             work = "Hizmet Alımı İşi";
 
+        work = System.Text.RegularExpressions.Regex.Replace(work, @"^\d+\s+Numaralı\s+", "", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
         var existingPrefix = $"{routeNumber} Numaralı ";
         if (!string.Equals(routeNumber, "-", StringComparison.Ordinal) &&
             work.StartsWith(existingPrefix, StringComparison.OrdinalIgnoreCase))
@@ -266,12 +269,35 @@ internal static partial class OehsOfficialDocumentFactory
     }
 
     private static string FormatWorkDays(OehsOfficialDocumentContext c) =>
-        c.ProgramType == TransportationProgramType.BasicOrSecondary &&
-        c.ContractStartDate.HasValue && c.ContractEndDate.HasValue
-            ? $"{FormatDate(c.ContractStartDate)}-{FormatDate(c.ContractEndDate)} Tarihleri Arasıdır."
-            : c.ContractWorkDays > 0
-                ? $"{c.ContractWorkDays} İş Günü"
-                : "-";
+        c.ContractWorkDays > 0
+            ? $"{c.ContractWorkDays} Gün"
+            : "-";
+
+    private static string FormatTurkishNumberWords(int number)
+    {
+        if (number == 0) return "sıfır";
+        if (number < 0) return "eksi " + FormatTurkishNumberWords(-number);
+        string[] ones = { "", "bir", "iki", "üç", "dört", "beş", "altı", "yedi", "sekiz", "dokuz" };
+        string[] tens = { "", "on", "yirmi", "otuz", "kırk", "elli", "altmış", "yetmiş", "seksen", "doksan" };
+        var parts = new List<string>();
+        var thousands = number / 1000;
+        if (thousands > 0)
+        {
+            parts.Add(thousands == 1 ? "bin" : $"{FormatTurkishNumberWords(thousands)} bin");
+            number %= 1000;
+        }
+        var hundreds = number / 100;
+        if (hundreds > 0)
+        {
+            parts.Add(hundreds == 1 ? "yüz" : $"{ones[hundreds]} yüz");
+            number %= 100;
+        }
+        var ten = number / 10;
+        if (ten > 0) parts.Add(tens[ten]);
+        var one = number % 10;
+        if (one > 0) parts.Add(ones[one]);
+        return string.Join(" ", parts);
+    }
 
     private static string FormatAcceptanceDuration(OehsOfficialDocumentContext c) =>
         c.ContractWorkDays <= 0
