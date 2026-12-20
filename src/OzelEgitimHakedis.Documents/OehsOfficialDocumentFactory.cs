@@ -40,7 +40,8 @@ internal sealed record OehsOfficialDocumentContext(
     bool IsCombined = false,
     decimal? RawTransportPriceDifference = null,
     decimal? ReportStampTax = null,
-    decimal? ReportDeductions = null);
+    decimal? ReportDeductions = null,
+    IReadOnlyList<RouteServiceChange>? RouteChanges = null);
 
 internal enum OehsOfficialDocumentKind
 {

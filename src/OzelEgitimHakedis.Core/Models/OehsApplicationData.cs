@@ -54,7 +54,8 @@ public sealed record RouteData(
     string ContractNumber = "",
     TransportationProgramType ProgramType = TransportationProgramType.SpecialEducation,
     decimal? ContractAmount = null,
-    DateOnly? ContractDate = null);
+    DateOnly? ContractDate = null,
+    IReadOnlyList<RouteServiceChange>? ServiceChanges = null);
 
 public sealed record ProgressPaymentHistoryData(
     Guid Id,
@@ -77,7 +78,8 @@ public sealed record ProgressPaymentHistoryData(
     string? ContractorTaxOrIdentityNumber = null,
     Guid? BatchId = null,
     string? BatchDisplayName = null,
-    string? BatchRouteNumbers = null);
+    string? BatchRouteNumbers = null,
+    IReadOnlyList<RouteServiceChange>? RouteChanges = null);
 /// <summary>Confirmed, period-specific grid input; never an issued payment or archive.</summary>
 public sealed record HybridPaymentDraftData(
     string RouteKey,

@@ -60,6 +60,7 @@ internal static partial class WorkspaceModels
         decimal? ContractAmount = null,
         DateOnly? ContractDate = null)
     {
+        public IReadOnlyList<RouteServiceChange>? ServiceChanges { get; init; }
         public string TransportWorkDaysText => $"Döneme Esas THGS: {TransportWorkDays}";
         public decimal TransportAnnualPrice => TransportWorkDays * DailyPrice;
         public string TransportAnnualPriceText => $"Döneme Esas Taşıma: {TransportAnnualPrice:N2} ₺";
@@ -139,7 +140,15 @@ internal static partial class WorkspaceModels
         public bool HasTransportPeriods => _transportPeriods is { Length: > 1 };
         public bool HasGuidePeriods => _guidePeriods is { Length: > 1 };
         public bool HasPeriodChanges => _hasPeriodChanges || HasTransportPeriods || HasGuidePeriods;
-        public string PeriodChangeButtonText => HasPeriodChanges ? "Değişiklikleri göster" : "Dönem içi değişiklik";
+        public string? ServiceChangeLabel { get; set; }
+        public string ServiceChangeDateText { get; set; } = string.Empty;
+        public string PeriodChangeButtonText => ServiceChangeLabel ?? string.Empty;
+        public string ServiceChangeDetails => ServiceChangeDateText + "\n" + string.Join("\n",
+            (_transportPeriods ?? new[] { new PaymentRatePeriod(WorkDays, DailyPrice, PriceDifference) })
+            .Select(p => $"{p.Description}  ·  Taşıma {p.WorkDays} gün × {FormatMoney(p.DailyPrice)}  ·  KDV hariç fiyat farkı {FormatMoney(p.PriceDifference)}"))
+            + (_program == TransportationProgramType.SpecialEducation ? "\n" + string.Join("\n",
+                (_guidePeriods ?? new[] { new PaymentRatePeriod(GuideWorkDays, GuideDailyPrice, GuidePriceDifference) })
+                .Select(p => $"{p.Description}  ·  Rehber {p.WorkDays} gün × {FormatMoney(p.DailyPrice)}  ·  KDV hariç fiyat farkı {FormatMoney(p.PriceDifference)}")) : "");
         public string PeriodCalculationText => $"Taşıma: {PaymentRatePeriodService.Formula(_transportPeriods,WorkDays,DailyPrice)} · Fiyat farkı: {PriceDifference:N2} TL" +
             (_program==TransportationProgramType.SpecialEducation?$" | Rehber: {PaymentRatePeriodService.Formula(_guidePeriods,GuideWorkDays,GuideDailyPrice)} · Fiyat farkı: {GuidePriceDifference:N2} TL":"");
         public string PeriodSummary => HasTransportPeriods || HasGuidePeriods
@@ -150,7 +159,7 @@ internal static partial class WorkspaceModels
             !(_guidePeriods ?? Array.Empty<PaymentRatePeriod>()).SequenceEqual(_acceptedGuidePeriods ?? Array.Empty<PaymentRatePeriod>());
         private void AcceptPeriodChanges()
         { _acceptedTransportPeriods = _transportPeriods?.ToArray(); _acceptedGuidePeriods = _guidePeriods?.ToArray(); _acceptedPeriodChanges = _hasPeriodChanges; }
-        public void ClearPeriodChanges() { _transportPeriods = null; _guidePeriods = null; _hasPeriodChanges=false; Changed(string.Empty); }
+        public void ClearPeriodChanges() { _centAdjustments = null; _transportPeriods = null; _guidePeriods = null; _hasPeriodChanges=false; Changed(string.Empty); }
         public void ApplyPeriodInput(ProgressPaymentInput input)
         { PaymentRatePeriodService.Validate(input); LoadInput(input, MinimumWageSupportEnabled); }
         public bool ControlsPeriodField(string? name) =>
@@ -168,13 +177,56 @@ internal static partial class WorkspaceModels
         private bool _vatExempt;
         private ProgressPaymentCalculationConstants _constants = ProgressPaymentCalculationConstants.Defaults;
         private decimal[]? _acceptedAmounts;
+        private PaymentCentAdjustments? _centAdjustments, _acceptedCentAdjustments;
+        private AdditionalDeductions? _additionalDeductions, _acceptedAdditionalDeductions;
+        public AdditionalDeductions? AdditionalDeductions
+        {
+            get => _additionalDeductions;
+            set { if (_additionalDeductions == value) return; _additionalDeductions = value; Changed(); }
+        }
+        public decimal IncomeTaxPercent
+        {
+            get => (AdditionalDeductions?.IncomeTaxRate ?? 0) * 100;
+            set => AdditionalDeductions = (AdditionalDeductions ?? new()) with { IncomeTaxRate = value / 100 };
+        }
+        public decimal AdministrationRent
+        {
+            get => AdditionalDeductions?.AdministrationRent ?? 0;
+            set => AdditionalDeductions = (AdditionalDeductions ?? new()) with { AdministrationRent = value };
+        }
+        public decimal DelayPenalty
+        {
+            get => AdditionalDeductions?.DelayPenalty ?? 0;
+            set => AdditionalDeductions = (AdditionalDeductions ?? new()) with { DelayPenalty = value };
+        }
+        public decimal AdvanceRecovery
+        {
+            get => AdditionalDeductions?.AdvanceRecovery ?? 0;
+            set => AdditionalDeductions = (AdditionalDeductions ?? new()) with { AdvanceRecovery = value };
+        }
+        public decimal EnforcementDebt
+        {
+            get => AdditionalDeductions?.EnforcementDebt ?? 0;
+            set => AdditionalDeductions = (AdditionalDeductions ?? new()) with { EnforcementDebt = value };
+        }
+        public decimal OtherDeductions
+        {
+            get => AdditionalDeductions?.OtherDeductions ?? 0;
+            set => AdditionalDeductions = (AdditionalDeductions ?? new()) with { OtherDeductions = value };
+        }
+        public decimal IncomeTaxDeduction => Preview?.Deductions.IncomeTax ?? 0;
+        public decimal StampTaxDeduction => Preview?.Deductions.StampTax ?? 0;
+        public decimal VatWithholdingDeduction => Preview?.Deductions.Withholding ?? 0;
+        public decimal GuaranteeDeduction => Preview?.Deductions.AdditionalGuarantee ?? 0;
+        public PaymentCentAdjustments? CentAdjustments { get => _centAdjustments; set { if (_centAdjustments == value) return; _centAdjustments = value; Changed(); } }
         private decimal _acceptedSupport;
         private bool _acceptedSupportEnabled;
         private string _acceptedName = string.Empty;
         private string _routeName = string.Empty;
         public bool HasChanges => _acceptedAmounts is not null &&
             (!_amounts.SequenceEqual(_acceptedAmounts) || _minimumWageSupport != _acceptedSupport ||
-             _minimumWageSupportEnabled != _acceptedSupportEnabled || RouteName != _acceptedName || PeriodChangesDiffer());
+             _minimumWageSupportEnabled != _acceptedSupportEnabled || RouteName != _acceptedName || _centAdjustments != _acceptedCentAdjustments ||
+             _additionalDeductions != _acceptedAdditionalDeductions || PeriodChangesDiffer());
         private bool _hasSource;
         private string _sourceName = string.Empty;
         private decimal _sourcePrice, _sourceGuidePrice;
@@ -208,6 +260,8 @@ internal static partial class WorkspaceModels
             _acceptedSupport = _minimumWageSupport;
             _acceptedSupportEnabled = _minimumWageSupportEnabled;
             _acceptedName = RouteName;
+            _acceptedCentAdjustments = _centAdjustments;
+            _acceptedAdditionalDeductions = _additionalDeductions;
             AcceptPeriodChanges();
             Changed(nameof(HasChanges));
         }
@@ -222,6 +276,8 @@ internal static partial class WorkspaceModels
             InspectionPenalty = input.InspectionPenalty;
             MinimumWageSupportEnabled = minimumWageSupportEnabled;
             MinimumWageSupport = input.MinimumWageSupport;
+            _centAdjustments = input.CentAdjustments;
+            _additionalDeductions = input.AdditionalDeductions;
             _transportPeriods = input.TransportPeriods?.ToArray(); _guidePeriods = input.GuidePeriods?.ToArray();
             _hasPeriodChanges = input.HasPeriodChanges;
             Changed(string.Empty);
@@ -276,7 +332,7 @@ internal static partial class WorkspaceModels
             _program==TransportationProgramType.SpecialEducation?GuideDailyPrice:0m,
             _program==TransportationProgramType.SpecialEducation?GuideDiscountAmount:0m,
             _program==TransportationProgramType.SpecialEducation?GuidePriceDifference:0m,_program,
-            _transportPeriods, _program==TransportationProgramType.SpecialEducation?_guidePeriods:null, HasPeriodChanges);
+            _transportPeriods, _program==TransportationProgramType.SpecialEducation?_guidePeriods:null, HasPeriodChanges, _centAdjustments, _additionalDeductions);
         public ProgressPaymentCalculation? Preview
         {
             get
@@ -290,6 +346,13 @@ internal static partial class WorkspaceModels
         {
             PropertyChanged?.Invoke(this,new(property));
             PropertyChanged?.Invoke(this,new(nameof(NetPayableText)));
+            PropertyChanged?.Invoke(this,new(nameof(PeriodChangeButtonText)));
+            PropertyChanged?.Invoke(this,new(nameof(ServiceChangeLabel)));
+            PropertyChanged?.Invoke(this,new(nameof(ServiceChangeDetails)));
+            foreach (var name in new[] { nameof(IncomeTaxPercent), nameof(AdministrationRent), nameof(DelayPenalty),
+                nameof(AdvanceRecovery), nameof(EnforcementDebt), nameof(OtherDeductions), nameof(IncomeTaxDeduction),
+                nameof(StampTaxDeduction), nameof(VatWithholdingDeduction), nameof(GuaranteeDeduction) })
+                PropertyChanged?.Invoke(this, new(name));
         }
     }
 

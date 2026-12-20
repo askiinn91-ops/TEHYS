@@ -41,6 +41,12 @@ public partial class MainWindow
     private void HybridGrid_Loaded(object sender, System.Windows.RoutedEventArgs e) => Workspace.HybridGrid_Loaded(sender, e);
     private void HybridGrid_CellEditEnding(object sender,DataGridCellEditEndingEventArgs e) => Workspace.HybridGrid_CellEditEnding(sender, e);
     private void HybridExportExcelButton_Click(object sender, RoutedEventArgs e) => Workspace.HybridExportExcelButton_Click(sender, e);
+    private void SelectAllPaymentRoutes_Click(object sender, RoutedEventArgs e)
+    {
+        if (ProgressRouteComboBox.IsEnabled) ProgressRouteComboBox.SelectAll();
+    }
+    private void CentCorrection_Click(object sender, RoutedEventArgs e) => Workspace.CentCorrection_Click(sender, e);
+    private void AdditionalDeductions_Click(object sender, RoutedEventArgs e) => Workspace.AdditionalDeductions_Click(sender, e);
     private void HybridPeriodChange_Click(object sender, RoutedEventArgs e) => Workspace.HybridPeriodChange_Click(sender, e);
     private void HybridGrid_BeginningEdit(object sender, DataGridBeginningEditEventArgs e) => Workspace.HybridGrid_BeginningEdit(sender, e);
     private void UpdateHybridRoutesButton_Click(object sender, RoutedEventArgs e) => Workspace.UpdateHybridRoutesButton_Click(sender, e);
@@ -73,12 +79,18 @@ public partial class MainWindow
     private void OpenHistoryFolderButton_Click(object sender, RoutedEventArgs e) => Workspace.OpenHistoryFolderButton_Click(sender, e);
     private void EditHistoryButton_Click(object sender, RoutedEventArgs e) => Workspace.EditHistoryButton_Click(sender, e);
     private void CancelProgressEditButton_Click(object sender, RoutedEventArgs e) => Workspace.CancelProgressEditButton_Click(sender, e);
+    private void DeletePeriodHistory_Click(object sender, RoutedEventArgs e) => Workspace.DeletePeriodHistory_Click(sender, e);
+    private void DeletePeriodArchives_Click(object sender, RoutedEventArgs e) => Workspace.DeletePeriodArchives_Click(sender, e);
+    private void DeleteAllRecords_Click(object sender, RoutedEventArgs e) => Workspace.DeleteRecords_Click(sender, true);
+    private void DeleteChosenRecords_Click(object sender, RoutedEventArgs e) => Workspace.DeleteRecords_Click(sender, false);
     private void DeleteHistoryButton_Click(object sender, RoutedEventArgs e) => Workspace.DeleteHistoryButton_Click(sender, e);
     private void RecordsTabs_SelectionChanged(object sender, SelectionChangedEventArgs e) => Workspace.RecordsTabs_SelectionChanged(sender, e);
     private void RecordsGrid_SizeChanged(object sender, SizeChangedEventArgs e) => Workspace.RecordsGrid_SizeChanged(sender, e);
     private void RecordsGrid_IsVisibleChanged(object sender, DependencyPropertyChangedEventArgs e) => Workspace.RecordsGrid_IsVisibleChanged(sender, e);
     private void AddRouteButton_Click(object sender, RoutedEventArgs e) => Workspace.AddRouteButton_Click(sender, e);
     private void RemoveRouteButton_Click(object sender, RoutedEventArgs e) => Workspace.RemoveRouteButton_Click(sender, e);
+    private void RouteIncrease_Click(object sender, RoutedEventArgs e) => Workspace.RouteServiceChanges_Click(sender, e, RouteServiceChangeKind.WorkIncrease);
+    private void RouteExtension_Click(object sender, RoutedEventArgs e) => Workspace.RouteServiceChanges_Click(sender, e, RouteServiceChangeKind.TimeExtension);
     private void EditRouteButton_Click(object sender, RoutedEventArgs e) => Workspace.EditRouteButton_Click(sender, e);
     private void CancelRouteEditButton_Click(object sender, RoutedEventArgs e) => Workspace.CancelRouteEditButton_Click(sender, e);
     private void ClearRouteButton_Click(object sender, RoutedEventArgs e) => Workspace.ClearRouteButton_Click(sender, e);

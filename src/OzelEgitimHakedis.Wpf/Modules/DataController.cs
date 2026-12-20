@@ -221,7 +221,7 @@ internal sealed class DataController
                     tender, contractorTax, contractorName, contractNumber,
                     routeContract?.ProgramType ?? route.ProgramType,
                     route.ContractAmount ?? routeContract?.ContractAmount,
-                    route.ContractDate ?? routeContract?.ContractDate));
+                    route.ContractDate ?? routeContract?.ContractDate) { ServiceChanges = route.ServiceChanges });
             }
 
             _progressHistory.Clear();

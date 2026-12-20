@@ -46,10 +46,11 @@ internal sealed class PaymentPeriodChangeWindow : Window
     public ProgressPaymentInput? ResultInput { get; private set; }
 
     public PaymentPeriodChangeWindow(ProgressPaymentInput input, ProgressPaymentMonthOption period, string routeTitle,
-        ProgressPaymentCalculationConstants? constants = null)
+        ProgressPaymentCalculationConstants? constants = null, bool workIncrease = false,
+        IReadOnlyList<RouteServiceChange>? increases = null)
     {
         _original=input; _period=period; _constants=constants??ProgressPaymentCalculationConstants.Defaults;
-        Title="Dönem içi değişiklik — "+routeTitle; Width=920; Height=710; MinWidth=650; MinHeight=480;
+        Title=(workIncrease ? "Hakedişe Esas İş Artışı Bilgisi — " : "Dönem içi değişiklik — ")+routeTitle; Width=920; Height=710; MinWidth=650; MinHeight=480;
         MaxHeight=Math.Max(480,SystemParameters.WorkArea.Height-40); MaxWidth=Math.Max(650,SystemParameters.WorkArea.Width-40);
         WindowStartupLocation=WindowStartupLocation.CenterOwner; Background=new SolidColorBrush(Color.FromRgb(8,35,59));
         Foreground=Brushes.White; FontFamily=new FontFamily("Segoe UI"); FontSize=13;
@@ -68,6 +69,20 @@ internal sealed class PaymentPeriodChangeWindow : Window
         buttons.Children.Add(cancel);buttons.Children.Add(apply);footer.Children.Add(buttons);root.Children.Add(footer);
         var body=new StackPanel();
         body.Children.Add(new TextBlock { Text=routeTitle,FontSize=19,FontWeight=FontWeights.SemiBold,TextWrapping=TextWrapping.Wrap });
+        if(workIncrease) body.Children.Add(new TextBlock { Text="Hakedişe Esas İş Artışı Bilgisi",Foreground=Brushes.Gold,
+            FontWeight=FontWeights.SemiBold,Margin=new Thickness(0,4,0,0) });
+        foreach (var change in increases ?? Array.Empty<RouteServiceChange>())
+        {
+            var guide = change.Kind == RouteServiceChangeKind.GuideWorkIncrease;
+            var name = guide ? "Rehber Personel Artış" : "Taşımaya Esas Artış";
+            var price = guide ? change.GuideDailyPrice : change.TransportDailyPrice;
+            body.Children.Add(new TextBlock
+            {
+                Text = $"{name} · Geçerlilik {change.StartDate:dd.MM.yyyy} · Yeni günlük bedel {price:N2} TL\n" +
+                    $"Makam onayı {change.ApprovalDate?.ToString("dd.MM.yyyy") ?? "—"} · Sayı {change.ApprovalNumber} · Artış bedeli {change.AdditionalAmount:N2} TL",
+                Foreground = Brushes.LightSteelBlue, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0,5,0,5)
+            });
+        }
         body.Children.Add(new TextBlock { Text=period.DisplayText,Margin=new Thickness(0,4,0,8) });
         body.Children.Add(new TextBlock { Text="Her fiyat bölümü için gerçek çalışma gününü, günlük fiyatı ve fiyat farkını girin. İndirim ve diğer kesintiler ana hakedişte bir kez uygulanır. Sonraki aylara yalnız son günlük fiyat önerilir.",TextWrapping=TextWrapping.Wrap,Foreground=Brushes.LightSteelBlue,Margin=new Thickness(0,0,0,12) });
         body.Children.Add(Section("TAŞIMA",TransportRows,_transportTotal));

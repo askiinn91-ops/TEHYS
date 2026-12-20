@@ -87,11 +87,21 @@ internal static partial class OehsOfficialDocumentFactory
             tx += colWidths[i];
         }
         y += 42;
+        var increases = (c.RouteChanges ?? Array.Empty<RouteServiceChange>())
+            .Where(change => change.Kind is RouteServiceChangeKind.WorkIncrease or RouteServiceChangeKind.GuideWorkIncrease)
+            .OrderBy(change => change.StartDate).ToArray();
+        var increaseTotal = increases.Sum(change => change.AdditionalAmount);
         for (var row = 0; row < 6; row++)
         {
             var values = row == 0
-                ? new[] { FormatMoney(c.ContractAmount, false), "....................", "....................", FormatMoney(c.ContractAmount, false) }
-                : new[] { "....................", "....................", "....................", "...................." };
+                ? new[] { FormatMoney(c.ContractAmount, false),
+                    increases.Length > 0 ? $"{FormatDate(increases[0].ApprovalDate)}-{increases[0].ApprovalNumber}" : "....................",
+                    increases.Length > 0 ? FormatMoney(increases[0].AdditionalAmount, false) : "....................",
+                    FormatMoney(c.ContractAmount + increaseTotal, false) }
+                : row < increases.Length
+                    ? new[] { "....................", $"{FormatDate(increases[row].ApprovalDate)}-{increases[row].ApprovalNumber}",
+                        FormatMoney(increases[row].AdditionalAmount, false), "...................." }
+                    : new[] { "....................", "....................", "....................", "...................." };
             tx = x;
             for (var col = 0; col < colWidths.Length; col++)
             {

@@ -23,6 +23,7 @@ public sealed record ProgressPaymentCalculation(
     decimal GuideWithholding = 0m,
     ProgressPaymentCalculationConstants? AppliedConstants = null)
 {
+    public PaymentCentAdjustments? CentAdjustments { get; init; }
     public decimal CombinedServiceAmount =>
         ServiceAmount + GuideServiceAmount;
 

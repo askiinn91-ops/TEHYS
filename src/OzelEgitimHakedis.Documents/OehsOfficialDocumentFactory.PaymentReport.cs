@@ -55,7 +55,7 @@ internal static partial class OehsOfficialDocumentFactory
             ("D", "Bir Önceki Hakedişlerin Toplam Tutarı", c.ReportTotals.PreviousTotal, White, 28),
             ("E", "Bu Hakedişin Tutarı ( C - D )", c.ReportTotals.CurrentTotal, White, 28),
             ("F", BuildVatRateLabel(c.Calculation, c.ProgramType), c.Calculation.Vat, White, 28),
-            ("G", "Tahakkuk Tutarı", c.ReportTotals.CurrentTotal + c.Calculation.Vat, ReportTotalGray, 32)
+            ("G", "Tahakkuk Tutarı", c.ReportTotals.CurrentTotal + c.Calculation.Vat + (c.Calculation.CentAdjustments?.Gross ?? 0m), ReportTotalGray, 32)
         };
         foreach (var row in summaryRows)
         {
@@ -69,17 +69,17 @@ internal static partial class OehsOfficialDocumentFactory
 
         var deductions = new (string Key, string Label, decimal Value, double Height)[]
         {
-            ("a)", "Gelir / Kurumlar Vergisi ( E x % .. )", 0m, 28),
+            ("a)", "Gelir / Kurumlar Vergisi ( E x % .. )", c.Calculation.Deductions.IncomeTax, 28),
             ("b)", BuildStampTaxLabel(c.Calculation), c.ReportStampTax ?? ProgressPaymentReportService.CalculateReportStampTax(c.Calculation, c.ProgramType, rawTransportPriceDifference), 28),
             ("c)", BuildWithholdingLabel(c.Calculation, c.ProgramType), c.Calculation.Withholding, 28),
             ("d)", "Sosyal Sigortalar Kurumu Kesintisi", c.Calculation.Deductions.SocialSecurityDebt, 28),
-            ("e)", "İdare Makinesi Kiraları", 0m, 28),
-            ("f)", "Gecikme Cezası", 0m, 28),
-            ("g)", "Avans Mahsubu", 0m, 28),
+            ("e)", "İdare Makinesi Kiraları", c.Calculation.Deductions.AdministrationRent, 28),
+            ("f)", "Gecikme Cezası", c.Calculation.Deductions.DelayPenalty, 28),
+            ("g)", "Avans Mahsubu", c.Calculation.Deductions.AdvanceRecovery, 28),
             ("h)", "Bu Hakedişle Ödenen Fiyat Farkı\nTeminat Kesintisi", c.Calculation.AdditionalGuarantee, 32),
             ("ı)", "Vergi Borcu", c.Calculation.Deductions.TaxDebt, 28),
-            ("j)", "İcra Borcu", 0m, 28),
-            ("k)", "Ceza ve Diğer Kesintiler", c.Calculation.Deductions.InspectionPenalty, 28),
+            ("j)", "İcra Borcu", c.Calculation.Deductions.EnforcementDebt, 28),
+            ("k)", "Ceza ve Diğer Kesintiler", c.Calculation.Deductions.InspectionPenalty + c.Calculation.Deductions.OtherDeductions + c.Calculation.Deductions.RoundingAdjustment, 28),
             ("l)", "Asgari Ücret Destek Tutarı Kesintisi", c.Calculation.Deductions.MinimumWageSupport, 28)
         };
         var deductionsHeight = deductions.Sum(d => d.Height);

@@ -260,7 +260,7 @@ internal sealed class RecordsController
         var cancel=new Button {Content="Vazgeç",IsCancel=true,Padding=new Thickness(16,7,16,7),Margin=new Thickness(0,0,8,0)};
         var open=new Button {Content="Seçili hatla devam et",IsDefault=true,Padding=new Thickness(16,7,16,7)};
         buttons.Children.Add(cancel);buttons.Children.Add(open);DockPanel.SetDock(buttons,Dock.Bottom);panel.Children.Add(buttons);
-        var list=new ListBox {ItemsSource=members.Select(title).ToArray(),SelectedIndex=0};panel.Children.Add(list);
+        var list=new ListBox {ItemsSource=members.Select(title).ToArray(),SelectedIndex=0,Foreground=NightTheme.Text,Background=NightTheme.Surface,BorderBrush=NightTheme.Accent};panel.Children.Add(list);
         open.Click+=(_,_)=>{if(list.SelectedIndex>=0)dialog.DialogResult=true;};
         dialog.Content=panel;
         return dialog.ShowDialog()==true?members[list.SelectedIndex]:null;
@@ -548,39 +548,190 @@ internal sealed class RecordsController
 
     internal void DeleteHistoryButton_Click(object sender, RoutedEventArgs e)
     {
+        if (HistoryItemsControl.SelectedItems.Count > 1)
+        {
+            var grouped = HistoryItemsControl.SelectedItems.Cast<HistoryRow>().Select(GetHistoryItemFromRow)
+                .Where(p => p is not null).SelectMany(p => GetOutputBatchPayments(p!)).DistinctBy(p => p.Id).ToArray();
+            if (grouped.Length > 0) DeleteSelectedHistory(grouped);
+            return;
+        }
         if (sender is not Button { Tag: HistoryRow row }) return;
-        var item = ChooseHistoryMember(row);
-        if (item is null) return;
+        var payment = GetHistoryItemFromRow(row);
+        if (payment is null) return;
+        var members = GetOutputBatchPayments(payment).DistinctBy(p => p.Id).ToArray();
+        if (members.Length == 0) return;
+        var selected = members.Length == 1 ? members : SelectPaymentsToDelete(members);
+        if (selected.Length == 0) return;
+        DeleteSelectedHistory(selected);
+    }
 
-        var title = item.ProgressPaymentNumber.HasValue
-            ? $"Hakediş No {item.ProgressPaymentNumber.Value}"
-            : "Hakediş Hesaplama";
+    private void DeleteSelectedHistory(ProgressPaymentHistoryData[] selected, bool all = false)
+    {
         var result = NightMessageBox.Show(
-            $"{title} kaydı silinsin mi? Bu işlem geri alınamaz.",
+            $"{(all ? "Seçili eğitim türündeki tüm dönemlere ait " : "")}{selected.Length} hat hakedişi silinsin mi? Bu işlem geri alınamaz.",
             "Hakediş Kaydını Sil", MessageBoxButton.YesNo, MessageBoxImage.Warning);
         if (result != MessageBoxResult.Yes) return;
 
-        var index = _progressHistory.IndexOf(item);
+        var before = _progressHistory.ToArray();
         var previousEditingHistoryId = _editingHistoryId;
-        if (index < 0) return;
-
-        _progressHistory.RemoveAt(index);
-        if (_editingHistoryId == item.Id) _editingHistoryId = null;
-
+        var ids = selected.Select(p => p.Id).ToHashSet();
+        foreach (var item in _progressHistory.Where(p => ids.Contains(p.Id)).ToArray())
+            _progressHistory.Remove(item);
+        if (_editingHistoryId is Guid editing && ids.Contains(editing)) _editingHistoryId = null;
         if (!SavePersistedData())
         {
-            _progressHistory.Insert(index, item);
+            _progressHistory.Clear();
+            foreach (var item in before) _progressHistory.Add(item);
             _editingHistoryId = previousEditingHistoryId;
             RefreshViewsAfterPersistenceRollback();
-            CalculationStatusTextBlock.Text =
-                "Hakediş silinmedi: disk kaydı başarısız oldu; kayıt tekrar listeye alındı.";
+            CalculationStatusTextBlock.Text = "Hakedişler silinmedi. Disk kaydı başarısız olduğu için kayıtlar geri yüklendi.";
             return;
         }
-
         RefreshViews(ScreenRegion.History, ScreenRegion.Summary, ScreenRegion.Reports, ScreenRegion.HomeSummary, ScreenRegion.Acceptance);
-        CalculationStatusTextBlock.Text = $"{title} kaydı silindi.";
+        CalculationStatusTextBlock.Text = $"{selected.Length} hat hakedişi silindi.";
     }
 
+    internal void DeletePeriodHistory_Click(object sender, RoutedEventArgs e)
+    {
+        var payments = _progressHistory.Where(p => p.PeriodDate.HasValue &&
+            (RecordsProgram is null || p.Input.ProgramType == RecordsProgram)).ToArray();
+        var items = payments.Select(p => new PeriodDeletionItem(p.Id.ToString(), p.PeriodDate!.Value,
+            $"{p.TenderNumber} · {p.ContractorName} · Hat {p.RouteNumber} — {p.RouteName} · No {p.ProgressPaymentNumber}")).ToArray();
+        if (items.Length == 0) { NightMessageBox.Show("Silinebilir dönem kaydı bulunamadı.", "Dönem kayıtları"); return; }
+        var dialog = new PeriodDeletionWindow("Dönem hakedişlerini sil", items,
+            (HistoryMonthFilter.SelectedItem as ProgressPaymentMonthOption)?.PeriodDate) { Owner = View };
+        if (dialog.ShowDialog() != true) return;
+        var keys = dialog.SelectedKeys.ToHashSet(StringComparer.Ordinal);
+        var selected = payments.Where(p => keys.Contains(p.Id.ToString())).ToArray();
+        if (selected.Length > 0) DeleteSelectedHistory(selected);
+    }
+
+    internal void DeletePeriodArchives_Click(object sender, RoutedEventArgs e)
+    {
+        var items = new List<PeriodDeletionItem>();
+        foreach (var file in _archiveStore.List())
+        {
+            try
+            {
+                var payment = ProgressPaymentArchiveStore.Load(file.FullName).ProgressPayment;
+                if (payment.PeriodDate is not DateOnly period || (RecordsProgram is not null && payment.Input.ProgramType != RecordsProgram)) continue;
+                items.Add(new(file.FullName, period, $"{payment.TenderNumber} · {payment.ContractorName} · Hat {payment.RouteNumber} · {file.Name}"));
+            }
+            catch (ProgressPaymentArchiveException) { /* Unreadable archives cannot be assigned to a period. */ }
+        }
+        if (items.Count == 0) { NightMessageBox.Show("Dönemi belirlenebilen arşiv bulunamadı.", "Arşivler"); return; }
+        var dialog = new PeriodDeletionWindow("Dönem arşivlerini sil", items,
+            (ArchiveMonthFilter.SelectedItem as ProgressPaymentMonthOption)?.PeriodDate) { Owner = View };
+        if (dialog.ShowDialog() != true || dialog.SelectedKeys.Length == 0) return;
+        DeleteArchivePaths(dialog.SelectedKeys);
+    }
+
+    internal void DeleteRecords_Click(object sender, bool all)
+    {
+        if (sender is not Button { Tag: string section }) return;
+        var history = section == "History";
+        var items = new List<RecordDeletionItem>();
+        if (history)
+        {
+            items.AddRange(_progressHistory.Where(p => RecordsProgram is null || p.Input.ProgramType == RecordsProgram)
+                .Select(p => new RecordDeletionItem(p.Id.ToString(),
+                    $"{p.PeriodDate?.ToString("MM.yyyy") ?? "Dönem belirsiz"} · {p.TenderNumber} · {p.ContractorName} · Hat {p.RouteNumber} — {p.RouteName}")));
+        }
+        else
+        {
+            foreach (var file in _archiveStore.List())
+            {
+                try
+                {
+                    var p = ProgressPaymentArchiveStore.Load(file.FullName).ProgressPayment;
+                    if (RecordsProgram is not null && p.Input.ProgramType != RecordsProgram) continue;
+                    items.Add(new(file.FullName, $"{p.PeriodDate?.ToString("MM.yyyy") ?? "Dönem belirsiz"} · {p.TenderNumber} · {p.ContractorName} · Hat {p.RouteNumber} · {file.Name}"));
+                }
+                catch (ProgressPaymentArchiveException)
+                {
+                    items.Add(new(file.FullName, $"Eğitim türü belirsiz, okunamayan arşiv · {file.Name}"));
+                }
+            }
+        }
+        if (items.Count == 0) { NightMessageBox.Show("Bu eğitim türünde silinebilir kayıt bulunamadı.", "Kayıtlar"); return; }
+        var keys = items.Select(i => i.Key).ToArray();
+        if (!all)
+        {
+            var dialog = new RecordDeletionWindow(items) { Owner = View };
+            if (dialog.ShowDialog() != true) return;
+            keys = dialog.SelectedKeys;
+        }
+        if (keys.Length == 0) return;
+        if (history)
+        {
+            var ids = keys.ToHashSet(StringComparer.Ordinal);
+            DeleteSelectedHistory(_progressHistory.Where(p => ids.Contains(p.Id.ToString())).ToArray(), all);
+        }
+        else DeleteArchivePaths(keys, all);
+    }
+
+    private void DeleteArchivePaths(string[] paths, bool all = false)
+    {
+        if (NightMessageBox.Show($"{(all ? "Seçili eğitim türünün tüm dönemlerindeki kayıtlar ve eğitim türü belirsiz arşivler dahil " : "")}{paths.Length} arşiv etkin listeden kaldırılıp Silinenler klasörüne taşınsın mı?",
+            "Arşivleri sil", MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes) return;
+        var moved = new List<(string Source, string Destination)>();
+        try
+        {
+            foreach (var source in paths)
+            {
+                var folder = Path.Combine(Path.GetDirectoryName(source)!, "Silinenler");
+                Directory.CreateDirectory(folder);
+                var destination = Path.Combine(folder, Guid.NewGuid().ToString("N") + "_" + Path.GetFileName(source));
+                File.Move(source, destination); moved.Add((source, destination));
+            }
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            foreach (var item in moved.AsEnumerable().Reverse())
+            {
+                try { File.Move(item.Destination, item.Source); }
+                catch (Exception rollback) when (rollback is IOException or UnauthorizedAccessException)
+                { /* The remaining file stays in Silinenler. */ }
+            }
+            UpdateArchiveView();
+            NightMessageBox.Show("Arşiv işlemi tamamlanamadı. Silinenler klasörünü kontrol edin. " + ex.Message,
+                "Arşiv işlemi", MessageBoxButton.OK, MessageBoxImage.Warning);
+            return;
+        }
+        UpdateArchiveView();
+        ArchiveStatusTextBlock.Text = $"{moved.Count} arşiv Silinenler klasörüne taşındı.";
+    }
+
+
+    private ProgressPaymentHistoryData[] SelectPaymentsToDelete(ProgressPaymentHistoryData[] members)
+    {
+        var dialog = new Window
+        {
+            Title = "Silinecek hatları seç", Width = 560, Height = 400,
+            WindowStartupLocation = WindowStartupLocation.CenterOwner, Owner = View,
+            Background = NightTheme.Surface, Foreground = NightTheme.Text
+        };
+        var panel = new DockPanel { Margin = new Thickness(18) };
+        var heading = new TextBlock { Text = "Silmek istediğiniz hat hakedişlerini seçin.", Foreground = NightTheme.Text,
+            TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0,0,0,12) };
+        DockPanel.SetDock(heading, Dock.Top); panel.Children.Add(heading);
+        var actions = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right };
+        var cancel = new Button { Content = "Vazgeç", IsCancel = true, Padding = new Thickness(12,6,12,6) };
+        var confirm = new Button { Content = "Seçilenlerle devam et", IsEnabled = false,
+            Padding = new Thickness(12,6,12,6), Margin = new Thickness(8,0,0,0) };
+        actions.Children.Add(cancel); actions.Children.Add(confirm);
+        DockPanel.SetDock(actions, Dock.Bottom); panel.Children.Add(actions);
+        var list = new ListBox { ItemsSource = members.Select(p => $"Hat {p.RouteNumber} — {p.RouteName}").ToArray(),
+            SelectionMode = SelectionMode.Multiple, Background = NightTheme.Surface, Foreground = NightTheme.Text,
+            Margin = new Thickness(0,0,0,10) };
+        list.SelectionChanged += (_,_) => confirm.IsEnabled = list.SelectedItems.Count > 0;
+        confirm.Click += (_,_) => dialog.DialogResult = true;
+        panel.Children.Add(list); dialog.Content = panel;
+        return dialog.ShowDialog() == true
+            ? list.SelectedItems.Cast<string>().Select(s => Array.IndexOf((string[])list.ItemsSource, s))
+                .Where(i => i >= 0).Select(i => members[i]).ToArray()
+            : Array.Empty<ProgressPaymentHistoryData>();
+    }
 
     internal bool _changingRecordsTab;
 

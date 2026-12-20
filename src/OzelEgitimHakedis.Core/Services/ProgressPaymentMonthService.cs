@@ -20,6 +20,18 @@ public sealed record ProgressPaymentMonthOption(DateOnly StartDate, DateOnly End
 /// <summary>Builds month-only payment periods clipped to the contract dates.</summary>
 public static class ProgressPaymentMonthService
 {
+    public static int CountWeekdays(ProgressPaymentMonthOption? period)
+    {
+        if (period is null || period.EndDate < period.StartDate) return 0;
+        var count = 0;
+        for (var day = period.StartDate; day <= period.EndDate; day = day.AddDays(1))
+        {
+            if (day.DayOfWeek is not (DayOfWeek.Saturday or DayOfWeek.Sunday)) count++;
+            if (day == period.EndDate) break;
+        }
+        return count;
+    }
+
     public static IReadOnlyList<ProgressPaymentMonthOption> BuildOptions(DateOnly contractStartDate, DateOnly contractEndDate)
     {
         if (contractEndDate < contractStartDate)

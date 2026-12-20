@@ -429,7 +429,7 @@ internal sealed class RoutesController
             contract.ContractNumber,
             contract.ProgramType,
             routeContractAmount,
-            DateOnly.FromDateTime(RouteContractDatePicker.SelectedDate!.Value));
+            DateOnly.FromDateTime(RouteContractDatePicker.SelectedDate!.Value)) { ServiceChanges = _editingRoute?.ServiceChanges };
 
         var duplicate = _routes.FirstOrDefault(x =>
             x.ProgramType == proposed.ProgramType &&
@@ -674,6 +674,31 @@ internal sealed class RoutesController
     }
 
 
+
+    internal void RouteServiceChanges_Click(object sender, RoutedEventArgs e, RouteServiceChangeKind kind)
+    {
+        if (IsArchiveEditing || sender is not Button { Tag: RouteDraft route }) return;
+        var contract = FindContract(route.TenderNumber, route.ContractNumber, route.ProgramType);
+        if (contract is null)
+        {
+            ShowRouteValidation("Hat için sözleşme bulunamadı.");
+            return;
+        }
+        var dialog = new RouteServiceChangesWindow(route, contract.EndDate, kind) { Owner = View };
+        if (dialog.ShowDialog() != true || dialog.Result is not { } changes) return;
+        var index = _routes.IndexOf(route);
+        if (index < 0) return;
+        _routes[index] = route with { ServiceChanges = changes };
+        if (!SavePersistedData())
+        {
+            _routes[index] = route;
+            RefreshViewsAfterPersistenceRollback();
+            return;
+        }
+        UpdateRouteListView();
+        UpdateProgressContractorAndRoutes(ProgressTenderListBox.SelectedItem as ContractDraftData, preserveSelection: false);
+        RouteStatusTextBlock.Text = "Hat artış ve süre uzatımı bilgileri kaydedildi.";
+    }
 
     internal void EditRouteButton_Click(object sender, RoutedEventArgs e)
     {

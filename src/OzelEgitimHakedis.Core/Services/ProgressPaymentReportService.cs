@@ -171,10 +171,12 @@ public static class ProgressPaymentReportService
         if (programType != TransportationProgramType.BasicOrSecondary)
             return calculation.StampTax;
 
-        var reportBase = calculation.TransportNetAmount;
+        var reportBase = calculation.TransportNetAmount - calculation.Deductions.AdvanceRecovery;
         var stampTaxRate = calculation.AppliedConstants?.StampTaxRate
                            ?? ProgressPaymentCalculator.StampTaxRate;
-        return reportBase < 0m ? 0m : reportBase * stampTaxRate;
+        var stamp = reportBase < 0m ? 0m : reportBase * stampTaxRate;
+        return calculation.CentAdjustments is { } adjustment
+            ? decimal.Round(stamp, 2, MidpointRounding.AwayFromZero) + adjustment.StampTax : stamp;
     }
 
     public static decimal CalculateReportTotalDeductions(
@@ -198,7 +200,7 @@ public static class ProgressPaymentReportService
 
         // Both report templates calculate D28 from report totals and separately
         // round gross and deductions. This can differ from raw W4/AG4 by one kuruş.
-        var reportGross = reportTotals.CurrentTotal + current.Calculation.Vat;
+        var reportGross = reportTotals.CurrentTotal + current.Calculation.Vat + (current.Input.CentAdjustments?.Gross ?? 0m);
         var reportDeductions = CalculateReportTotalDeductions(
             current.Calculation,
             current.Input.ProgramType);

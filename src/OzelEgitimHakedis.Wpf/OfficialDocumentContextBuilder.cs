@@ -105,6 +105,7 @@ internal static class OfficialDocumentContextBuilder
             ApproverName: signatories.ApproverName,
             ApproverRole: signatories.ApproverRole,
             ProgramType: latest.Input.ProgramType,
-            RouteName: string.IsNullOrWhiteSpace(latest.RouteName) ? route.Name : latest.RouteName.Trim());
+            RouteName: string.IsNullOrWhiteSpace(latest.RouteName) ? route.Name : latest.RouteName.Trim(),
+            RouteChanges: latest.RouteChanges);
     }
 }

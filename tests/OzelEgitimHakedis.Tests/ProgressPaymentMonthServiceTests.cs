@@ -6,6 +6,14 @@ namespace OzelEgitimHakedis.Tests;
 public sealed class ProgressPaymentMonthServiceTests
 {
     [Fact]
+    public void Weekdays_UseSelectedPeriodOnly()
+    {
+        var period = new ProgressPaymentMonthOption(new(2026, 9, 14), new(2026, 9, 30));
+        Assert.Equal(13, ProgressPaymentMonthService.CountWeekdays(period));
+        Assert.Equal(0, ProgressPaymentMonthService.CountWeekdays(null));
+    }
+
+    [Fact]
     public void SeptemberBeginningMidMonth_ShouldClipPeriodToContractStart()
     {
         var options = ProgressPaymentMonthService.BuildOptions(new DateOnly(2026, 9, 14), new DateOnly(2027, 6, 30));

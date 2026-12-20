@@ -21,7 +21,8 @@ internal static class PaymentCreationWorkflow
         var routes = requests.Select(x => x.Route).ToArray();
         var history = data.ProgressPayments ?? Array.Empty<ProgressPaymentHistoryData>();
         var selectedPeriod = ProgressPaymentMonthService.FindForPeriod(
-            ProgressPaymentMonthService.BuildOptions(contract.StartDate, contract.EndDate), periodDate);
+            ProgressPaymentMonthService.BuildOptions(contract.StartDate,
+                routes.Select(r => RouteServiceChangeService.EffectiveEnd(contract.EndDate, r.ServiceChanges)).Append(contract.EndDate).Max()), periodDate);
         if (selectedPeriod is null)
             return new(Array.Empty<ProgressPaymentHistoryData>(), new[]{"SeÃ§ilen ay sÃ¶zleÅŸme tarih aralÄ±ÄŸÄ±nda deÄŸil; hakediÅŸ kaydÄ± oluÅŸturulmadÄ±."});
         var requestNames = requests.ToDictionary(x => RouteKey(x.Route), x => x.ContractorName, StringComparer.Ordinal);
@@ -86,8 +87,11 @@ internal static class PaymentCreationWorkflow
                 continue;
             }
 
-            var calendarCapacityError = ProgressPaymentMonthService.GetCalendarCapacityError(
-                selectedPeriod, row.WorkDays, hasGuide ? row.GuideWorkDays : 0m);
+            var routePeriod = ProgressPaymentMonthService.FindForPeriod(
+                ProgressPaymentMonthService.BuildOptions(contract.StartDate,
+                    RouteServiceChangeService.EffectiveEnd(contract.EndDate, route.ServiceChanges)), periodDate);
+            var calendarCapacityError = routePeriod is null ? "Dönem bu hat için tanımlı değil." :
+                ProgressPaymentMonthService.GetCalendarCapacityError(routePeriod, row.WorkDays, hasGuide ? row.GuideWorkDays : 0m);
             if (calendarCapacityError is not null)
             {
                 errors.Add($"Hat {route.RouteNumber}: {calendarCapacityError}");
@@ -111,7 +115,7 @@ internal static class PaymentCreationWorkflow
                 hasGuide ? row.GuideDailyPrice : 0m,
                 hasGuide ? row.GuideDiscountAmount : 0m,
                 hasGuide ? row.GuidePriceDifference : 0m,
-                contract.ProgramType, row.TransportPeriods, hasGuide ? row.GuidePeriods : null, row.HasPeriodChanges);
+                contract.ProgramType, row.TransportPeriods, hasGuide ? row.GuidePeriods : null, row.HasPeriodChanges, row.CentAdjustments, row.AdditionalDeductions);
 
             // Period arrays are supplied by the editor adapter unchanged.
             var calculation = ProgressPaymentCalculator.Calculate(input, constants);
@@ -130,19 +134,20 @@ internal static class PaymentCreationWorkflow
                 contract.WorkName, contractor?.Name ?? requestNames[routeKey],
                 contract.TenderNumber, contract.ContractNumber,
                 contract.TenderDate, route.ContractDate ?? contract.ContractDate,
-                contract.StartDate, contract.EndDate,
+                contract.StartDate, RouteServiceChangeService.EffectiveEnd(contract.EndDate, route.ServiceChanges),
                 contractor?.BankAccountNumber ?? string.Empty,
                 identity,
                 BatchId: batchId,
                 BatchDisplayName: batchDisplayName,
-                BatchRouteNumbers: batchRouteNumbers);
+                BatchRouteNumbers: batchRouteNumbers,
+                RouteChanges: route.ServiceChanges?.Where(c => c.StartDate <= periodDate).ToArray());
 
             var validationErrors = ProgressPaymentValidationService.ValidateCreation(
                 data, contract,
                 new RouteData(
                     route.RouteNumber, route.Name, route.DailyPrice,
                     route.GuideDailyPrice, route.TransportWorkDays,
-                    route.TenderNumber, identity, route.ContractNumber, route.ProgramType, route.ContractAmount, route.ContractDate),
+                    route.TenderNumber, identity, route.ContractNumber, route.ProgramType, route.ContractAmount, route.ContractDate, route.ServiceChanges),
                 item, editingExisting: false);
             errors.AddRange(validationErrors.Select(error => $"Hat {route.RouteNumber}: {error}"));
             batch.Add(item);
@@ -175,7 +180,7 @@ internal static class PaymentCreationWorkflow
             request.ContractorName, route.TenderNumber, contract.ContractNumber, contract.TenderDate,
             route.ContractDate ?? contract.ContractDate, contract.StartDate, contract.EndDate,
             request.BankAccountNumber, OehsIdentityService.NormalizeIdentity(route.ContractorTaxOrIdentityNumber),
-            BatchId: batchId, BatchDisplayName: batchName, BatchRouteNumbers: batchNumbers);
+            BatchId: batchId, BatchDisplayName: batchName, BatchRouteNumbers: batchNumbers, RouteChanges: metadata?.RouteChanges ?? route.ServiceChanges?.Where(c => request.PeriodDate.HasValue && c.StartDate <= request.PeriodDate.Value).ToArray());
         return PrepareSingle(data, contract, route, candidate, constants, request.EditingId.HasValue, request.Archived);
     }
 

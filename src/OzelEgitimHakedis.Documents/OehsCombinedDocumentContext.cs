@@ -21,7 +21,11 @@ internal static class OehsCombinedDocumentContext
             GuideNetAmount=Sum(c=>c.GuideNetAmount),TransportVat=Sum(c=>c.TransportVat),GuideVat=Sum(c=>c.GuideVat),
             TransportWithholding=Sum(c=>c.TransportWithholding),GuideWithholding=Sum(c=>c.GuideWithholding),
             Deductions=new(Ded(d=>d.Withholding),Ded(d=>d.StampTax),Ded(d=>d.TaxDebt),Ded(d=>d.InspectionPenalty),
-                Ded(d=>d.SocialSecurityDebt),Ded(d=>d.MinimumWageSupport),Ded(d=>d.AdditionalGuarantee))
+                Ded(d=>d.SocialSecurityDebt),Ded(d=>d.MinimumWageSupport),Ded(d=>d.AdditionalGuarantee),Ded(d=>d.RoundingAdjustment),
+                Ded(d=>d.IncomeTax),Ded(d=>d.AdministrationRent),Ded(d=>d.DelayPenalty),Ded(d=>d.AdvanceRecovery),
+                Ded(d=>d.EnforcementDebt),Ded(d=>d.OtherDeductions)),
+            CentAdjustments = contexts.Any(c => c.Calculation.CentAdjustments is not null)
+                ? new PaymentCentAdjustments(Gross: Sum(c => c.CentAdjustments?.Gross ?? 0m)) : null
         };
         var name=string.Join(" - ",contexts.Select(c=>StripSuffix(string.IsNullOrWhiteSpace(c.RouteName)?c.WorkName:c.RouteName)))+" Hattı Taşıma İşi";
         return first with
